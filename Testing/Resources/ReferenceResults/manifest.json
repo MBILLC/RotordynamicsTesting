@@ -1505,25 +1505,75 @@
       "meshB.tau_1",
       "time"
     ],
-    "bytes": 114110,
     "metrics": {
-      "solver": "CVode",
-      "linear_multistep_method": "BDF",
-      "nonlinear_solver": "Newton",
-      "linear_solver_type": "DENSE",
+      "solver": "Radau5(explicit)",
       "atol": 1e-10,
       "rtol": 1e-10,
-      "cpu_time": 1.369903186103329,
-      "steps": 22616,
-      "rhs_evaluations": 35513,
-      "jacobian_evaluations": 1569,
+      "cpu_time": 5.255341470008716,
+      "steps": 13048,
+      "rhs_evaluations": 372016,
+      "jacobian_evaluations": 7583,
       "time_events": 5,
-      "error_test_failures": 1540,
-      "convergence_failures": 1,
-      "state_events": 1274,
+      "error_test_failures": 417,
+      "state_events": 6781,
       "kind": "dynamic"
     },
-    "descriptor": "impact workspace 'rotordynamicsdevelopment'"
+    "descriptor": "impact workspace 'rotordynamicsdevelopment'",
+    "units": {
+      "meshA.F_ax1": "N",
+      "meshA.tau_1": "N.m",
+      "meshB.F_ax1": "N",
+      "meshB.tau_1": "N.m"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 195618,
+    "record": {
+      "schema": 1,
+      "record_id": "a4bfdb0b08c34baa256f414b3736195644e5a91d516f64d2b911819267b48e1f",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-11-28T00:22:26",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "8b5263b349f9b5f4b68f0518ab4f0cc6",
+        "impact_fmu_id": "_tordynamics_testmodels_doublehelicalreversalcheck_20261128_002210_471fc1a",
+        "model_description_sha256": "1bf5f039176c539b275bd3a5225fa4cd2a775f164264ed1cf0ae651dbbc66570"
+      },
+      "experiment": {
+        "case_entry_sha256": "103afa7a5123638dc66bd30f67019be029ed8dbc3d529c47aaa2b5e0a77761d5",
+        "descriptor": "impact workspace 'rotordynamicsdevelopment'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_tordynamics_testmodels_doublehelicalreversalcheck_20261128_002210_7c64afb",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rotordynamicsdevelopment",
+        "definition_sha256": "0b165634dafb52003d4d29becb055ef37ee91f8d2a85ae190305b4ee3a979ff3"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.DoubleHelicalReversalCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 195618,
+        "file": "DoubleHelicalReversalCheck.npz",
+        "format": "npz",
+        "sha256": "8818573af8de58aa66afaadc37d05c5ff75876c73130bab70a28bca0dd16eec5"
+      },
+      "run": {
+        "utc": "2026-11-28T00:22:33+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "1ef515cd3b951e833854e3621a3336e8021634ab",
+          "dirty": false
+        }
+      }
+    }
   },
   {
     "name": "EccentricBrakeCoupling",
@@ -2805,6 +2855,7 @@
     "name": "GearMeshHelicalThrustCheck",
     "model": "RotorDynamics.TestModels.GearMeshHelicalThrustCheck",
     "variables": [
+      "end1.flange.ax.f",
       "gearMesh.F_ax1",
       "gearMesh.F_loa",
       "gearMesh.F_tang",
@@ -2827,17 +2878,106 @@
       "gearMesh.r_p2",
       "gearMesh.z1",
       "gearMesh.z2",
+      "support2.flange.ax.f",
       "tau_load",
-      "thrust1.axialFlange.f",
-      "thrust2.axialFlange.f",
       "time"
     ],
-    "bytes": 110151
+    "metrics": {
+      "solver": "Radau5(explicit)",
+      "atol": 1e-10,
+      "rtol": 1e-10,
+      "cpu_time": 0.4495599179936107,
+      "steps": 4667,
+      "rhs_evaluations": 29072,
+      "jacobian_evaluations": 394,
+      "time_events": 1,
+      "error_test_failures": 345,
+      "state_events": 47,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rotordynamicsdevelopment'",
+    "units": {
+      "tau_load": "N.m",
+      "gearMesh.m_n": "m",
+      "gearMesh.phi_n": "rad",
+      "gearMesh.beta": "rad",
+      "gearMesh.phi_t": "rad",
+      "gearMesh.m_t": "m",
+      "gearMesh.beta_b": "rad",
+      "gearMesh.r_p1": "m",
+      "gearMesh.r_p2": "m",
+      "gearMesh.r_b1": "m",
+      "gearMesh.r_b2": "m",
+      "end1.flange.ax.f": "N",
+      "gearMesh.F_loa": "N",
+      "gearMesh.F_tang": "N",
+      "gearMesh.F_ax1": "N",
+      "gearMesh.M_1[1]": "N.m",
+      "gearMesh.M_1[2]": "N.m",
+      "gearMesh.M_2[1]": "N.m",
+      "gearMesh.M_2[2]": "N.m",
+      "support2.flange.ax.f": "N"
+    },
+    "display_units": {
+      "gearMesh.phi_n": "deg",
+      "gearMesh.beta": "deg",
+      "gearMesh.phi_t": "deg",
+      "gearMesh.beta_b": "deg"
+    },
+    "format": "npz",
+    "bytes": 99276,
+    "record": {
+      "schema": 1,
+      "record_id": "c795d1e15d114325901fb83ccd649cb68661d429a0701785e7bd6288b3b3d40c",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-11-28T00:20:47",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "743e29d8b5b77d21429553da240a81a",
+        "impact_fmu_id": "_tordynamics_testmodels_gearmeshhelicalthrustcheck_20261128_002037_53a62e5",
+        "model_description_sha256": "eafe83f0d18dd8732b530b63e71664fef496c5b2640c2cccba06ae677187001b"
+      },
+      "experiment": {
+        "case_entry_sha256": "a4400e2502b217782292c939deb7ff16c80d0f68e4129fcff625eb7fb466f24b",
+        "descriptor": "impact workspace 'rotordynamicsdevelopment'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_tordynamics_testmodels_gearmeshhelicalthrustcheck_20261128_002037_292bf7b",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rotordynamicsdevelopment",
+        "definition_sha256": "ab0c7fb1b439b016319e146cf328bd7f2190f665eca80efc7834ae443264218d"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.GearMeshHelicalThrustCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 99276,
+        "file": "GearMeshHelicalThrustCheck.npz",
+        "format": "npz",
+        "sha256": "40f6bb7c648d9731abab7df5a28b99ff9a0d4eb9cd340f0f280ae2bdf48b2055"
+      },
+      "run": {
+        "utc": "2026-11-28T00:20:50+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "1ef515cd3b951e833854e3621a3336e8021634ab",
+          "dirty": false
+        }
+      }
+    }
   },
   {
     "name": "GearMeshHelicalThrustCheck_beta10",
     "model": "RotorDynamics.TestModels.GearMeshHelicalThrustCheck",
     "variables": [
+      "end1.flange.ax.f",
       "gearMesh.F_ax1",
       "gearMesh.F_loa",
       "gearMesh.F_sep",
@@ -2861,31 +3001,110 @@
       "gearMesh.r_p2",
       "gearMesh.z1",
       "gearMesh.z2",
+      "support2.flange.ax.f",
       "tau_load",
-      "thrust1.axialFlange.f",
-      "thrust2.axialFlange.f",
       "time"
     ],
-    "bytes": 124294,
     "metrics": {
-      "solver": "CVode",
-      "linear_multistep_method": "BDF",
-      "nonlinear_solver": "Newton",
-      "linear_solver_type": "DENSE",
+      "solver": "Radau5(explicit)",
       "atol": 1e-10,
       "rtol": 1e-10,
-      "cpu_time": 0.3573519320052583,
-      "steps": 8120,
-      "error_test_failures": 343,
-      "convergence_failures": 0,
-      "state_events": 1,
+      "cpu_time": 0.4642529789998662,
+      "steps": 4589,
+      "rhs_evaluations": 28527,
+      "jacobian_evaluations": 374,
+      "time_events": 1,
+      "error_test_failures": 324,
+      "state_events": 45,
       "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rotordynamicsdevelopment'",
+    "units": {
+      "tau_load": "N.m",
+      "gearMesh.m_n": "m",
+      "gearMesh.phi_n": "rad",
+      "gearMesh.beta": "rad",
+      "gearMesh.phi_t": "rad",
+      "gearMesh.m_t": "m",
+      "gearMesh.beta_b": "rad",
+      "gearMesh.r_p1": "m",
+      "gearMesh.r_p2": "m",
+      "gearMesh.r_b1": "m",
+      "gearMesh.r_b2": "m",
+      "end1.flange.ax.f": "N",
+      "gearMesh.F_loa": "N",
+      "gearMesh.F_tang": "N",
+      "gearMesh.F_sep": "N",
+      "gearMesh.F_ax1": "N",
+      "gearMesh.M_1[1]": "N.m",
+      "gearMesh.M_1[2]": "N.m",
+      "gearMesh.M_2[1]": "N.m",
+      "gearMesh.M_2[2]": "N.m",
+      "support2.flange.ax.f": "N"
+    },
+    "display_units": {
+      "gearMesh.phi_n": "deg",
+      "gearMesh.beta": "deg",
+      "gearMesh.phi_t": "deg",
+      "gearMesh.beta_b": "deg"
+    },
+    "format": "npz",
+    "bytes": 112416,
+    "record": {
+      "schema": 1,
+      "record_id": "fb64840ddcb213cd286887480dab7513f7fa02fafabd8c5d5f26cab4f2c75735",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-11-28T00:20:47",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "743e29d8b5b77d21429553da240a81a",
+        "impact_fmu_id": "_tordynamics_testmodels_gearmeshhelicalthrustcheck_20261128_002037_53a62e5",
+        "model_description_sha256": "eafe83f0d18dd8732b530b63e71664fef496c5b2640c2cccba06ae677187001b"
+      },
+      "experiment": {
+        "case_entry_sha256": "91aa89765c34670436b3f888c030c07845790be600f98436a5600ebf5810c2dd",
+        "descriptor": "impact workspace 'rotordynamicsdevelopment'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_tordynamics_testmodels_gearmeshhelicalthrustcheck_20261128_002108_a358219",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rotordynamicsdevelopment",
+        "definition_sha256": "225bcb4fca6e90ddaa246f557e7c703ee45d357f9d2f3155b69058897bb71f18"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.GearMeshHelicalThrustCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ],
+        "modifiers": {
+          "gearMesh.beta": 0.17453292519943295
+        }
+      },
+      "result": {
+        "bytes": 112416,
+        "file": "GearMeshHelicalThrustCheck_beta10.npz",
+        "format": "npz",
+        "sha256": "96ebe204563984277227ed9524ddaf2e85d636d14d1f6ce90a009c73f6f02567"
+      },
+      "run": {
+        "utc": "2026-11-28T00:21:11+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "1ef515cd3b951e833854e3621a3336e8021634ab",
+          "dirty": false
+        }
+      }
     }
   },
   {
     "name": "GearMeshHelicalThrustCheck_beta10_LH",
     "model": "RotorDynamics.TestModels.GearMeshHelicalThrustCheck",
     "variables": [
+      "end1.flange.ax.f",
       "gearMesh.F_ax1",
       "gearMesh.F_loa",
       "gearMesh.F_sep",
@@ -2909,31 +3128,111 @@
       "gearMesh.r_p2",
       "gearMesh.z1",
       "gearMesh.z2",
+      "support2.flange.ax.f",
       "tau_load",
-      "thrust1.axialFlange.f",
-      "thrust2.axialFlange.f",
       "time"
     ],
-    "bytes": 125003,
     "metrics": {
-      "solver": "CVode",
-      "linear_multistep_method": "BDF",
-      "nonlinear_solver": "Newton",
-      "linear_solver_type": "DENSE",
+      "solver": "Radau5(explicit)",
       "atol": 1e-10,
       "rtol": 1e-10,
-      "cpu_time": 0.37887420899642166,
-      "steps": 8281,
-      "error_test_failures": 368,
-      "convergence_failures": 0,
-      "state_events": 1,
+      "cpu_time": 0.45086623399402015,
+      "steps": 4589,
+      "rhs_evaluations": 28527,
+      "jacobian_evaluations": 374,
+      "time_events": 1,
+      "error_test_failures": 324,
+      "state_events": 45,
       "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rotordynamicsdevelopment'",
+    "units": {
+      "tau_load": "N.m",
+      "gearMesh.m_n": "m",
+      "gearMesh.phi_n": "rad",
+      "gearMesh.beta": "rad",
+      "gearMesh.phi_t": "rad",
+      "gearMesh.m_t": "m",
+      "gearMesh.beta_b": "rad",
+      "gearMesh.r_p1": "m",
+      "gearMesh.r_p2": "m",
+      "gearMesh.r_b1": "m",
+      "gearMesh.r_b2": "m",
+      "end1.flange.ax.f": "N",
+      "gearMesh.F_loa": "N",
+      "gearMesh.F_tang": "N",
+      "gearMesh.F_sep": "N",
+      "gearMesh.F_ax1": "N",
+      "gearMesh.M_1[1]": "N.m",
+      "gearMesh.M_1[2]": "N.m",
+      "gearMesh.M_2[1]": "N.m",
+      "gearMesh.M_2[2]": "N.m",
+      "support2.flange.ax.f": "N"
+    },
+    "display_units": {
+      "gearMesh.phi_n": "deg",
+      "gearMesh.beta": "deg",
+      "gearMesh.phi_t": "deg",
+      "gearMesh.beta_b": "deg"
+    },
+    "format": "npz",
+    "bytes": 112454,
+    "record": {
+      "schema": 1,
+      "record_id": "c1e3093c4d4c313f794ef30c063deed9cd0d7ccca35ca906a7c1d300b86e0b50",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-11-28T00:20:47",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "743e29d8b5b77d21429553da240a81a",
+        "impact_fmu_id": "_tordynamics_testmodels_gearmeshhelicalthrustcheck_20261128_002037_53a62e5",
+        "model_description_sha256": "eafe83f0d18dd8732b530b63e71664fef496c5b2640c2cccba06ae677187001b"
+      },
+      "experiment": {
+        "case_entry_sha256": "ea3749f66ac78745d38dae5429b355824b8be01fa471b61a66b6eeb7feaa300f",
+        "descriptor": "impact workspace 'rotordynamicsdevelopment'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_tordynamics_testmodels_gearmeshhelicalthrustcheck_20261128_002113_26e36d3",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rotordynamicsdevelopment",
+        "definition_sha256": "830da418ca62352ece18e61f04849b61424a121331ae4010a02428520924d68e"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.GearMeshHelicalThrustCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ],
+        "modifiers": {
+          "gearMesh.beta": 0.17453292519943295,
+          "gearMesh.rightHandGear1": false
+        }
+      },
+      "result": {
+        "bytes": 112454,
+        "file": "GearMeshHelicalThrustCheck_beta10_LH.npz",
+        "format": "npz",
+        "sha256": "fdffd023ef9fc1fb74a1c776674e08f1e2150d1d27c5dcb2aa8959bc9b63dfcc"
+      },
+      "run": {
+        "utc": "2026-11-28T00:21:15+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "1ef515cd3b951e833854e3621a3336e8021634ab",
+          "dirty": false
+        }
+      }
     }
   },
   {
     "name": "GearMeshHelicalThrustCheck_beta20_LH",
     "model": "RotorDynamics.TestModels.GearMeshHelicalThrustCheck",
     "variables": [
+      "end1.flange.ax.f",
       "gearMesh.F_ax1",
       "gearMesh.F_loa",
       "gearMesh.F_sep",
@@ -2957,31 +3256,110 @@
       "gearMesh.r_p2",
       "gearMesh.z1",
       "gearMesh.z2",
+      "support2.flange.ax.f",
       "tau_load",
-      "thrust1.axialFlange.f",
-      "thrust2.axialFlange.f",
       "time"
     ],
-    "bytes": 124569,
     "metrics": {
-      "solver": "CVode",
-      "linear_multistep_method": "BDF",
-      "nonlinear_solver": "Newton",
-      "linear_solver_type": "DENSE",
+      "solver": "Radau5(explicit)",
       "atol": 1e-10,
       "rtol": 1e-10,
-      "cpu_time": 0.3764496760049951,
-      "steps": 8283,
-      "error_test_failures": 361,
-      "convergence_failures": 0,
-      "state_events": 1,
+      "cpu_time": 0.5717695600033039,
+      "steps": 4667,
+      "rhs_evaluations": 29072,
+      "jacobian_evaluations": 394,
+      "time_events": 1,
+      "error_test_failures": 345,
+      "state_events": 47,
       "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rotordynamicsdevelopment'",
+    "units": {
+      "tau_load": "N.m",
+      "gearMesh.m_n": "m",
+      "gearMesh.phi_n": "rad",
+      "gearMesh.beta": "rad",
+      "gearMesh.phi_t": "rad",
+      "gearMesh.m_t": "m",
+      "gearMesh.beta_b": "rad",
+      "gearMesh.r_p1": "m",
+      "gearMesh.r_p2": "m",
+      "gearMesh.r_b1": "m",
+      "gearMesh.r_b2": "m",
+      "end1.flange.ax.f": "N",
+      "gearMesh.F_loa": "N",
+      "gearMesh.F_tang": "N",
+      "gearMesh.F_sep": "N",
+      "gearMesh.F_ax1": "N",
+      "gearMesh.M_1[1]": "N.m",
+      "gearMesh.M_1[2]": "N.m",
+      "gearMesh.M_2[1]": "N.m",
+      "gearMesh.M_2[2]": "N.m",
+      "support2.flange.ax.f": "N"
+    },
+    "display_units": {
+      "gearMesh.phi_n": "deg",
+      "gearMesh.beta": "deg",
+      "gearMesh.phi_t": "deg",
+      "gearMesh.beta_b": "deg"
+    },
+    "format": "npz",
+    "bytes": 111547,
+    "record": {
+      "schema": 1,
+      "record_id": "5e5c052e7229d9e67a366d59f2797e87fe7667967ae94977341cc61682b50f29",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-11-28T00:20:47",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "743e29d8b5b77d21429553da240a81a",
+        "impact_fmu_id": "_tordynamics_testmodels_gearmeshhelicalthrustcheck_20261128_002037_53a62e5",
+        "model_description_sha256": "eafe83f0d18dd8732b530b63e71664fef496c5b2640c2cccba06ae677187001b"
+      },
+      "experiment": {
+        "case_entry_sha256": "6d2152382d3ef58fa5e9fc01fa08dad1093ba2855afe87255b9081f6bd86f21e",
+        "descriptor": "impact workspace 'rotordynamicsdevelopment'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_tordynamics_testmodels_gearmeshhelicalthrustcheck_20261128_002115_d230c98",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rotordynamicsdevelopment",
+        "definition_sha256": "4829b0bc34e158abf9bbc3a83fa4b30c466a19bde49ba52b71660621fd78f22b"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.GearMeshHelicalThrustCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ],
+        "modifiers": {
+          "gearMesh.rightHandGear1": false
+        }
+      },
+      "result": {
+        "bytes": 111547,
+        "file": "GearMeshHelicalThrustCheck_beta20_LH.npz",
+        "format": "npz",
+        "sha256": "21b4549245188781209159ee02897c72873d50548ea90e87d711d6e5d331ab5f"
+      },
+      "run": {
+        "utc": "2026-11-28T00:21:17+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "1ef515cd3b951e833854e3621a3336e8021634ab",
+          "dirty": false
+        }
+      }
     }
   },
   {
     "name": "GearMeshHelicalThrustCheck_beta30",
     "model": "RotorDynamics.TestModels.GearMeshHelicalThrustCheck",
     "variables": [
+      "end1.flange.ax.f",
       "gearMesh.F_ax1",
       "gearMesh.F_loa",
       "gearMesh.F_sep",
@@ -3005,31 +3383,110 @@
       "gearMesh.r_p2",
       "gearMesh.z1",
       "gearMesh.z2",
+      "support2.flange.ax.f",
       "tau_load",
-      "thrust1.axialFlange.f",
-      "thrust2.axialFlange.f",
       "time"
     ],
-    "bytes": 124248,
     "metrics": {
-      "solver": "CVode",
-      "linear_multistep_method": "BDF",
-      "nonlinear_solver": "Newton",
-      "linear_solver_type": "DENSE",
+      "solver": "Radau5(explicit)",
       "atol": 1e-10,
       "rtol": 1e-10,
-      "cpu_time": 0.3459093720011879,
-      "steps": 8213,
-      "error_test_failures": 293,
-      "convergence_failures": 0,
-      "state_events": 1,
+      "cpu_time": 0.44915687100728974,
+      "steps": 4617,
+      "rhs_evaluations": 29103,
+      "jacobian_evaluations": 394,
+      "time_events": 1,
+      "error_test_failures": 355,
+      "state_events": 49,
       "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rotordynamicsdevelopment'",
+    "units": {
+      "tau_load": "N.m",
+      "gearMesh.m_n": "m",
+      "gearMesh.phi_n": "rad",
+      "gearMesh.beta": "rad",
+      "gearMesh.phi_t": "rad",
+      "gearMesh.m_t": "m",
+      "gearMesh.beta_b": "rad",
+      "gearMesh.r_p1": "m",
+      "gearMesh.r_p2": "m",
+      "gearMesh.r_b1": "m",
+      "gearMesh.r_b2": "m",
+      "end1.flange.ax.f": "N",
+      "gearMesh.F_loa": "N",
+      "gearMesh.F_tang": "N",
+      "gearMesh.F_sep": "N",
+      "gearMesh.F_ax1": "N",
+      "gearMesh.M_1[1]": "N.m",
+      "gearMesh.M_1[2]": "N.m",
+      "gearMesh.M_2[1]": "N.m",
+      "gearMesh.M_2[2]": "N.m",
+      "support2.flange.ax.f": "N"
+    },
+    "display_units": {
+      "gearMesh.phi_n": "deg",
+      "gearMesh.beta": "deg",
+      "gearMesh.phi_t": "deg",
+      "gearMesh.beta_b": "deg"
+    },
+    "format": "npz",
+    "bytes": 110252,
+    "record": {
+      "schema": 1,
+      "record_id": "72fd027bf46cb3cfeeff19e09df64b39bdd9c4bb331e9d1caf9996aa74ad6633",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-11-28T00:20:47",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "743e29d8b5b77d21429553da240a81a",
+        "impact_fmu_id": "_tordynamics_testmodels_gearmeshhelicalthrustcheck_20261128_002037_53a62e5",
+        "model_description_sha256": "eafe83f0d18dd8732b530b63e71664fef496c5b2640c2cccba06ae677187001b"
+      },
+      "experiment": {
+        "case_entry_sha256": "ae1fb67053b69d77b8d217acf869c9e62f47f476ff2d249812b39031295ff721",
+        "descriptor": "impact workspace 'rotordynamicsdevelopment'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_tordynamics_testmodels_gearmeshhelicalthrustcheck_20261128_002111_b3ed8fd",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rotordynamicsdevelopment",
+        "definition_sha256": "78dac238b48290dbd45f7b972cff9034adb41cd114fe4edb65d363da94c283a6"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.GearMeshHelicalThrustCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ],
+        "modifiers": {
+          "gearMesh.beta": 0.5235987755982988
+        }
+      },
+      "result": {
+        "bytes": 110252,
+        "file": "GearMeshHelicalThrustCheck_beta30.npz",
+        "format": "npz",
+        "sha256": "6b325723a6915704069572802775e9ee52db6f619b613f82ecde69829e0cb8a2"
+      },
+      "run": {
+        "utc": "2026-11-28T00:21:13+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "1ef515cd3b951e833854e3621a3336e8021634ab",
+          "dirty": false
+        }
+      }
     }
   },
   {
     "name": "GearMeshHelicalThrustCheck_beta30_LH",
     "model": "RotorDynamics.TestModels.GearMeshHelicalThrustCheck",
     "variables": [
+      "end1.flange.ax.f",
       "gearMesh.F_ax1",
       "gearMesh.F_loa",
       "gearMesh.F_sep",
@@ -3053,35 +3510,111 @@
       "gearMesh.r_p2",
       "gearMesh.z1",
       "gearMesh.z2",
+      "support2.flange.ax.f",
       "tau_load",
-      "thrust1.axialFlange.f",
-      "thrust2.axialFlange.f",
       "time"
     ],
-    "bytes": 124050,
     "metrics": {
-      "solver": "CVode",
-      "linear_multistep_method": "BDF",
-      "nonlinear_solver": "Newton",
-      "linear_solver_type": "DENSE",
+      "solver": "Radau5(explicit)",
       "atol": 1e-10,
       "rtol": 1e-10,
-      "cpu_time": 0.3797796279977774,
-      "steps": 8429,
-      "error_test_failures": 350,
-      "convergence_failures": 0,
-      "state_events": 1,
+      "cpu_time": 0.46072331300820224,
+      "steps": 4617,
+      "rhs_evaluations": 29103,
+      "jacobian_evaluations": 394,
+      "time_events": 1,
+      "error_test_failures": 355,
+      "state_events": 49,
       "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rotordynamicsdevelopment'",
+    "units": {
+      "tau_load": "N.m",
+      "gearMesh.m_n": "m",
+      "gearMesh.phi_n": "rad",
+      "gearMesh.beta": "rad",
+      "gearMesh.phi_t": "rad",
+      "gearMesh.m_t": "m",
+      "gearMesh.beta_b": "rad",
+      "gearMesh.r_p1": "m",
+      "gearMesh.r_p2": "m",
+      "gearMesh.r_b1": "m",
+      "gearMesh.r_b2": "m",
+      "end1.flange.ax.f": "N",
+      "gearMesh.F_loa": "N",
+      "gearMesh.F_tang": "N",
+      "gearMesh.F_sep": "N",
+      "gearMesh.F_ax1": "N",
+      "gearMesh.M_1[1]": "N.m",
+      "gearMesh.M_1[2]": "N.m",
+      "gearMesh.M_2[1]": "N.m",
+      "gearMesh.M_2[2]": "N.m",
+      "support2.flange.ax.f": "N"
+    },
+    "display_units": {
+      "gearMesh.phi_n": "deg",
+      "gearMesh.beta": "deg",
+      "gearMesh.phi_t": "deg",
+      "gearMesh.beta_b": "deg"
+    },
+    "format": "npz",
+    "bytes": 110275,
+    "record": {
+      "schema": 1,
+      "record_id": "4991e28c4a4fe0e3888b8117edb6d96f4be37e06dbff9f9a3ffb9d2edcd273b2",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-11-28T00:20:47",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "743e29d8b5b77d21429553da240a81a",
+        "impact_fmu_id": "_tordynamics_testmodels_gearmeshhelicalthrustcheck_20261128_002037_53a62e5",
+        "model_description_sha256": "eafe83f0d18dd8732b530b63e71664fef496c5b2640c2cccba06ae677187001b"
+      },
+      "experiment": {
+        "case_entry_sha256": "5e67fa475573b0a30172b942a053cb687131b530a675b985c488cb5a5a946ece",
+        "descriptor": "impact workspace 'rotordynamicsdevelopment'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_tordynamics_testmodels_gearmeshhelicalthrustcheck_20261128_002118_a65ec6b",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rotordynamicsdevelopment",
+        "definition_sha256": "289ab1839576a21218892c0f32cb8bab6248f15bcc7d8308b0c3e85695ec4ca9"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.GearMeshHelicalThrustCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ],
+        "modifiers": {
+          "gearMesh.beta": 0.5235987755982988,
+          "gearMesh.rightHandGear1": false
+        }
+      },
+      "result": {
+        "bytes": 110275,
+        "file": "GearMeshHelicalThrustCheck_beta30_LH.npz",
+        "format": "npz",
+        "sha256": "0c3571bc613e219f7719aa904e7aad863d899cb7928fd68eca632c1c4549d59b"
+      },
+      "run": {
+        "utc": "2026-11-28T00:21:19+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "1ef515cd3b951e833854e3621a3336e8021634ab",
+          "dirty": false
+        }
+      }
     }
   },
   {
     "name": "GearMeshInternalHelicalThrustCheck",
     "model": "RotorDynamics.TestModels.GearMeshInternalHelicalThrustCheck",
     "variables": [
-      "err_Fax",
-      "err_M1",
-      "err_M2",
-      "err_omega2",
+      "end1.flange.ax.f",
       "gearMesh.F_ax1",
       "gearMesh.F_loa",
       "gearMesh.F_tang",
@@ -3106,31 +3639,107 @@
       "gearMesh.s_int",
       "gearMesh.z1",
       "gearMesh.z2",
+      "support2.flange.ax.f",
       "tau_load",
-      "thrust1.axialFlange.f",
-      "thrust2.axialFlange.f",
       "time"
     ],
-    "bytes": 145757,
     "metrics": {
-      "solver": "CVode",
-      "linear_multistep_method": "BDF",
-      "nonlinear_solver": "Newton",
-      "linear_solver_type": "DENSE",
+      "solver": "Radau5(explicit)",
       "atol": 1e-10,
       "rtol": 1e-10,
-      "cpu_time": 0.43233576393686235,
-      "steps": 13723,
-      "error_test_failures": 626,
-      "convergence_failures": 0,
-      "state_events": 1,
+      "cpu_time": 0.47702609399857465,
+      "steps": 5155,
+      "rhs_evaluations": 31222,
+      "jacobian_evaluations": 451,
+      "time_events": 1,
+      "error_test_failures": 419,
+      "state_events": 45,
       "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rotordynamicsdevelopment'",
+    "units": {
+      "tau_load": "N.m",
+      "gearMesh.m_n": "m",
+      "gearMesh.phi_n": "rad",
+      "gearMesh.beta": "rad",
+      "gearMesh.phi_t": "rad",
+      "gearMesh.m_t": "m",
+      "gearMesh.beta_b": "rad",
+      "gearMesh.r_p1": "m",
+      "gearMesh.r_p2": "m",
+      "gearMesh.r_b1": "m",
+      "gearMesh.r_b2": "m",
+      "gearMesh.a_centre": "m",
+      "end1.flange.ax.f": "N",
+      "gearMesh.F_loa": "N",
+      "gearMesh.F_tang": "N",
+      "gearMesh.F_ax1": "N",
+      "gearMesh.M_1[1]": "N.m",
+      "gearMesh.M_1[2]": "N.m",
+      "gearMesh.M_2[1]": "N.m",
+      "gearMesh.M_2[2]": "N.m",
+      "support2.flange.ax.f": "N"
+    },
+    "display_units": {
+      "gearMesh.phi_n": "deg",
+      "gearMesh.beta": "deg",
+      "gearMesh.phi_t": "deg",
+      "gearMesh.beta_b": "deg"
+    },
+    "format": "npz",
+    "bytes": 62693,
+    "record": {
+      "schema": 1,
+      "record_id": "e423912df59a959262ec71c284854a8c8a73e069211a3d533b4f32124d0826fa",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-11-28T00:21:00",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "f2bec6bb0b971af77041a9dc1e0d2196",
+        "impact_fmu_id": "_ics_testmodels_gearmeshinternalhelicalthrustcheck_20261128_002050_c7e192f",
+        "model_description_sha256": "c1bd0cb599292cdc5db81ebf17dcd07f3f4847c337284bec5f936265aa7fb1ba"
+      },
+      "experiment": {
+        "case_entry_sha256": "3177de7ab9abd3f314bed161bbeeab8536af86ebf310f35c49af1c369980d5a7",
+        "descriptor": "impact workspace 'rotordynamicsdevelopment'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_ics_testmodels_gearmeshinternalhelicalthrustcheck_20261128_002050_f7b4b0d",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rotordynamicsdevelopment",
+        "definition_sha256": "46c83a7999340512f9581514bdfd3cb9f817883be439ad55776fcd13fc9e4b9b"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.GearMeshInternalHelicalThrustCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 62693,
+        "file": "GearMeshInternalHelicalThrustCheck.npz",
+        "format": "npz",
+        "sha256": "71a43ab00d811d81f7728cc1f3d7909130414f9e92437d99c95465d6fe9b4970"
+      },
+      "run": {
+        "utc": "2026-11-28T00:21:03+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "1ef515cd3b951e833854e3621a3336e8021634ab",
+          "dirty": false
+        }
+      }
     }
   },
   {
     "name": "GearMeshInternalHelicalThrustCheck_beta10",
     "model": "RotorDynamics.TestModels.GearMeshInternalHelicalThrustCheck",
     "variables": [
+      "end1.flange.ax.f",
       "gearMesh.F_ax1",
       "gearMesh.F_loa",
       "gearMesh.F_tang",
@@ -3155,31 +3764,110 @@
       "gearMesh.s_int",
       "gearMesh.z1",
       "gearMesh.z2",
+      "support2.flange.ax.f",
       "tau_load",
-      "thrust1.axialFlange.f",
-      "thrust2.axialFlange.f",
       "time"
     ],
-    "bytes": 96572,
     "metrics": {
-      "solver": "CVode",
-      "linear_multistep_method": "BDF",
-      "nonlinear_solver": "Newton",
-      "linear_solver_type": "DENSE",
+      "solver": "Radau5(explicit)",
       "atol": 1e-10,
       "rtol": 1e-10,
-      "cpu_time": 0.4785885419987608,
-      "steps": 13358,
-      "error_test_failures": 645,
-      "convergence_failures": 0,
-      "state_events": 1,
+      "cpu_time": 0.48795392700412776,
+      "steps": 5080,
+      "rhs_evaluations": 30649,
+      "jacobian_evaluations": 440,
+      "time_events": 1,
+      "error_test_failures": 406,
+      "state_events": 43,
       "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rotordynamicsdevelopment'",
+    "units": {
+      "tau_load": "N.m",
+      "gearMesh.m_n": "m",
+      "gearMesh.phi_n": "rad",
+      "gearMesh.beta": "rad",
+      "gearMesh.phi_t": "rad",
+      "gearMesh.m_t": "m",
+      "gearMesh.beta_b": "rad",
+      "gearMesh.r_p1": "m",
+      "gearMesh.r_p2": "m",
+      "gearMesh.r_b1": "m",
+      "gearMesh.r_b2": "m",
+      "gearMesh.a_centre": "m",
+      "end1.flange.ax.f": "N",
+      "gearMesh.F_loa": "N",
+      "gearMesh.F_tang": "N",
+      "gearMesh.F_ax1": "N",
+      "gearMesh.M_1[1]": "N.m",
+      "gearMesh.M_1[2]": "N.m",
+      "gearMesh.M_2[1]": "N.m",
+      "gearMesh.M_2[2]": "N.m",
+      "support2.flange.ax.f": "N"
+    },
+    "display_units": {
+      "gearMesh.phi_n": "deg",
+      "gearMesh.beta": "deg",
+      "gearMesh.phi_t": "deg",
+      "gearMesh.beta_b": "deg"
+    },
+    "format": "npz",
+    "bytes": 63670,
+    "record": {
+      "schema": 1,
+      "record_id": "c6136766003870a25a201ee4764d88e50cc1a7b147dcbd3582b1f0bdee50580d",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-11-28T00:21:00",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "f2bec6bb0b971af77041a9dc1e0d2196",
+        "impact_fmu_id": "_ics_testmodels_gearmeshinternalhelicalthrustcheck_20261128_002050_c7e192f",
+        "model_description_sha256": "c1bd0cb599292cdc5db81ebf17dcd07f3f4847c337284bec5f936265aa7fb1ba"
+      },
+      "experiment": {
+        "case_entry_sha256": "89544a659e27e15cf99a8d0b94e7e8894050c02903a89aa7348684438753198a",
+        "descriptor": "impact workspace 'rotordynamicsdevelopment'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_ics_testmodels_gearmeshinternalhelicalthrustcheck_20261128_002120_b33309e",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rotordynamicsdevelopment",
+        "definition_sha256": "732305342389f8738af2a39391b2437e8fb55f31b462d4dbce4b45944577ec4d"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.GearMeshInternalHelicalThrustCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ],
+        "modifiers": {
+          "gearMesh.beta": 0.17453292519943295
+        }
+      },
+      "result": {
+        "bytes": 63670,
+        "file": "GearMeshInternalHelicalThrustCheck_beta10.npz",
+        "format": "npz",
+        "sha256": "dcc2c9274a133669cc149a836b5aa960cbb9fb4bdcc59e8d37730735144ff285"
+      },
+      "run": {
+        "utc": "2026-11-28T00:21:22+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "1ef515cd3b951e833854e3621a3336e8021634ab",
+          "dirty": false
+        }
+      }
     }
   },
   {
     "name": "GearMeshInternalHelicalThrustCheck_beta30",
     "model": "RotorDynamics.TestModels.GearMeshInternalHelicalThrustCheck",
     "variables": [
+      "end1.flange.ax.f",
       "gearMesh.F_ax1",
       "gearMesh.F_loa",
       "gearMesh.F_tang",
@@ -3204,25 +3892,103 @@
       "gearMesh.s_int",
       "gearMesh.z1",
       "gearMesh.z2",
+      "support2.flange.ax.f",
       "tau_load",
-      "thrust1.axialFlange.f",
-      "thrust2.axialFlange.f",
       "time"
     ],
-    "bytes": 95733,
     "metrics": {
-      "solver": "CVode",
-      "linear_multistep_method": "BDF",
-      "nonlinear_solver": "Newton",
-      "linear_solver_type": "DENSE",
+      "solver": "Radau5(explicit)",
       "atol": 1e-10,
       "rtol": 1e-10,
-      "cpu_time": 0.5797497399980784,
-      "steps": 13813,
-      "error_test_failures": 745,
-      "convergence_failures": 0,
-      "state_events": 1,
+      "cpu_time": 0.48208361498836894,
+      "steps": 5243,
+      "rhs_evaluations": 31786,
+      "jacobian_evaluations": 455,
+      "time_events": 1,
+      "error_test_failures": 419,
+      "state_events": 47,
       "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rotordynamicsdevelopment'",
+    "units": {
+      "tau_load": "N.m",
+      "gearMesh.m_n": "m",
+      "gearMesh.phi_n": "rad",
+      "gearMesh.beta": "rad",
+      "gearMesh.phi_t": "rad",
+      "gearMesh.m_t": "m",
+      "gearMesh.beta_b": "rad",
+      "gearMesh.r_p1": "m",
+      "gearMesh.r_p2": "m",
+      "gearMesh.r_b1": "m",
+      "gearMesh.r_b2": "m",
+      "gearMesh.a_centre": "m",
+      "end1.flange.ax.f": "N",
+      "gearMesh.F_loa": "N",
+      "gearMesh.F_tang": "N",
+      "gearMesh.F_ax1": "N",
+      "gearMesh.M_1[1]": "N.m",
+      "gearMesh.M_1[2]": "N.m",
+      "gearMesh.M_2[1]": "N.m",
+      "gearMesh.M_2[2]": "N.m",
+      "support2.flange.ax.f": "N"
+    },
+    "display_units": {
+      "gearMesh.phi_n": "deg",
+      "gearMesh.beta": "deg",
+      "gearMesh.phi_t": "deg",
+      "gearMesh.beta_b": "deg"
+    },
+    "format": "npz",
+    "bytes": 61747,
+    "record": {
+      "schema": 1,
+      "record_id": "57878569922d41d95af187dcd9dcaa9276ebd3fec2d64421c841745f040ca566",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-11-28T00:21:00",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "f2bec6bb0b971af77041a9dc1e0d2196",
+        "impact_fmu_id": "_ics_testmodels_gearmeshinternalhelicalthrustcheck_20261128_002050_c7e192f",
+        "model_description_sha256": "c1bd0cb599292cdc5db81ebf17dcd07f3f4847c337284bec5f936265aa7fb1ba"
+      },
+      "experiment": {
+        "case_entry_sha256": "c089a5fd0aa1c40542b5625343b056625e64e8eb25800e067389f53b16b85a66",
+        "descriptor": "impact workspace 'rotordynamicsdevelopment'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_ics_testmodels_gearmeshinternalhelicalthrustcheck_20261128_002207_d8e1da9",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rotordynamicsdevelopment",
+        "definition_sha256": "f0d7260328aa4142494333b72632649f22b93258180c02ac4e5cdd8d3e5bf132"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.GearMeshInternalHelicalThrustCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ],
+        "modifiers": {
+          "gearMesh.beta": 0.5235987755982988
+        }
+      },
+      "result": {
+        "bytes": 61747,
+        "file": "GearMeshInternalHelicalThrustCheck_beta30.npz",
+        "format": "npz",
+        "sha256": "c990763456ed32e3d8b4092767d0a94377b35f96326415afac7134c61f6ff4b9"
+      },
+      "run": {
+        "utc": "2026-11-28T00:22:10+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "1ef515cd3b951e833854e3621a3336e8021634ab",
+          "dirty": false
+        }
+      }
     }
   },
   {
@@ -3267,18 +4033,14 @@
       "time"
     ],
     "metrics": {
-      "solver": "CVode",
-      "linear_multistep_method": "BDF",
-      "nonlinear_solver": "Newton",
-      "linear_solver_type": "DENSE",
+      "solver": "Radau5(explicit)",
       "rtol": 1e-10,
-      "cpu_time": 1.0820102869765833,
-      "steps": 13995,
-      "rhs_evaluations": 17653,
-      "jacobian_evaluations": 267,
+      "cpu_time": 0.5708037779986626,
+      "steps": 6276,
+      "rhs_evaluations": 37941,
+      "jacobian_evaluations": 442,
       "time_events": 1,
-      "error_test_failures": 709,
-      "convergence_failures": 2,
+      "error_test_failures": 407,
       "state_events": 35,
       "kind": "dynamic"
     },
@@ -3321,28 +4083,28 @@
       "gearMesh.phi_t": "deg"
     },
     "format": "npz",
-    "bytes": 162909,
+    "bytes": 158906,
     "record": {
       "schema": 1,
-      "record_id": "78907ef5928899e936d95073d2a9a4a0986126cc426bed71905c5f777e832c45",
+      "record_id": "bded31f52b2eb56fa46f94b5ad300f17c09572065a30b2afee5a919cb05e500f",
       "executable": {
         "fmi_version": "2.0",
-        "generation_date": "2026-11-09T18:32:38",
+        "generation_date": "2026-11-28T00:20:33",
         "generation_tool": "Optimica Compiler Toolkit",
-        "guid": "79aca71291ec4883be355ac4bdd63f18",
-        "impact_fmu_id": "_tordynamics_testmodels_gearmeshinternalratiocheck_20261109_183229_9a40629",
-        "model_description_sha256": "1c78effb09d88947f50b5ab68f9573ddbed5c3762f07491a7f7eeccba2e94777"
+        "guid": "c6ff41a31013ff6ece3a4d26c4b2f00d",
+        "impact_fmu_id": "_tordynamics_testmodels_gearmeshinternalratiocheck_20261128_002023_b9ef164",
+        "model_description_sha256": "c417b091f836eb29dc7d86dd71d6d80a61856632f101f371f9d0c05aaaebb8fd"
       },
       "experiment": {
-        "case_entry_sha256": "3722e2827fe3a4bae99e5b18260db1dfaeba963a70edc712c6823a45e422b785",
+        "case_entry_sha256": "390987e5fe3579315671f701969603ae0478eacfae5609209234fb8370870816",
         "descriptor": "impact workspace 'rotordynamicsdevelopment'",
         "engine": "impact",
         "impact_case_id": "case_1",
-        "impact_experiment_id": "_tordynamics_testmodels_gearmeshinternalratiocheck_20261109_183229_65c67d9",
+        "impact_experiment_id": "_tordynamics_testmodels_gearmeshinternalratiocheck_20261128_002023_24d7cf7",
         "released": true,
         "rtol_factor": 1.0,
         "workspace": "rotordynamicsdevelopment",
-        "definition_sha256": "0037702dec7507db3ca9b2d4e0a8cf42209db484d32b96f5b92199d5da4725cc"
+        "definition_sha256": "9e966b5a7afd2eb911ecd095977c74f0d2783cc4e73cd6f77cd2ba52c463e1fd"
       },
       "model": {
         "class": "RotorDynamics.TestModels.GearMeshInternalRatioCheck",
@@ -3354,16 +4116,16 @@
         ]
       },
       "result": {
-        "bytes": 162909,
+        "bytes": 158906,
         "file": "GearMeshInternalRatioCheck.npz",
         "format": "npz",
-        "sha256": "31eefbb20320a6b1ea3230d8fc2892cd67bdb6b2f0c3dce56eb6a8cff04f79f1"
+        "sha256": "5c2640ee386afc4c8bbb9914b8f1200c53039bc7ab8716a83571d140c898acb4"
       },
       "run": {
-        "utc": "2026-11-09T18:32:51+00:00",
+        "utc": "2026-11-28T00:20:37+00:00",
         "modcheck": {
           "api": 1,
-          "commit": "6466931d521ec981441bcd6673ac3abaa734c22f",
+          "commit": "1ef515cd3b951e833854e3621a3336e8021634ab",
           "dirty": false
         }
       }
@@ -4642,18 +5404,14 @@
       "time"
     ],
     "metrics": {
-      "solver": "CVode",
-      "linear_multistep_method": "BDF",
-      "nonlinear_solver": "Newton",
-      "linear_solver_type": "DENSE",
+      "solver": "Radau5(explicit)",
       "rtol": 1e-10,
-      "cpu_time": 1.10130285192281,
-      "steps": 13792,
-      "rhs_evaluations": 17602,
-      "jacobian_evaluations": 265,
+      "cpu_time": 0.5843459219904616,
+      "steps": 6262,
+      "rhs_evaluations": 37772,
+      "jacobian_evaluations": 451,
       "time_events": 1,
-      "error_test_failures": 744,
-      "convergence_failures": 0,
+      "error_test_failures": 414,
       "state_events": 39,
       "kind": "dynamic"
     },
@@ -4688,28 +5446,28 @@
       "gearMesh.phi_t": "deg"
     },
     "format": "npz",
-    "bytes": 107129,
+    "bytes": 101388,
     "record": {
       "schema": 1,
-      "record_id": "bc717c4ee6103b4a34d6f29d0986c5dae2e36b7dc4135cdb914863ce535de016",
+      "record_id": "b56a04103ae2c4f0de5fdad58d130714c8eb6c08cc1ead7f7e9b32db1dff399b",
       "executable": {
         "fmi_version": "2.0",
-        "generation_date": "2026-11-09T18:32:17",
+        "generation_date": "2026-11-28T00:20:20",
         "generation_tool": "Optimica Compiler Toolkit",
-        "guid": "542af772718c5908c921100be42b3278",
-        "impact_fmu_id": "rotordynamics_testmodels_gearmeshratiocheck_20261109_183208_3506b03",
-        "model_description_sha256": "59d364560148e4124a8a9e32539a1d9474c5ad28f811230ce023e6521b19ed60"
+        "guid": "f73343e9d4231085f9b699478181e7e",
+        "impact_fmu_id": "rotordynamics_testmodels_gearmeshratiocheck_20261128_002006_e9db7de",
+        "model_description_sha256": "c13d20536062741285eb2de255e7ff1628c9bc53f05627378b5b933ed76569e1"
       },
       "experiment": {
-        "case_entry_sha256": "3881ba45f38eab9139687d84d1d1472e761692ea60d11a086788720fdace938c",
+        "case_entry_sha256": "31544b1f374504b3ed9bb2b7d4d7cfb81643c10eaf2ac99b9729adafc929c838",
         "descriptor": "impact workspace 'rotordynamicsdevelopment'",
         "engine": "impact",
         "impact_case_id": "case_1",
-        "impact_experiment_id": "rotordynamics_testmodels_gearmeshratiocheck_20261109_183208_75d7f70",
+        "impact_experiment_id": "rotordynamics_testmodels_gearmeshratiocheck_20261128_002006_8836dfa",
         "released": true,
         "rtol_factor": 1.0,
         "workspace": "rotordynamicsdevelopment",
-        "definition_sha256": "81ac2d34a21a5428016ca0ecbd1e10cb115a9f9011d7074ef78fd7ac58f5635d"
+        "definition_sha256": "4041a332a44630071a791363bba9c87796e6bad64caf6f2e8d12f79135b4749b"
       },
       "model": {
         "class": "RotorDynamics.TestModels.GearMeshRatioCheck",
@@ -4721,16 +5479,16 @@
         ]
       },
       "result": {
-        "bytes": 107129,
+        "bytes": 101388,
         "file": "GearMeshRatioCheck.npz",
         "format": "npz",
-        "sha256": "31da646de6ca4cfd01c52a10a233163ee0ec6fd1509771e5c467a22e9221fe48"
+        "sha256": "a55c6952c3f07d158e53604d946e98a20bfba6749a2b1569475a563c258068eb"
       },
       "run": {
-        "utc": "2026-11-09T18:32:29+00:00",
+        "utc": "2026-11-28T00:20:23+00:00",
         "modcheck": {
           "api": 1,
-          "commit": "6466931d521ec981441bcd6673ac3abaa734c22f",
+          "commit": "1ef515cd3b951e833854e3621a3336e8021634ab",
           "dirty": false
         }
       }
@@ -4769,18 +5527,14 @@
       "time"
     ],
     "metrics": {
-      "solver": "CVode",
-      "linear_multistep_method": "BDF",
-      "nonlinear_solver": "Newton",
-      "linear_solver_type": "DENSE",
+      "solver": "Radau5(explicit)",
       "rtol": 1e-10,
-      "cpu_time": 1.1512446000706404,
-      "steps": 14063,
-      "rhs_evaluations": 17938,
-      "jacobian_evaluations": 268,
+      "cpu_time": 0.5975639500102261,
+      "steps": 6142,
+      "rhs_evaluations": 37268,
+      "jacobian_evaluations": 452,
       "time_events": 1,
-      "error_test_failures": 770,
-      "convergence_failures": 0,
+      "error_test_failures": 412,
       "state_events": 39,
       "kind": "dynamic"
     },
@@ -4815,28 +5569,28 @@
       "gearMesh.phi_t": "deg"
     },
     "format": "npz",
-    "bytes": 107317,
+    "bytes": 100577,
     "record": {
       "schema": 1,
-      "record_id": "497dd1a1fc7982425c0eca96b94cf9b909dc0fcb54d3a4626d3c85214d338367",
+      "record_id": "6f7736847b6786ddf4c2c6c2b400fbc9a30e498e351266ce79ddd2f4efb9b97d",
       "executable": {
         "fmi_version": "2.0",
-        "generation_date": "2026-11-09T18:32:17",
+        "generation_date": "2026-11-28T00:20:20",
         "generation_tool": "Optimica Compiler Toolkit",
-        "guid": "542af772718c5908c921100be42b3278",
-        "impact_fmu_id": "rotordynamics_testmodels_gearmeshratiocheck_20261109_183208_3506b03",
-        "model_description_sha256": "59d364560148e4124a8a9e32539a1d9474c5ad28f811230ce023e6521b19ed60"
+        "guid": "f73343e9d4231085f9b699478181e7e",
+        "impact_fmu_id": "rotordynamics_testmodels_gearmeshratiocheck_20261128_002006_e9db7de",
+        "model_description_sha256": "c13d20536062741285eb2de255e7ff1628c9bc53f05627378b5b933ed76569e1"
       },
       "experiment": {
-        "case_entry_sha256": "1a6a9bbfb50af34af8334e3c14e525a000f3163526bcbac498f014a99a58004e",
+        "case_entry_sha256": "56860b07905e0a6220268d4663c832033d8bff29bbd0fe2188aa39f01d7a1f05",
         "descriptor": "impact workspace 'rotordynamicsdevelopment'",
         "engine": "impact",
         "impact_case_id": "case_1",
-        "impact_experiment_id": "rotordynamics_testmodels_gearmeshratiocheck_20261109_185237_ab2c926",
+        "impact_experiment_id": "rotordynamics_testmodels_gearmeshratiocheck_20261128_002103_44288b5",
         "released": true,
         "rtol_factor": 1.0,
         "workspace": "rotordynamicsdevelopment",
-        "definition_sha256": "0cc9317097bd8e3a7fdb09bdeeaa284cd0f141a7165b8b8b69222eca367fcda6"
+        "definition_sha256": "88a19f6c0550a2710828b22a3a215202351df37699cad9f0d55e297a4b9c6c8a"
       },
       "model": {
         "class": "RotorDynamics.TestModels.GearMeshRatioCheck",
@@ -4851,16 +5605,16 @@
         }
       },
       "result": {
-        "bytes": 107317,
+        "bytes": 100577,
         "file": "GearMeshRatioCheck_phi14_5.npz",
         "format": "npz",
-        "sha256": "1a146be91d889774f6a172ca49ca5828d9893c8e368e5426569193d16a717c0a"
+        "sha256": "b1f7fb1089dad4a9999f50f116c2b521446da4865a9224ae7d1ae7635bdb2839"
       },
       "run": {
-        "utc": "2026-11-09T18:52:48+00:00",
+        "utc": "2026-11-28T00:21:05+00:00",
         "modcheck": {
           "api": 1,
-          "commit": "6466931d521ec981441bcd6673ac3abaa734c22f",
+          "commit": "1ef515cd3b951e833854e3621a3336e8021634ab",
           "dirty": false
         }
       }
@@ -4899,18 +5653,14 @@
       "time"
     ],
     "metrics": {
-      "solver": "CVode",
-      "linear_multistep_method": "BDF",
-      "nonlinear_solver": "Newton",
-      "linear_solver_type": "DENSE",
+      "solver": "Radau5(explicit)",
       "rtol": 1e-10,
-      "cpu_time": 1.0584599350113422,
-      "steps": 13815,
-      "rhs_evaluations": 17611,
-      "jacobian_evaluations": 269,
+      "cpu_time": 0.6059186540078372,
+      "steps": 6148,
+      "rhs_evaluations": 37095,
+      "jacobian_evaluations": 430,
       "time_events": 1,
-      "error_test_failures": 748,
-      "convergence_failures": 1,
+      "error_test_failures": 402,
       "state_events": 37,
       "kind": "dynamic"
     },
@@ -4945,28 +5695,28 @@
       "gearMesh.phi_t": "deg"
     },
     "format": "npz",
-    "bytes": 107469,
+    "bytes": 102000,
     "record": {
       "schema": 1,
-      "record_id": "621aa48edbdb808656bca55d13240b919da80f613cfd257d0ed45e5eb8040cff",
+      "record_id": "413a5030bf7d420f10ae4c61a927858da74a82bfa83e61ea3e350f9272a27863",
       "executable": {
         "fmi_version": "2.0",
-        "generation_date": "2026-11-09T18:32:17",
+        "generation_date": "2026-11-28T00:20:20",
         "generation_tool": "Optimica Compiler Toolkit",
-        "guid": "542af772718c5908c921100be42b3278",
-        "impact_fmu_id": "rotordynamics_testmodels_gearmeshratiocheck_20261109_183208_3506b03",
-        "model_description_sha256": "59d364560148e4124a8a9e32539a1d9474c5ad28f811230ce023e6521b19ed60"
+        "guid": "f73343e9d4231085f9b699478181e7e",
+        "impact_fmu_id": "rotordynamics_testmodels_gearmeshratiocheck_20261128_002006_e9db7de",
+        "model_description_sha256": "c13d20536062741285eb2de255e7ff1628c9bc53f05627378b5b933ed76569e1"
       },
       "experiment": {
-        "case_entry_sha256": "2c064396daa4e51300e8a4d34ebd01bf704c53fdd2c1baa666b4ef62c65b10f2",
+        "case_entry_sha256": "56db4c2cb0f00a05ea8c9dd85f0e784147b56bb117afd00ea45f25fa8ecf6362",
         "descriptor": "impact workspace 'rotordynamicsdevelopment'",
         "engine": "impact",
         "impact_case_id": "case_1",
-        "impact_experiment_id": "rotordynamics_testmodels_gearmeshratiocheck_20261109_185249_0a4b542",
+        "impact_experiment_id": "rotordynamics_testmodels_gearmeshratiocheck_20261128_002105_4678e87",
         "released": true,
         "rtol_factor": 1.0,
         "workspace": "rotordynamicsdevelopment",
-        "definition_sha256": "cb3d50bba127fc1c24f343c03b1638e8d04aa5f376dae8071851946949f353e8"
+        "definition_sha256": "a9a81d60f2f7881be6e725131c8f93728b76c854f387618caf860aa016169914"
       },
       "model": {
         "class": "RotorDynamics.TestModels.GearMeshRatioCheck",
@@ -4981,16 +5731,114 @@
         }
       },
       "result": {
-        "bytes": 107469,
+        "bytes": 102000,
         "file": "GearMeshRatioCheck_phi25.npz",
         "format": "npz",
-        "sha256": "0bc23c31525f695ffff5695efb585da0b1d4d29a6b2aac81c285408f37840f5d"
+        "sha256": "036d883db0a888c8d958b08876dac10dd1cec715fb6fda7cb54a307ace127bd7"
       },
       "run": {
-        "utc": "2026-11-09T18:53:01+00:00",
+        "utc": "2026-11-28T00:21:08+00:00",
         "modcheck": {
           "api": 1,
-          "commit": "6466931d521ec981441bcd6673ac3abaa734c22f",
+          "commit": "1ef515cd3b951e833854e3621a3336e8021634ab",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "GearMeshRatioSteadyInitCheck",
+    "model": "RotorDynamics.TestModels.GearMeshRatioSteadyInitCheck",
+    "variables": [
+      "gear1.flange_a.phi[1]",
+      "gear1.flange_a.phi[2]",
+      "gear1.omega",
+      "gear2.flange_a.phi[1]",
+      "gear2.flange_a.phi[2]",
+      "gear2.omega",
+      "gearMesh.F_loa",
+      "gearMesh.F_sep",
+      "gearMesh.F_tang",
+      "gearMesh.delta",
+      "gearMesh.tau_1",
+      "gearMesh.tau_2",
+      "time"
+    ],
+    "metrics": {
+      "solver": "Radau5(explicit)",
+      "rtol": 1e-10,
+      "cpu_time": 0.1364900479966309,
+      "steps": 1000,
+      "rhs_evaluations": 4003,
+      "jacobian_evaluations": 1,
+      "error_test_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rotordynamicsdevelopment'",
+    "units": {
+      "gear1.omega": "rad/s",
+      "gear1.flange_a.phi[1]": "rad",
+      "gear1.flange_a.phi[2]": "rad",
+      "gearMesh.delta": "m",
+      "gearMesh.F_loa": "N",
+      "gearMesh.F_tang": "N",
+      "gearMesh.F_sep": "N",
+      "gearMesh.tau_1": "N.m",
+      "gearMesh.tau_2": "N.m",
+      "gear2.omega": "rad/s",
+      "gear2.flange_a.phi[1]": "rad",
+      "gear2.flange_a.phi[2]": "rad"
+    },
+    "display_units": {
+      "gear1.flange_a.phi[1]": "deg",
+      "gear1.flange_a.phi[2]": "deg",
+      "gear2.flange_a.phi[1]": "deg",
+      "gear2.flange_a.phi[2]": "deg"
+    },
+    "format": "npz",
+    "bytes": 24991,
+    "record": {
+      "schema": 1,
+      "record_id": "d2042abfc8ec37dffcbae0489482f586242d74e22f396720ed7a2914b53f37b5",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-11-28T00:22:44",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "982055e0f98121caefa55de3166f3710",
+        "impact_fmu_id": "_rdynamics_testmodels_gearmeshratiosteadyinitcheck_20261128_002234_661a4c8",
+        "model_description_sha256": "f06789d7daec4da1b80fb7e0491dd68d401a7c0848620e8d2bf8437f90a8c08c"
+      },
+      "experiment": {
+        "case_entry_sha256": "2b6f9e3735636a7b79052d96f2e71ed6babf551f323dbf7f40636390de6f151a",
+        "descriptor": "impact workspace 'rotordynamicsdevelopment'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_rdynamics_testmodels_gearmeshratiosteadyinitcheck_20261128_002234_61a23f7",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rotordynamicsdevelopment",
+        "definition_sha256": "ec181da84cbf08012a1331536df1052646c5f333b7b54bf6222e6a06a4f25090"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.GearMeshRatioSteadyInitCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 24991,
+        "file": "GearMeshRatioSteadyInitCheck.npz",
+        "format": "npz",
+        "sha256": "5228c11e8890ae7a8d61466b25a950e543093510de88d6f87b39054ba10ee3ec"
+      },
+      "run": {
+        "utc": "2026-11-28T00:22:46+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "1ef515cd3b951e833854e3621a3336e8021634ab",
           "dirty": false
         }
       }
@@ -5344,6 +6192,92 @@
       "convergence_failures": 0,
       "state_events": 3,
       "kind": "dynamic"
+    }
+  },
+  {
+    "name": "GearboxToothFaultSteadyStartDemo",
+    "model": "RotorDynamics.Examples.GearboxToothFaultSteadyStartDemo",
+    "variables": [
+      "gear1.omega",
+      "gear2.omega",
+      "gearMesh.F_loa",
+      "gearMesh.delta",
+      "gearMesh.e_ste",
+      "gearMesh.env1",
+      "housingA_acc.a_out[1]",
+      "housingA_acc.a_out[2]",
+      "time"
+    ],
+    "metrics": {
+      "solver": "Radau5(explicit)",
+      "rtol": 1e-07,
+      "cpu_time": 11.120402307991753,
+      "steps": 21060,
+      "rhs_evaluations": 158075,
+      "jacobian_evaluations": 16045,
+      "time_events": 3,
+      "error_test_failures": 1334,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rotordynamicsdevelopment'",
+    "units": {
+      "gearMesh.delta": "m",
+      "housingA_acc.a_out[1]": "m/s2",
+      "housingA_acc.a_out[2]": "m/s2",
+      "gear1.omega": "rad/s",
+      "gearMesh.e_ste": "m",
+      "gearMesh.env1": "1",
+      "gearMesh.F_loa": "N",
+      "gear2.omega": "rad/s"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 767037,
+    "record": {
+      "schema": 1,
+      "record_id": "ef8d3c3b39237a9e86206972535014ae9dccd58c691d08cf668383b6e888a426",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-11-28T00:23:29",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "c4f0972e91d557914f1b3229263422",
+        "impact_fmu_id": "_ynamics_examples_gearboxtoothfaultsteadystartdemo_20261128_002317_248b380",
+        "model_description_sha256": "1421e0d9ae02bb98820b0a2cb52d2f97c699fa7c315bfa6575b9006dc2e762df"
+      },
+      "experiment": {
+        "case_entry_sha256": "6ec0e9c095a12c7ac688460dc23b4f45d69c29a9dd455d03ec53545a283f2ab4",
+        "descriptor": "impact workspace 'rotordynamicsdevelopment'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_ynamics_examples_gearboxtoothfaultsteadystartdemo_20261128_002317_dc189e2",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rotordynamicsdevelopment",
+        "definition_sha256": "413a8c8d5fc18e44bbd0197abfc68da3ece2ffec4d7d26996de5c45ca00785c5"
+      },
+      "model": {
+        "class": "RotorDynamics.Examples.GearboxToothFaultSteadyStartDemo",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 767037,
+        "file": "GearboxToothFaultSteadyStartDemo.npz",
+        "format": "npz",
+        "sha256": "14521c1506a685c0534d9dd69f0576607663d7483e6c724bda84b614f5278d75"
+      },
+      "run": {
+        "utc": "2026-11-28T00:23:43+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "1ef515cd3b951e833854e3621a3336e8021634ab",
+          "dirty": false
+        }
+      }
     }
   },
   {
@@ -9279,6 +10213,127 @@
         "modcheck": {
           "api": 1,
           "commit": "6466931d521ec981441bcd6673ac3abaa734c22f",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "PlanetarySteadyInitCheck",
+    "model": "RotorDynamics.TestModels.PlanetarySteadyInitCheck",
+    "variables": [
+      "F_sp_max",
+      "F_sp_mean",
+      "F_sp_min",
+      "gearbox.carrier.omega",
+      "gearbox.meshRP[1].F_loa",
+      "gearbox.meshRP[2].F_loa",
+      "gearbox.meshRP[3].F_loa",
+      "gearbox.meshRP[4].F_loa",
+      "gearbox.meshSP[1].F_loa",
+      "gearbox.meshSP[2].F_loa",
+      "gearbox.meshSP[3].F_loa",
+      "gearbox.meshSP[4].F_loa",
+      "gearbox.planet[1].omega",
+      "gearbox.planet[1].r_c[1]",
+      "gearbox.planet[1].r_c[2]",
+      "gearbox.planet[2].omega",
+      "gearbox.planet[2].r_c[1]",
+      "gearbox.planet[2].r_c[2]",
+      "gearbox.planet[3].omega",
+      "gearbox.planet[3].r_c[1]",
+      "gearbox.planet[3].r_c[2]",
+      "gearbox.planet[4].omega",
+      "gearbox.planet[4].r_c[1]",
+      "gearbox.planet[4].r_c[2]",
+      "gearbox.sun.omega",
+      "loadShareSpread",
+      "time"
+    ],
+    "metrics": {
+      "solver": "Radau5(explicit)",
+      "rtol": 1e-10,
+      "cpu_time": 3.575233437004499,
+      "steps": 2244,
+      "rhs_evaluations": 23538,
+      "jacobian_evaluations": 2237,
+      "time_events": 1,
+      "error_test_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rotordynamicsdevelopment'",
+    "units": {
+      "gearbox.planet[1].omega": "rad/s",
+      "gearbox.planet[2].omega": "rad/s",
+      "gearbox.planet[3].omega": "rad/s",
+      "gearbox.planet[4].omega": "rad/s",
+      "gearbox.sun.omega": "rad/s",
+      "gearbox.carrier.omega": "rad/s",
+      "gearbox.planet[1].r_c[1]": "m",
+      "gearbox.planet[1].r_c[2]": "m",
+      "gearbox.planet[2].r_c[1]": "m",
+      "gearbox.planet[2].r_c[2]": "m",
+      "gearbox.planet[3].r_c[1]": "m",
+      "gearbox.planet[3].r_c[2]": "m",
+      "gearbox.planet[4].r_c[1]": "m",
+      "gearbox.planet[4].r_c[2]": "m",
+      "gearbox.meshSP[1].F_loa": "N",
+      "gearbox.meshSP[2].F_loa": "N",
+      "gearbox.meshSP[3].F_loa": "N",
+      "gearbox.meshSP[4].F_loa": "N",
+      "gearbox.meshRP[1].F_loa": "N",
+      "gearbox.meshRP[2].F_loa": "N",
+      "gearbox.meshRP[3].F_loa": "N",
+      "gearbox.meshRP[4].F_loa": "N",
+      "F_sp_max": "N",
+      "F_sp_min": "N",
+      "F_sp_mean": "N"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 244191,
+    "record": {
+      "schema": 1,
+      "record_id": "15124ceedef2b8ce662f6b822ddf73f309da0d18bf2dcbbe63cd4f53d5e52db3",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-11-28T00:23:09",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "58ae948fbfae747d15a76239bfa26573",
+        "impact_fmu_id": "rotordynamics_testmodels_planetarysteadyinitcheck_20261128_002246_05f98d6",
+        "model_description_sha256": "06e81ccb8ef4d3ad77df591584d43697ceb3b8daeb0bdfbe1e6974f47584ee7a"
+      },
+      "experiment": {
+        "case_entry_sha256": "861be3a15c541a6b53d5cbe9dc79e246dd2b420561192d1150ff5be8991e1c65",
+        "descriptor": "impact workspace 'rotordynamicsdevelopment'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "rotordynamics_testmodels_planetarysteadyinitcheck_20261128_002246_36cc8ec",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rotordynamicsdevelopment",
+        "definition_sha256": "bcf646c5d21fac59ffcf8fbfad2b40ce1b8916ab66dab88b7a99ff0eba6a7c96"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.PlanetarySteadyInitCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 244191,
+        "file": "PlanetarySteadyInitCheck.npz",
+        "format": "npz",
+        "sha256": "58c6ba8ba675c3fa0bbda3187e4744e2dbef54189a9f7b241113d7165cb307fd"
+      },
+      "run": {
+        "utc": "2026-11-28T00:23:17+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "1ef515cd3b951e833854e3621a3336e8021634ab",
           "dirty": false
         }
       }

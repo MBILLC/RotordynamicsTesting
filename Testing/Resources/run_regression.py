@@ -31,9 +31,12 @@ HERE = Path(__file__).resolve().parent  # .../Rotordynamicsdevelopment/Testing/R
 CONFIG = HERE / "regression_cases.yaml"
 REF_DIR = HERE / "ReferenceResults"
 
-# Usual sibling layout: local_projects/ModCheck next to this project's own checkout.
-DEFAULT_MODCHECK = (HERE.parent.parent.parent / "ModCheck" / "ModCheck"
-                    / "Resources" / "regression_testing.py")
+# Usual sibling layout: local_projects/ModCheck next to this project's own checkout. ModCheck
+# moved its harness into a ModCheck/ package folder; the old location is kept as a fallback.
+_MODCHECK_RES = HERE.parent.parent.parent / "ModCheck" / "ModCheck" / "Resources"
+DEFAULT_MODCHECK = next((c for c in (_MODCHECK_RES / "ModCheck" / "regression_testing.py",
+                                     _MODCHECK_RES / "regression_testing.py") if c.exists()),
+                        _MODCHECK_RES / "ModCheck" / "regression_testing.py")
 
 # This project names its notebook report dir "Notebooks", not ModCheck's own
 # default "NotebookReports" -- same convention restore_reports.py applies.

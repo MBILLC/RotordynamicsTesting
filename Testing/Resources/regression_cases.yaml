@@ -522,6 +522,11 @@ cases:
     # nine checks fail; at 1e-8 every check is exactly 0.0. Loosening `tolerance` instead
     # would have hidden a real solver requirement behind a wider band.
     rtol: 1.0e-10
+    # Radau5ODE (2026-11-13): this rig's mesh mode is lightly damped (zeta ~0.02-0.06). CVODE's
+    # BDF orders 3-5 are not A-stable there and BDF2 (maxord 2) over-damps the mode 11-20 % against
+    # its linearized eigenvalue; Radau5ODE (A-stable, order 5) matches it to 0.1 %. References
+    # re-stored with it. See sim:impact-execution-debugging sec 10.5.
+    solver: Radau5ODE
     modifiers: {}
     variables: [time, tau_load, omega1, gearMesh.z1, gearMesh.z2, gearMesh.m_n,
                 gearMesh.phi_n, gearMesh.beta, gearMesh.phi_t, gearMesh.m_t,
@@ -549,6 +554,7 @@ cases:
     # cancelling terms are subtracted rather than added, and the ring's larger inertia stretches
     # the ringdown envelope from 3.9 ms to 4.8 ms.
     rtol: 1.0e-10
+    solver: Radau5ODE
     modifiers: {}
     # s_int, a_centre, r_a2 and eps_alpha are the four DERIVED parameters the internal branch
     # computes differently; F_1[1] is the separating-force direction, the one qualitative sign
@@ -1163,6 +1169,7 @@ cases:
     # the 100x-loosened re-simulation has to land on the 1e-8 this model needs rather than on
     # 1e-6. Measured at 1e-8: seven checks fail, the forces 0.31% out. At 1e-10: all pass.
     rtol: 1.0e-10
+    solver: Radau5ODE
     modifiers: {}
     variables: [time, tau_load, gearMesh.z1, gearMesh.z2, gearMesh.m_n, gearMesh.phi_n,
                 gearMesh.beta, gearMesh.phi_t, gearMesh.beta_b, gearMesh.m_t,
@@ -1184,6 +1191,7 @@ cases:
     # Same 1e-10 as the external twin, for the same reason: every force is proportional to
     # gearMesh.delta, a 5.6 um cancellation of two large rotating terms.
     rtol: 1.0e-10
+    solver: Radau5ODE
     modifiers: {}
     variables: [time, tau_load, gearMesh.z1, gearMesh.z2, gearMesh.m_n, gearMesh.phi_n,
                 gearMesh.beta, gearMesh.phi_t, gearMesh.beta_b, gearMesh.m_t,
@@ -2301,6 +2309,7 @@ cases:
     final_time: 0.2
     ncp: 2000
     rtol: 1.000000000e-10
+    solver: Radau5ODE
     modifiers: {gearMesh.phi_n: 0.2530727415391778}
     variables: [time, tau_load, omega1, gearMesh.z1, gearMesh.z2, gearMesh.m_n, gearMesh.phi_n, gearMesh.beta, gearMesh.phi_t, gearMesh.m_t, gearMesh.r_p1, gearMesh.r_p2, gearMesh.r_b1, gearMesh.r_b2, gearMesh.a_centre, gearMesh.eps_alpha, gearMesh.k_mesh, gearMesh.c_mesh_used, gearMesh.i_ratio, gearMesh.delta, gearMesh.F_loa, gearMesh.F_tang, gearMesh.F_sep, gearMesh.tau_1, gearMesh.tau_2, gear1.omega, gear2.omega]
   - name: GearMeshRatioCheck_phi25
@@ -2310,6 +2319,7 @@ cases:
     final_time: 0.2
     ncp: 2000
     rtol: 1.000000000e-10
+    solver: Radau5ODE
     modifiers: {gearMesh.phi_n: 0.4363323129985824}
     variables: [time, tau_load, omega1, gearMesh.z1, gearMesh.z2, gearMesh.m_n, gearMesh.phi_n, gearMesh.beta, gearMesh.phi_t, gearMesh.m_t, gearMesh.r_p1, gearMesh.r_p2, gearMesh.r_b1, gearMesh.r_b2, gearMesh.a_centre, gearMesh.eps_alpha, gearMesh.k_mesh, gearMesh.c_mesh_used, gearMesh.i_ratio, gearMesh.delta, gearMesh.F_loa, gearMesh.F_tang, gearMesh.F_sep, gearMesh.tau_1, gearMesh.tau_2, gear1.omega, gear2.omega]
 
@@ -2321,6 +2331,7 @@ cases:
     final_time: 0.2
     ncp: 2000
     rtol: 1.000000000e-10
+    solver: Radau5ODE
     modifiers: {gearMesh.beta: 0.17453292519943295}
     variables: [time, tau_load, gearMesh.z1, gearMesh.z2, gearMesh.m_n, gearMesh.phi_n, gearMesh.beta, gearMesh.phi_t, gearMesh.beta_b, gearMesh.m_t, gearMesh.r_p1, gearMesh.r_p2, gearMesh.r_b1, gearMesh.r_b2, gearMesh.eps_alpha, gearMesh.eps_beta, gearMesh.eps_gamma, gearMesh.F_loa, gearMesh.F_tang, gearMesh.F_ax1, gearMesh.M_1*, gearMesh.M_2*, end1.flange.ax.f, support2.flange.ax.f, gearMesh.F_sep]
   - name: GearMeshHelicalThrustCheck_beta30
@@ -2330,6 +2341,7 @@ cases:
     final_time: 0.2
     ncp: 2000
     rtol: 1.000000000e-10
+    solver: Radau5ODE
     modifiers: {gearMesh.beta: 0.5235987755982988}
     variables: [time, tau_load, gearMesh.z1, gearMesh.z2, gearMesh.m_n, gearMesh.phi_n, gearMesh.beta, gearMesh.phi_t, gearMesh.beta_b, gearMesh.m_t, gearMesh.r_p1, gearMesh.r_p2, gearMesh.r_b1, gearMesh.r_b2, gearMesh.eps_alpha, gearMesh.eps_beta, gearMesh.eps_gamma, gearMesh.F_loa, gearMesh.F_tang, gearMesh.F_ax1, gearMesh.M_1*, gearMesh.M_2*, end1.flange.ax.f, support2.flange.ax.f, gearMesh.F_sep]
   - name: GearMeshHelicalThrustCheck_beta10_LH
@@ -2339,6 +2351,7 @@ cases:
     final_time: 0.2
     ncp: 2000
     rtol: 1.000000000e-10
+    solver: Radau5ODE
     modifiers: {gearMesh.beta: 0.17453292519943295, gearMesh.rightHandGear1: false}
     variables: [time, tau_load, gearMesh.z1, gearMesh.z2, gearMesh.m_n, gearMesh.phi_n, gearMesh.beta, gearMesh.phi_t, gearMesh.beta_b, gearMesh.m_t, gearMesh.r_p1, gearMesh.r_p2, gearMesh.r_b1, gearMesh.r_b2, gearMesh.eps_alpha, gearMesh.eps_beta, gearMesh.eps_gamma, gearMesh.F_loa, gearMesh.F_tang, gearMesh.F_ax1, gearMesh.M_1*, gearMesh.M_2*, end1.flange.ax.f, support2.flange.ax.f, gearMesh.F_sep]
   - name: GearMeshHelicalThrustCheck_beta20_LH
@@ -2348,6 +2361,7 @@ cases:
     final_time: 0.2
     ncp: 2000
     rtol: 1.000000000e-10
+    solver: Radau5ODE
     modifiers: {gearMesh.rightHandGear1: false}
     variables: [time, tau_load, gearMesh.z1, gearMesh.z2, gearMesh.m_n, gearMesh.phi_n, gearMesh.beta, gearMesh.phi_t, gearMesh.beta_b, gearMesh.m_t, gearMesh.r_p1, gearMesh.r_p2, gearMesh.r_b1, gearMesh.r_b2, gearMesh.eps_alpha, gearMesh.eps_beta, gearMesh.eps_gamma, gearMesh.F_loa, gearMesh.F_tang, gearMesh.F_ax1, gearMesh.M_1*, gearMesh.M_2*, end1.flange.ax.f, support2.flange.ax.f, gearMesh.F_sep]
   - name: GearMeshHelicalThrustCheck_beta30_LH
@@ -2357,6 +2371,7 @@ cases:
     final_time: 0.2
     ncp: 2000
     rtol: 1.000000000e-10
+    solver: Radau5ODE
     modifiers: {gearMesh.beta: 0.5235987755982988, gearMesh.rightHandGear1: false}
     variables: [time, tau_load, gearMesh.z1, gearMesh.z2, gearMesh.m_n, gearMesh.phi_n, gearMesh.beta, gearMesh.phi_t, gearMesh.beta_b, gearMesh.m_t, gearMesh.r_p1, gearMesh.r_p2, gearMesh.r_b1, gearMesh.r_b2, gearMesh.eps_alpha, gearMesh.eps_beta, gearMesh.eps_gamma, gearMesh.F_loa, gearMesh.F_tang, gearMesh.F_ax1, gearMesh.M_1*, gearMesh.M_2*, end1.flange.ax.f, support2.flange.ax.f, gearMesh.F_sep]
 
@@ -2368,6 +2383,7 @@ cases:
     final_time: 0.5
     ncp: 2000
     rtol: 1.000000000e-10
+    solver: Radau5ODE
     modifiers: {gearMesh.beta: 0.17453292519943295}
     variables: [time, tau_load, gearMesh.z1, gearMesh.z2, gearMesh.m_n, gearMesh.phi_n, gearMesh.beta, gearMesh.phi_t, gearMesh.beta_b, gearMesh.m_t, gearMesh.r_p1, gearMesh.r_p2, gearMesh.r_b1, gearMesh.r_b2, gearMesh.a_centre, gearMesh.s_int, gearMesh.eps_alpha, gearMesh.eps_beta, gearMesh.eps_gamma, gearMesh.F_loa, gearMesh.F_tang, gearMesh.F_ax1, gearMesh.M_1*, gearMesh.M_2*, err_Fax, err_M1, err_M2, err_omega2, end1.flange.ax.f, support2.flange.ax.f]
     exclude_variables: [err_Fax, err_M1, err_M2, err_omega2]
@@ -2378,6 +2394,7 @@ cases:
     final_time: 0.5
     ncp: 2000
     rtol: 1.000000000e-10
+    solver: Radau5ODE
     modifiers: {gearMesh.beta: 0.5235987755982988}
     variables: [time, tau_load, gearMesh.z1, gearMesh.z2, gearMesh.m_n, gearMesh.phi_n, gearMesh.beta, gearMesh.phi_t, gearMesh.beta_b, gearMesh.m_t, gearMesh.r_p1, gearMesh.r_p2, gearMesh.r_b1, gearMesh.r_b2, gearMesh.a_centre, gearMesh.s_int, gearMesh.eps_alpha, gearMesh.eps_beta, gearMesh.eps_gamma, gearMesh.F_loa, gearMesh.F_tang, gearMesh.F_ax1, gearMesh.M_1*, gearMesh.M_2*, err_Fax, err_M1, err_M2, err_omega2, end1.flange.ax.f, support2.flange.ax.f]
     exclude_variables: [err_Fax, err_M1, err_M2, err_omega2]
@@ -2960,6 +2977,13 @@ cases:
     final_time: 0.7
     ncp: 3500
     rtol: 1.0e-10
+    solver: Radau5ODE
+    # max_rtol (measured 2026-11-28, Radau5ODE, ncp 3500): survives 1e-10, 2e-10, 5e-10; FAILS at 1e-9
+    # (BrentBracketFailed on der(axialProbe.s) at t = 0.4168 s, inside the reversal rattle, where both
+    # helices can be out of contact and nothing locates the floating pinion axially). At 1e-9 it survives
+    # with ncp 7000, so 1e-9 is already marginal. The default rtol_factor 100 would check at 1e-8.
+    # Radau keeps the rattle BDF2 damped out: 1599 flank changes to 0.447 s against 793 to 0.414 s.
+    max_rtol: 5.0e-10
     timeout_seconds: 1800
     modifiers: {}
     variables: [time, meshA.F_ax1, meshB.F_ax1, meshA.sigma, meshB.sigma, meshA.tau_1, meshB.tau_1]
@@ -3286,3 +3310,41 @@ cases:
     modifiers: {rotorWorld.enableAnimation: true, rotorWorld.showForces: true}
     variables: [time, err_delta_coast, err_gap, nFlankChanges, rackPinion.sigma, rackPinion.F_ax1,
                 rackPinion.F_sep, rackPinion.v_rack]
+
+  # ---- Steady-state start (2026-11-13; RotorDynamics decision record 2026-11-13-radau-and-tilt-restraint.md) ----
+  # Each starts AT its operating point, so the reference is flat from t = 0; any drift or startup transient in a
+  # later run is a regression of the initialization, which is exactly what these cases exist to catch.
+  - name: GearMeshRatioSteadyInitCheck
+    enabled: true
+    model: RotorDynamics.TestModels.GearMeshRatioSteadyInitCheck
+    start_time: 0.0
+    final_time: 0.05
+    ncp: 1000
+    rtol: 1.0e-10
+    solver: Radau5ODE
+    modifiers: {}
+    variables: [time, gearMesh.delta, gearMesh.F_loa, gearMesh.F_tang, gearMesh.F_sep, gearMesh.tau_1, gearMesh.tau_2,
+                gear1.omega, gear2.omega, gear1.flange_a.phi*, gear2.flange_a.phi*]
+  - name: PlanetarySteadyInitCheck
+    enabled: true
+    model: RotorDynamics.TestModels.PlanetarySteadyInitCheck
+    start_time: 0.0
+    final_time: 0.02
+    ncp: 2000
+    rtol: 1.0e-10
+    solver: Radau5ODE
+    modifiers: {}
+    variables: [time, loadShareSpread, F_sp_mean, F_sp_max, F_sp_min, gearbox.carrier.omega, gearbox.sun.omega,
+                gearbox.planet*.omega, gearbox.meshSP*.F_loa, gearbox.meshRP*.F_loa, gearbox.planet*.r_c*]
+  - name: GearboxToothFaultSteadyStartDemo
+    enabled: true
+    model: RotorDynamics.Examples.GearboxToothFaultSteadyStartDemo
+    start_time: 0.0
+    final_time: 0.3
+    ncp: 15000
+    rtol: 1.0e-07
+    tolerance: 0.01
+    solver: Radau5ODE
+    modifiers: {}
+    variables: [time, gearMesh.delta, gearMesh.F_loa, gearMesh.e_ste, gearMesh.env1, gear1.omega, gear2.omega,
+                housingA_acc.a_out*]
