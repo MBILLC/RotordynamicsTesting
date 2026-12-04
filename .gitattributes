@@ -1,0 +1,23 @@
+# Store text files with LF line endings, in the repository and in the working tree,
+# whatever the platform or core.autocrlf setting.
+* text=auto eol=lf
+
+# Windows scripts keep CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Binary files are never converted.
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.webp binary
+*.ico  binary
+*.pdf  binary
+*.zip  binary
+*.fmu  binary
+*.mat  binary
+*.xlsx binary
+*.docx binary
+*.pptx binary
