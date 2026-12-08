@@ -7313,8 +7313,6 @@
       "rRotor.r_out[2]",
       "rotor.I_d",
       "rotor.I_p",
-      "rotor.flange_a.phi[1]",
-      "rotor.flange_a.phi[2]",
       "rotor.flange_a.r[1]",
       "rotor.flange_a.r[2]",
       "rotor.flange_b.r[1]",
@@ -7323,7 +7321,83 @@
       "time",
       "wRotor.w"
     ],
-    "bytes": 702581
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "rtol": 1e-08,
+      "cpu_time": 1.8194768329994986,
+      "steps": 21219,
+      "rhs_evaluations": 22377,
+      "jacobian_evaluations": 356,
+      "time_events": 2,
+      "error_test_failures": 152,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rotordynamicsdevelopment'",
+    "units": {
+      "rotor.m": "kg",
+      "rotor.I_p": "kg.m2",
+      "rotor.I_d": "kg.m2",
+      "rotor.flange_b.r[1]": "m",
+      "rotor.flange_b.r[2]": "m",
+      "rRotor.r_out[1]": "m",
+      "rotor.flange_a.r[1]": "m",
+      "rRotor.r_out[2]": "m",
+      "rotor.flange_a.r[2]": "m",
+      "wRotor.w": "rad/s"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 533456,
+    "record": {
+      "schema": 1,
+      "record_id": "3d76bfa27aa3977158392ea34ac98c7ebee253c0de0e1f20ab2b97c69f34d409",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-08T16:51:01",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "65b329cce1a1fbe2e81a9023cd1a83d",
+        "impact_fmu_id": "rotordynamics_examples_ishibashirotorkit_20261208_165057_cda3905",
+        "model_description_sha256": "7ac41fd74152b0dbf40139ef86d16c401d00477c22ddc47c4b9b7410b904876b"
+      },
+      "experiment": {
+        "case_entry_sha256": "2374d18675922ca9ae9d5f3141bd1555b4a4a3f8170d2071126f86a9198337b0",
+        "descriptor": "impact workspace 'rotordynamicsdevelopment'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "rotordynamics_examples_ishibashirotorkit_20261208_165057_0ef03d3",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rotordynamicsdevelopment",
+        "definition_sha256": "d2d387eb54e5545a45ab7775460d8da8f9f383b63f818264630606778e3bd3a4"
+      },
+      "model": {
+        "class": "RotorDynamics.Examples.IshibashiRotorKit",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 533456,
+        "file": "IshibashiRotorKit.npz",
+        "format": "npz",
+        "sha256": "1411ee8b2706b4c6eff8b6270d8f0cb40f364ebc04112f44c6f8871e154fa8ea"
+      },
+      "run": {
+        "utc": "2026-12-08T16:51:05+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "873d526c6dc71affb873eba30f7c90fcfbd928e1",
+          "dirty": false
+        }
+      }
+    }
   },
   {
     "name": "JeffcottValidation",

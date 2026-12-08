@@ -114,10 +114,12 @@ cases:
     final_time: 12.0
     ncp: 12000
     rtol: 1.0e-8
-    modifiers:
-      shaftRight.L: 0.128
+    modifiers: {}           # 154/154 mm spans are the class default since 2026-12-08
+    # rotor.flange_a.phi* dropped 2026-12-08: with the rotor midway between the bearings its
+    # tilt is zero by symmetry, and what the run returns is solver noise (5e-10 to 7e-8 rad
+    # between two runs, against 2e-3 rad under the old 180/128 spans) -- not a quantity to test.
     variables: [time, wRotor.w, "rRotor.r_out*", rotor.m, rotor.I_d, rotor.I_p,
-                "rotor.flange_a.phi*", "rotor.flange_a.r*", "rotor.flange_b.r*"]
+                "rotor.flange_a.r*", "rotor.flange_b.r*"]
 
   - name: CouplingReactionTorque
     enabled: true
