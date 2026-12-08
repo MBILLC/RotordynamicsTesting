@@ -1,0 +1,68 @@
+{
+ "experiment": {
+  "base": {
+   "analysis": {
+    "parameters": [
+     {
+      "name": "start_time",
+      "value": 0.0
+     },
+     {
+      "name": "final_time",
+      "value": 0.2
+     },
+     {
+      "name": "interval",
+      "value": 0
+     }
+    ],
+    "simulationLogLevel": "WARNING",
+    "simulationOptions": {
+     "dynamic_diagnostics": false,
+     "filter": "['time', 'tau_load', 'gearMesh.z1', 'gearMesh.z2', 'gearMesh.m_n', 'gearMesh.phi_n', 'gearMesh.beta', 'gearMesh.phi_t', 'gearMesh.beta_b', 'gearMesh.m_t', 'gearMesh.r_p1', 'gearMesh.r_p2', 'gearMesh.r_b1', 'gearMesh.r_b2', 'gearMesh.eps_alpha', 'gearMesh.eps_beta', 'gearMesh.eps_gamma', 'gearMesh.F_loa', 'gearMesh.F_tang', 'gearMesh.F_ax1', 'gearMesh.M_1*', 'gearMesh.M_2*', 'end1.flange.ax.f', 'support2.flange.ax.f', 'gearMesh.F_sep']",
+     "ncp": 2000,
+     "solver": "Radau5ODE"
+    },
+    "solverOptions": {
+     "rtol": 1e-10
+    },
+    "type": "dynamic"
+   },
+   "expansion": {
+    "algorithm": "FULLFACTORIAL"
+   },
+   "model": {
+    "modelica": {
+     "className": "RotorDynamics.TestModels.GearMeshHelicalThrustCheck",
+     "compilerLogLevel": "warning",
+     "compilerOptions": {
+      "generate_html_diagnostics": false,
+      "include_protected_variables": false
+     },
+     "fmiTarget": "me",
+     "fmiVersion": "2.0",
+     "platform": "auto",
+     "runtimeOptions": {}
+    }
+   },
+   "modifiers": {
+    "variables": [
+     {
+      "dataType": "REAL",
+      "kind": "value",
+      "name": "gearMesh.beta",
+      "value": 0.17453292519943295
+     },
+     {
+      "dataType": "BOOLEAN",
+      "kind": "value",
+      "name": "gearMesh.rightHandGear1",
+      "value": false
+     }
+    ]
+   }
+  },
+  "extensions": [],
+  "version": 3
+ }
+}

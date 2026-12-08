@@ -1,0 +1,67 @@
+{
+ "experiment": {
+  "base": {
+   "analysis": {
+    "parameters": [
+     {
+      "name": "start_time",
+      "value": 0.0
+     },
+     {
+      "name": "final_time",
+      "value": 1.3
+     },
+     {
+      "name": "interval",
+      "value": 0
+     }
+    ],
+    "simulationLogLevel": "WARNING",
+    "simulationOptions": {
+     "dynamic_diagnostics": false,
+     "filter": "['time', 'err_delta_coast', 'err_gap', 'nFlankChanges', 'rackPinion.sigma', 'rackPinion.F_ax1', 'rackPinion.F_sep', 'rackPinion.v_rack']",
+     "ncp": 6500
+    },
+    "solverOptions": {
+     "rtol": 1e-11
+    },
+    "type": "dynamic"
+   },
+   "expansion": {
+    "algorithm": "FULLFACTORIAL"
+   },
+   "model": {
+    "modelica": {
+     "className": "RotorDynamics.TestModels.RackPinionHelicalReversalCheck",
+     "compilerLogLevel": "warning",
+     "compilerOptions": {
+      "generate_html_diagnostics": false,
+      "include_protected_variables": false
+     },
+     "fmiTarget": "me",
+     "fmiVersion": "2.0",
+     "platform": "auto",
+     "runtimeOptions": {}
+    }
+   },
+   "modifiers": {
+    "variables": [
+     {
+      "dataType": "BOOLEAN",
+      "kind": "value",
+      "name": "rotorWorld.enableAnimation",
+      "value": true
+     },
+     {
+      "dataType": "BOOLEAN",
+      "kind": "value",
+      "name": "rotorWorld.showForces",
+      "value": true
+     }
+    ]
+   }
+  },
+  "extensions": [],
+  "version": 3
+ }
+}

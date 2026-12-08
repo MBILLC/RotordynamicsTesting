@@ -1,0 +1,67 @@
+{
+ "experiment": {
+  "base": {
+   "analysis": {
+    "parameters": [
+     {
+      "name": "start_time",
+      "value": 0.0
+     },
+     {
+      "name": "final_time",
+      "value": 0.5
+     },
+     {
+      "name": "interval",
+      "value": 0
+     }
+    ],
+    "simulationLogLevel": "WARNING",
+    "simulationOptions": {
+     "dynamic_diagnostics": false,
+     "filter": "['time', 'err_ZP_Fa1', 'err_ZP_Fr1', 'err_ZP_Fa2', 'err_ZP_Fr2', 'err_ZP_tau2', 'meshS.F_a1', 'meshS.F_r1', 'meshS.F_tang', 'meshP.F_a1', 'meshP.F_r1', 'meshP.F_a2', 'meshP.F_r2', 'meshH.F_sep', 'meshH.F_n', 'meshH.alpha_nLoaded', 'meshX.F_r', 'meshX.F_n', 'meshX.F_a1']",
+     "ncp": 2000
+    },
+    "solverOptions": {
+     "rtol": 1e-10
+    },
+    "type": "dynamic"
+   },
+   "expansion": {
+    "algorithm": "FULLFACTORIAL"
+   },
+   "model": {
+    "modelica": {
+     "className": "RotorDynamics.TestModels.CrossedAxisReversalCheck",
+     "compilerLogLevel": "warning",
+     "compilerOptions": {
+      "generate_html_diagnostics": false,
+      "include_protected_variables": false
+     },
+     "fmiTarget": "me",
+     "fmiVersion": "2.0",
+     "platform": "auto",
+     "runtimeOptions": {}
+    }
+   },
+   "modifiers": {
+    "variables": [
+     {
+      "dataType": "BOOLEAN",
+      "kind": "value",
+      "name": "rotorWorld.enableAnimation",
+      "value": true
+     },
+     {
+      "dataType": "BOOLEAN",
+      "kind": "value",
+      "name": "rotorWorld.showForces",
+      "value": true
+     }
+    ]
+   }
+  },
+  "extensions": [],
+  "version": 3
+ }
+}

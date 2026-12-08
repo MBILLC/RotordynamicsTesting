@@ -1,0 +1,67 @@
+{
+ "experiment": {
+  "base": {
+   "analysis": {
+    "parameters": [
+     {
+      "name": "start_time",
+      "value": 0.0
+     },
+     {
+      "name": "final_time",
+      "value": 0.2
+     },
+     {
+      "name": "interval",
+      "value": 0
+     }
+    ],
+    "simulationLogLevel": "WARNING",
+    "simulationOptions": {
+     "dynamic_diagnostics": false,
+     "filter": "['time', 'x1', 'x2', 'da_centre', 'tau1_settled', 'gearMesh.phi_t', 'gearMesh.phi_tw', 'gearMesh.x_sum', 'gearMesh.z_sum', 'gearMesh.a_centre', 'gearMesh.a_w', 'gearMesh.r_w1', 'gearMesh.r_w2', 'gearMesh.r_b1', 'gearMesh.r_b2', 'gearMesh.r_a1', 'gearMesh.r_a2', 'gearMesh.eps_alpha', 'gearMesh.i_ratio', 'gearMesh.F_loa', 'gearMesh.F_tang', 'gearMesh.F_sep', 'gearMesh.delta', 'gearMesh.tau_1', 'gearMesh.tau_2', 'gear1.omega', 'gear2.omega']",
+     "ncp": 2000
+    },
+    "solverOptions": {
+     "rtol": 1e-10
+    },
+    "type": "dynamic"
+   },
+   "expansion": {
+    "algorithm": "FULLFACTORIAL"
+   },
+   "model": {
+    "modelica": {
+     "className": "RotorDynamics.TestModels.GearMeshProfileShiftCheck",
+     "compilerLogLevel": "warning",
+     "compilerOptions": {
+      "generate_html_diagnostics": false,
+      "include_protected_variables": false
+     },
+     "fmiTarget": "me",
+     "fmiVersion": "2.0",
+     "platform": "auto",
+     "runtimeOptions": {}
+    }
+   },
+   "modifiers": {
+    "variables": [
+     {
+      "dataType": "REAL",
+      "kind": "value",
+      "name": "x1",
+      "value": 0.6
+     },
+     {
+      "dataType": "REAL",
+      "kind": "value",
+      "name": "x2",
+      "value": 0.0
+     }
+    ]
+   }
+  },
+  "extensions": [],
+  "version": 3
+ }
+}
