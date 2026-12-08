@@ -114,10 +114,12 @@ cases:
     final_time: 12.0
     ncp: 12000
     rtol: 1.0e-8
-    modifiers:
-      shaftRight.L: 0.128
+    modifiers: {}           # 154/154 mm spans are the class default since 2026-12-08
+    # rotor.flange_a.phi* dropped 2026-12-08: with the rotor midway between the bearings its
+    # tilt is zero by symmetry, and what the run returns is solver noise (5e-10 to 7e-8 rad
+    # between two runs, against 2e-3 rad under the old 180/128 spans) -- not a quantity to test.
     variables: [time, wRotor.w, "rRotor.r_out*", rotor.m, rotor.I_d, rotor.I_p,
-                "rotor.flange_a.phi*", "rotor.flange_a.r*", "rotor.flange_b.r*"]
+                "rotor.flange_a.r*", "rotor.flange_b.r*"]
 
   - name: CouplingReactionTorque
     enabled: true
@@ -353,8 +355,9 @@ cases:
     modifiers: {}
     # bearing.support.f* added when PlainBearing gained the shared PartialBearingFriction
     # lever-arm reaction (support.f = -F_sd + F_fricSupport); reference regenerated fresh.
+    # forceSensor.* added 2026-12-08: AbsoluteForceSensor inline under the bearing (report sec 3.75).
     variables: [time, omegaSensor.w, t_probe, omega_expected, "bearing.tau_fric", tau_fric_exact,
-                "bearing.support.f*"]
+                "bearing.support.f*", "forceSensor.f*", f_abs_exact]
 
   - name: HydrodynamicBearingIsotropyCheck
     enabled: true
@@ -3348,3 +3351,20 @@ cases:
     modifiers: {}
     variables: [time, gearMesh.delta, gearMesh.F_loa, gearMesh.e_ste, gearMesh.env1, gear1.omega, gear2.omega,
                 housingA_acc.a_out*]
+
+  # Rotor tilt at speed: gyroscopic whirl and the skewed-disc moment (report sec 3.133). Added
+  # 2026-12-08 when IshibashiRotorKit became symmetric and stopped exercising disc tilt. The
+  # in-model residuals d_phi* sit at 1e-12 rad (solver noise), so the case compares the tilts
+  # themselves, not the residuals. Both rigs have explicit damping; Radau as for every lightly
+  # damped rig.
+  - name: GyroscopicTiltCheck
+    enabled: true
+    model: RotorDynamics.TestModels.GyroscopicTiltCheck
+    start_time: 0.0
+    final_time: 1.0
+    ncp: 20000
+    rtol: 1.0e-9
+    solver: Radau5ODE
+    modifiers: {}
+    variables: [time, "whirl.flange_a.phi*", "skewed.flange_a.phi*", tiltB, whirl.omega, skewed.omega,
+                w_f, w_b, A_skew]
