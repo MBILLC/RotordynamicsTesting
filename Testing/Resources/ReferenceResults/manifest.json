@@ -6368,6 +6368,102 @@
     }
   },
   {
+    "name": "GyroscopicTiltCheck",
+    "model": "RotorDynamics.TestModels.GyroscopicTiltCheck",
+    "variables": [
+      "A_skew",
+      "skewed.flange_a.phi[1]",
+      "skewed.flange_a.phi[2]",
+      "skewed.omega",
+      "tiltB",
+      "time",
+      "w_b",
+      "w_f",
+      "whirl.flange_a.phi[1]",
+      "whirl.flange_a.phi[2]",
+      "whirl.omega"
+    ],
+    "metrics": {
+      "solver": "Radau5(explicit)",
+      "rtol": 1e-09,
+      "cpu_time": 3.171596732994658,
+      "steps": 20124,
+      "rhs_evaluations": 90657,
+      "jacobian_evaluations": 1,
+      "error_test_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rotordynamicsdevelopment'",
+    "units": {
+      "w_f": "rad/s",
+      "w_b": "rad/s",
+      "A_skew": "rad",
+      "whirl.omega": "rad/s",
+      "skewed.omega": "rad/s",
+      "whirl.flange_a.phi[1]": "rad",
+      "whirl.flange_a.phi[2]": "rad",
+      "skewed.flange_a.phi[1]": "rad",
+      "skewed.flange_a.phi[2]": "rad",
+      "tiltB": "rad"
+    },
+    "display_units": {
+      "A_skew": "deg",
+      "whirl.flange_a.phi[1]": "deg",
+      "whirl.flange_a.phi[2]": "deg",
+      "skewed.flange_a.phi[1]": "deg",
+      "skewed.flange_a.phi[2]": "deg",
+      "tiltB": "deg"
+    },
+    "format": "npz",
+    "bytes": 805155,
+    "record": {
+      "schema": 1,
+      "record_id": "e325c6cbbccc12f83a8e09c573a1895504ead9a4bea608d75caad5e10ea7173f",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-08T17:21:31",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "8844426e411a3f5dcdc76545821f7c7e",
+        "impact_fmu_id": "rotordynamics_testmodels_gyroscopictiltcheck_20261208_172127_646d6e2",
+        "model_description_sha256": "31ec4a2791bcd7ac0ae3f724d2a3649b682878f38e24976431cc3e5642716858"
+      },
+      "experiment": {
+        "case_entry_sha256": "fb6a3078bfc277ef077cde8474bb4e7d50422a9fae4761ab72bb362b295a1fff",
+        "descriptor": "impact workspace 'rotordynamicsdevelopment'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "rotordynamics_testmodels_gyroscopictiltcheck_20261208_172127_0ff389f",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rotordynamicsdevelopment",
+        "definition_sha256": "6668cb85ce69fdb6594e27d962abf3c9050cb1056988ed79f15b283012b6adfc"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.GyroscopicTiltCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 805155,
+        "file": "GyroscopicTiltCheck.npz",
+        "format": "npz",
+        "sha256": "c118a8ddd90e26c259efcc323541fc78376c06f9ee0fb5bb75ad1dba87e7c40b"
+      },
+      "run": {
+        "utc": "2026-12-08T17:21:37+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "873d526c6dc71affb873eba30f7c90fcfbd928e1",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
     "name": "HelicalAxialModeCheck",
     "model": "RotorDynamics.TestModels.HelicalAxialModeCheck",
     "variables": [
@@ -8507,13 +8603,134 @@
       "bearing.support.f[1]",
       "bearing.support.f[2]",
       "bearing.tau_fric",
+      "f_abs_exact",
+      "forceSensor.f[1]",
+      "forceSensor.f[2]",
+      "forceSensor.f_abs",
+      "forceSensor.flange_a.axial",
+      "forceSensor.flange_a.f[1]",
+      "forceSensor.flange_a.f[2]",
+      "forceSensor.flange_a.phi[1]",
+      "forceSensor.flange_a.phi[2]",
+      "forceSensor.flange_a.pose",
+      "forceSensor.flange_a.r[1]",
+      "forceSensor.flange_a.r[2]",
+      "forceSensor.flange_a.t[1]",
+      "forceSensor.flange_a.t[2]",
+      "forceSensor.flange_b.axial",
+      "forceSensor.flange_b.f[1]",
+      "forceSensor.flange_b.f[2]",
+      "forceSensor.flange_b.phi[1]",
+      "forceSensor.flange_b.phi[2]",
+      "forceSensor.flange_b.pose",
+      "forceSensor.flange_b.r[1]",
+      "forceSensor.flange_b.r[2]",
+      "forceSensor.flange_b.t[1]",
+      "forceSensor.flange_b.t[2]",
       "omegaSensor.w",
       "omega_expected",
       "t_probe",
       "tau_fric_exact",
       "time"
     ],
-    "bytes": 14783
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "rtol": 1e-09,
+      "cpu_time": 0.10258317500120029,
+      "steps": 1201,
+      "rhs_evaluations": 1248,
+      "jacobian_evaluations": 21,
+      "error_test_failures": 6,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rotordynamicsdevelopment'",
+    "units": {
+      "forceSensor.flange_a.phi[1]": "rad",
+      "forceSensor.flange_a.phi[2]": "rad",
+      "forceSensor.flange_a.r[1]": "m",
+      "forceSensor.flange_a.r[2]": "m",
+      "forceSensor.flange_b.phi[1]": "rad",
+      "forceSensor.flange_b.phi[2]": "rad",
+      "forceSensor.flange_b.r[1]": "m",
+      "forceSensor.flange_b.r[2]": "m",
+      "tau_fric_exact": "N.m",
+      "t_probe": "s",
+      "omega_expected": "rad/s",
+      "f_abs_exact": "N",
+      "forceSensor.flange_a.t[1]": "N.m",
+      "forceSensor.flange_a.t[2]": "N.m",
+      "bearing.tau_fric": "N.m",
+      "omegaSensor.w": "rad/s",
+      "forceSensor.f_abs": "N",
+      "forceSensor.f[1]": "N",
+      "forceSensor.flange_a.f[1]": "N",
+      "forceSensor.f[2]": "N",
+      "forceSensor.flange_a.f[2]": "N",
+      "forceSensor.flange_b.t[1]": "N.m",
+      "forceSensor.flange_b.t[2]": "N.m",
+      "bearing.support.f[1]": "N",
+      "forceSensor.flange_b.f[1]": "N",
+      "bearing.support.f[2]": "N",
+      "forceSensor.flange_b.f[2]": "N"
+    },
+    "display_units": {
+      "forceSensor.flange_a.phi[1]": "deg",
+      "forceSensor.flange_a.phi[2]": "deg",
+      "forceSensor.flange_b.phi[1]": "deg",
+      "forceSensor.flange_b.phi[2]": "deg"
+    },
+    "format": "npz",
+    "bytes": 48104,
+    "record": {
+      "schema": 1,
+      "record_id": "52e127d0edad09fc33baa45b8efe30f9a801981ec2405a5776ddceae957e2a2c",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-08T17:21:12",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "595134381427b5c050cfbfe7f5fa4a3e",
+        "impact_fmu_id": "rotordynamics_testmodels_plainbearingfriction_20261208_172110_e3e27ee",
+        "model_description_sha256": "1fd2396b31f253a851ee789c6673c7a80edacedfd8ccb97aded7dd7e76afe74e"
+      },
+      "experiment": {
+        "case_entry_sha256": "3f2f396ec06d0e5c8c9714c5a8dc6873c3591b060dd948d4edbc863cb3cf39b2",
+        "descriptor": "impact workspace 'rotordynamicsdevelopment'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "rotordynamics_testmodels_plainbearingfriction_20261208_172109_48186e9",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rotordynamicsdevelopment",
+        "definition_sha256": "19df1abe65a02673877d81f454db69db5cbb3e2a5d2c903e2945a08c2019f631"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.PlainBearingFriction",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 48104,
+        "file": "PlainBearingFriction.npz",
+        "format": "npz",
+        "sha256": "05d0829baf551ccbd6c24c9e35ab32484ba9804828790d8257861ada5834745b"
+      },
+      "run": {
+        "utc": "2026-12-08T17:21:15+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "873d526c6dc71affb873eba30f7c90fcfbd928e1",
+          "dirty": false
+        }
+      }
+    }
   },
   {
     "name": "PlanetaryFaultSignature_Healthy",
