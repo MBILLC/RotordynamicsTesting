@@ -1,0 +1,61 @@
+{
+ "experiment": {
+  "base": {
+   "analysis": {
+    "parameters": [
+     {
+      "name": "start_time",
+      "value": 0.0
+     },
+     {
+      "name": "final_time",
+      "value": 0.3
+     },
+     {
+      "name": "interval",
+      "value": 0
+     }
+    ],
+    "simulationLogLevel": "WARNING",
+    "simulationOptions": {
+     "dynamic_diagnostics": false,
+     "filter": "['time', 'N', 'z_s', 'z_p', 'z_r', 'h_rim', 'ratio', 'f_c_t', 'f_mesh_t', 'gearbox.ringFlex.f_n*', 'w_sensor', 'ringAmp*', 'ringStatic', 'F_sp_mean', 'F_sp_t', 'loadShareSpread', 'err_omega_c', 'err_omega_p', 'err_f_mesh_sp', 'err_f_mesh_rp', 'err_F_sp', 'err_tau_carrier', 'err_gamma_r*']",
+     "ncp": 7200
+    },
+    "solverOptions": {
+     "rtol": 1e-08
+    },
+    "type": "dynamic"
+   },
+   "expansion": {
+    "algorithm": "FULLFACTORIAL"
+   },
+   "model": {
+    "modelica": {
+     "className": "RotorDynamics.TestModels.PlanetarySequentialSidebandCheck",
+     "compilerLogLevel": "warning",
+     "compilerOptions": {
+      "generate_html_diagnostics": false,
+      "include_protected_variables": false
+     },
+     "fmiTarget": "me",
+     "fmiVersion": "2.0",
+     "platform": "auto",
+     "runtimeOptions": {}
+    }
+   },
+   "modifiers": {
+    "variables": [
+     {
+      "dataType": "REAL",
+      "kind": "value",
+      "name": "h_rim",
+      "value": 0.1
+     }
+    ]
+   }
+  },
+  "extensions": [],
+  "version": 3
+ }
+}
