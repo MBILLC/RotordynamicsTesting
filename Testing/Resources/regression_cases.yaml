@@ -2798,13 +2798,12 @@ cases:
     modifiers: {screwMesh.z1: 18, screwMesh.z2: 25, screwMesh.m_n: 3.000000000e-03, screwMesh.phi_n: 3.490658504e-01, screwMesh.beta1: 7.330382858e-01, screwMesh.beta2: 6.632251158e-01, x_n1: 0.000000000e+00, x_n2: 0.000000000e+00, omega1: 2.094395102e+02, gear1.D: 7.266416740e-02, gear2.D: 9.517636613e-02, mu: 7.000000000e-02}
     variables: [time, mu, tau_load, omega1, ratio_teeth, ratio_radius, err_ratio_used, err_ratio_gap, err_ratio_kinematic, err_eta, P_ports, P_residual_rel, err_statics_u, err_statics_a, err_resultant, screwMesh.i_ratio, screwMesh.i_pitchRadius, screwMesh.Sigma, screwMesh.Sigma_w, screwMesh.d1, screwMesh.d2, screwMesh.a_centre, screwMesh.alpha_t1, screwMesh.alpha_t2, screwMesh.eta_forward, screwMesh.F_n, screwMesh.F_u1, screwMesh.F_u2, screwMesh.F_a1, screwMesh.F_a2, screwMesh.F_r, screwMesh.v_slide]
   - name: CrossedHelicalMeshCheck_niemann238_frictionless
-    # P_residual_rel compared again since 2026-10-16 (owner). With mu = 0 lossPower is exactly 0,
-    # so the variable is port-power roundoff (9.1e-13 W) over the model's 1e-9 W floor. Removed
-    # from the filter on 2026-10-12 but the reference was not re-stored, so it read MISSING.
-    # PowerReversalPlan.md R2/R3 reordered the force arithmetic: the value went from -9.095e-4 to
-    # +9.095e-4 -- the exact same magnitude, opposite sign -- and is identical at rtol 1e-10 and
-    # 1e-8. Reference re-stored at the post-reversal value. A future reordering of the force
-    # arithmetic can flip it again; that is a re-store, not a regression.
+    # P_residual_rel is stored but NOT compared (exclude_variables below; owner, 2026-12-12). With
+    # mu = 0 lossPower is exactly 0, so the variable is port-power round-off (9.1e-13 W) over the
+    # model's 1e-9 W floor: +-9.095e-4, its sign set by the order of the force arithmetic. It
+    # flipped - -> + with PowerReversalPlan R2/R3 (re-stored 2026-10-16) and + -> - again by
+    # 2026-11-09 (identical at rtol 1e-10 and 1e-9), so every re-store only lasts until the next
+    # reordering. The friction variants of this check still compare it, where it means something.
     enabled: true
     model: RotorDynamics.TestModels.CrossedHelicalMeshCheck
     start_time: 0.000000000e+00
@@ -2813,6 +2812,8 @@ cases:
     rtol: 1.000000000e-10
     modifiers: {screwMesh.z1: 18, screwMesh.z2: 25, screwMesh.m_n: 3.000000000e-03, screwMesh.phi_n: 3.490658504e-01, screwMesh.beta1: 7.330382858e-01, screwMesh.beta2: 6.632251158e-01, x_n1: 0.000000000e+00, x_n2: 0.000000000e+00, omega1: 2.094395102e+02, gear1.D: 7.266416740e-02, gear2.D: 9.517636613e-02, mu: 0.000000000e+00}
     variables: [time, mu, tau_load, omega1, ratio_teeth, ratio_radius, err_ratio_used, err_ratio_gap, err_ratio_kinematic, err_eta, P_ports, P_residual_rel, err_statics_u, err_statics_a, err_resultant, screwMesh.i_ratio, screwMesh.i_pitchRadius, screwMesh.Sigma, screwMesh.Sigma_w, screwMesh.d1, screwMesh.d2, screwMesh.a_centre, screwMesh.alpha_t1, screwMesh.alpha_t2, screwMesh.eta_forward, screwMesh.F_n, screwMesh.F_u1, screwMesh.F_u2, screwMesh.F_a1, screwMesh.F_a2, screwMesh.F_r, screwMesh.v_slide]
+    exclude_variables:
+      - P_residual_rel
   - name: CrossedHelicalMeshCheck_Sigma30_b15_15
     enabled: true
     model: RotorDynamics.TestModels.CrossedHelicalMeshCheck
