@@ -607,6 +607,9 @@ cases:
     # zeros to within solver noise, so the reference is only meaningful if that noise is
     # itself small and reproducible.
     rtol: 1.0e-10
+    # max_rtol (measured 2026-12-12, library 766c67b): passes at its rtol, FAILS at 10x (1e-09);
+    # lightly damped, event-heavy rig, so the check runs at the reference tolerance.
+    max_rtol: 1.0e-10
     # skip_initial_fraction 0.005 (1 ms): gearMeshA.F_1[1] is a fixed-frame force that
     # swings through zero every mesh orbit -- initial engagement at t~875us is a near-
     # vertical 0 -> -1462 N transition in ~25us, and a microsecond-scale solver-path
@@ -827,6 +830,9 @@ cases:
     final_time: 0.33
     ncp: 3000
     rtol: 1.0e-8
+    # max_rtol (measured 2026-12-12, library 766c67b): passes at its rtol, FAILS at 10x (1e-07);
+    # lightly damped, event-heavy rig, so the check runs at the reference tolerance.
+    max_rtol: 1.0e-08
     modifiers: {}
     variables: [time, N, z_s, z_p, z_r, ratio, f_c_t, f_mesh_t, f_pass_t, h_rim, k_sun,
                 F_sp*, F_rp*, F_sp_mean, F_sp_t, loadShare*,
@@ -839,6 +845,9 @@ cases:
     final_time: 0.33
     ncp: 3000
     rtol: 1.0e-8
+    # max_rtol (measured 2026-12-12, library 766c67b): passes at its rtol, FAILS at 10x (1e-07);
+    # lightly damped, event-heavy rig, so the check runs at the reference tolerance.
+    max_rtol: 1.0e-08
     modifiers:
       floatingSun: true
     variables: [time, N, z_s, z_p, z_r, ratio, f_c_t, f_mesh_t, f_pass_t, h_rim, k_sun,
@@ -866,6 +875,9 @@ cases:
     final_time: 0.45
     ncp: 4500
     rtol: 1.0e-8
+    # max_rtol (measured 2026-12-12, library 766c67b): passes every check at 10x rtol (1e-07); the
+    # default rtol_factor 100 (1e-06) does not reproduce this lightly damped, event-heavy rig.
+    max_rtol: 1.0e-07
     modifiers: {}
     variables: [time, N, z_s, z_p, z_r, f_c_t, f_mesh_t, f_sun_t, f_planet_t,
                 T_sun_t, T_planet_t, T_ring_t,
@@ -977,6 +989,9 @@ cases:
     final_time: 0.45
     ncp: 4500
     rtol: 1.0e-8
+    # max_rtol (measured 2026-12-12, library 766c67b): passes every check at 10x rtol (1e-07); the
+    # default rtol_factor 100 (1e-06) does not reproduce this lightly damped, event-heavy rig.
+    max_rtol: 1.0e-07
     modifiers:
       dr_pin1: 1.0e-6
     variables: [time, N, z_s, z_p, z_r, f_c_t, f_mesh_t, f_sun_t, f_planet_t,
@@ -1043,6 +1058,9 @@ cases:
     # difference of nearly equal numbers, and holding one to a tight rtol makes the solver
     # chase digits the subtraction already destroyed.
     rtol: 1.0e-8
+    # max_rtol (measured 2026-12-12, library 766c67b): passes every check at 10x rtol (1e-07); the
+    # default rtol_factor 100 (1e-06) does not reproduce this lightly damped, event-heavy rig.
+    max_rtol: 1.0e-07
     modifiers: {}
     variables: [time, N, z_s, z_p, z_r, h_rim, ratio, f_c_t, f_mesh_t, gearbox.ringFlex.f_n*,
                 w_sensor, ringAmp*, ringStatic,
@@ -1102,6 +1120,9 @@ cases:
     final_time: 0.30
     ncp: 7200
     rtol: 1.0e-8
+    # max_rtol (measured 2026-12-12, library 766c67b): passes at its rtol, FAILS at 10x (1e-07);
+    # lightly damped, event-heavy rig, so the check runs at the reference tolerance.
+    max_rtol: 1.0e-08
     # The control: a 100 mm rim collapses all three sideband orders by ~46x while leaving the
     # SAME three orders as the only populated ones. Structure from phasing, amplitude from rim.
     modifiers:
@@ -1140,12 +1161,17 @@ cases:
     # mesh-frequency content the sidebands ride on is resolved in the frozen trajectory.
     ncp: 7500
     rtol: 1.0e-8
+    # max_rtol (measured 2026-12-12, library 766c67b): passes every check at 10x rtol (1e-07); the
+    # default rtol_factor 100 (1e-06) does not reproduce this lightly damped, event-heavy rig.
+    max_rtol: 1.0e-07
     modifiers: {}
     # w_sensor is the quantity the whole case exists for -- the rim deflection a fixed
     # accelerometer would see -- and it is well-conditioned (~4e-6 m, oscillating). The
     # err_*/ringFiltered/ringReject near-zeros are left to the credibility report (11.2).
-    # gamma_s*/gamma_r* are kept: they are O(1) mesh phases that land on exact values
-    # (0 or 0.5 for this set), not computed residuals.
+    # gamma_s*/gamma_r* are stored but not compared (exclude_variables below): they are mesh
+    # phases wrapped by mod(...,1.0) that land on exact values, 0 or 0.5 for this set, and 0 IS
+    # the wrap. The 2026-11-09 reference ends gamma_s[2] at 1.4e-14 where a run with a round-off
+    # difference gives 1.0 (the same phase), a funnel error of 0.999 (2026-12-12).
     variables: [time, N, z_s, z_p, z_r, h_rim, ratio, gearbox.ringFlex.f_n*,
                 w_sensor, ringDriven,
                 gamma_s*, gamma_r*, F_sp_mean, F_sp_t, loadShareSpread,
@@ -1158,6 +1184,8 @@ cases:
     # meaningful on the FAULTED sibling cases (PlanetaryFaultSignature_*), where the healthy
     # near-zero floor is exactly the point of comparison.
     exclude_variables:
+      - "gamma_s*"
+      - "gamma_r*"
       - loadShareSpread
 
   # ---- GearMesh Phase C: helical thrust, sign and overturning moment ----
@@ -1323,6 +1351,9 @@ cases:
     final_time: 0.6
     ncp: 12000
     rtol: 1.0e-7
+    # max_rtol (measured 2026-12-12, library 766c67b): passes every check at 10x rtol (1e-06); the
+    # default rtol_factor 100 (1e-05) does not reproduce this lightly damped, event-heavy rig.
+    max_rtol: 1.0e-06
     tolerance: 0.01
     modifiers: {}
     variables: [time, gear1.omega, gear2.omega, gear1.flange_a.theta,
@@ -1781,6 +1812,9 @@ cases:
     final_time: 0.06
     ncp: 3000
     rtol: 1.0e-8
+    # max_rtol (measured 2026-12-12, library 766c67b): passes every check at 10x rtol (1e-07); the
+    # default rtol_factor 100 (1e-06) does not reproduce this lightly damped, event-heavy rig.
+    max_rtol: 1.0e-07
     modifiers: {}
     variables: [time, F_sp_max, F_sp_min, F_sp_mean, loadShareSpread,
                 err_omega_c, err_omega_p, err_f_mesh_sp, err_f_mesh_rp,
@@ -2006,6 +2040,9 @@ cases:
     # trajectory comparison of a mesh-rate signal needs.
     ncp: 8000
     rtol: 1.0e-10
+    # max_rtol (measured 2026-12-12, library 766c67b): passes at its rtol, FAILS at 10x (1e-09);
+    # lightly damped, event-heavy rig, so the check runs at the reference tolerance.
+    max_rtol: 1.0e-10
     modifiers: {}
     # The friction chain in causal order -- xi (where the contact is), omega_rel and
     # v_slide (how fast it slides), F_fric (the force), lossPower (the dissipation) -- plus
@@ -2623,6 +2660,9 @@ cases:
     final_time: 0.2
     ncp: 8000
     rtol: 1.000000000e-10
+    # max_rtol (measured 2026-12-12, library 766c67b): passes at its rtol, FAILS at 10x (1e-09);
+    # lightly damped, event-heavy rig, so the check runs at the reference tolerance.
+    max_rtol: 1.0e-10
     modifiers: {gearMesh.beta: 0.2617993877991494}
     variables: [time, tau_load, omega1, mu_f, gearMesh.z1, gearMesh.z2, gearMesh.m_n, gearMesh.phi_t, gearMesh.r_b1, gearMesh.r_b2, gearMesh.mu_f, gearMesh.v_eps, gearMesh.xi, gearMesh.omega_rel, gearMesh.v_loa_rot, gearMesh.v_slide, gearMesh.F_fric, gearMesh.F_c, gearMesh.F_loa, gearMesh.lossPower, gearMesh.tau_1, gearMesh.tau_2, gear1.omega, gear2.omega, P_ports, P_mesh]
     exclude_variables: [P_resid, err_power, gearMesh.F_fric]
@@ -2635,6 +2675,9 @@ cases:
     final_time: 0.2
     ncp: 8000
     rtol: 1.000000000e-10
+    # max_rtol (measured 2026-12-12, library 766c67b): passes at its rtol, FAILS at 10x (1e-09);
+    # lightly damped, event-heavy rig, so the check runs at the reference tolerance.
+    max_rtol: 1.0e-10
     modifiers: {gearMesh.beta: 0.5235987755982988}
     variables: [time, tau_load, omega1, mu_f, gearMesh.z1, gearMesh.z2, gearMesh.m_n, gearMesh.phi_t, gearMesh.r_b1, gearMesh.r_b2, gearMesh.mu_f, gearMesh.v_eps, gearMesh.xi, gearMesh.omega_rel, gearMesh.v_loa_rot, gearMesh.v_slide, gearMesh.F_fric, gearMesh.F_c, gearMesh.F_loa, gearMesh.lossPower, gearMesh.tau_1, gearMesh.tau_2, gear1.omega, gear2.omega, P_ports, P_mesh]
     exclude_variables: [P_resid, err_power, gearMesh.F_fric]
@@ -2647,6 +2690,9 @@ cases:
     final_time: 0.2
     ncp: 8000
     rtol: 1.000000000e-10
+    # max_rtol (measured 2026-12-12, library 766c67b): passes every check at 10x rtol (1e-09); the
+    # default rtol_factor 100 (1e-08) does not reproduce this lightly damped, event-heavy rig.
+    max_rtol: 1.0e-09
     modifiers: {gearMesh.phi_n: 0.2530727415391778}
     variables: [time, tau_load, omega1, mu_f, gearMesh.z1, gearMesh.z2, gearMesh.m_n, gearMesh.phi_t, gearMesh.r_b1, gearMesh.r_b2, gearMesh.mu_f, gearMesh.v_eps, gearMesh.xi, gearMesh.omega_rel, gearMesh.v_loa_rot, gearMesh.v_slide, gearMesh.F_fric, gearMesh.F_c, gearMesh.F_loa, gearMesh.lossPower, gearMesh.tau_1, gearMesh.tau_2, gear1.omega, gear2.omega, P_ports, P_mesh]
     exclude_variables: [P_resid, err_power, gearMesh.F_fric]
@@ -2659,6 +2705,9 @@ cases:
     final_time: 0.2
     ncp: 8000
     rtol: 1.000000000e-10
+    # max_rtol (measured 2026-12-12, library 766c67b): passes at its rtol, FAILS at 10x (1e-09);
+    # lightly damped, event-heavy rig, so the check runs at the reference tolerance.
+    max_rtol: 1.0e-10
     modifiers: {gearMesh.phi_n: 0.4363323129985824}
     variables: [time, tau_load, omega1, mu_f, gearMesh.z1, gearMesh.z2, gearMesh.m_n, gearMesh.phi_t, gearMesh.r_b1, gearMesh.r_b2, gearMesh.mu_f, gearMesh.v_eps, gearMesh.xi, gearMesh.omega_rel, gearMesh.v_loa_rot, gearMesh.v_slide, gearMesh.F_fric, gearMesh.F_c, gearMesh.F_loa, gearMesh.lossPower, gearMesh.tau_1, gearMesh.tau_2, gear1.omega, gear2.omega, P_ports, P_mesh]
     exclude_variables: [P_resid, err_power, gearMesh.F_fric]
@@ -2671,6 +2720,9 @@ cases:
     final_time: 0.2
     ncp: 8000
     rtol: 1.000000000e-10
+    # max_rtol (measured 2026-12-12, library 766c67b): passes at its rtol, FAILS at 10x (1e-09);
+    # lightly damped, event-heavy rig, so the check runs at the reference tolerance.
+    max_rtol: 1.0e-10
     modifiers: {gearMesh.beta: 0.3490658503988659, gearMesh.phi_n: 0.4363323129985824}
     variables: [time, tau_load, omega1, mu_f, gearMesh.z1, gearMesh.z2, gearMesh.m_n, gearMesh.phi_t, gearMesh.r_b1, gearMesh.r_b2, gearMesh.mu_f, gearMesh.v_eps, gearMesh.xi, gearMesh.omega_rel, gearMesh.v_loa_rot, gearMesh.v_slide, gearMesh.F_fric, gearMesh.F_c, gearMesh.F_loa, gearMesh.lossPower, gearMesh.tau_1, gearMesh.tau_2, gear1.omega, gear2.omega, P_ports, P_mesh]
     exclude_variables: [P_resid, err_power, gearMesh.F_fric]
@@ -3068,6 +3120,9 @@ cases:
     final_time: 0.4
     ncp: 4000
     rtol: 1.0e-10
+    # max_rtol (measured 2026-12-12, library 766c67b): passes every check at 10x rtol (1e-09); the
+    # default rtol_factor 100 (1e-08) does not reproduce this lightly damped, event-heavy rig.
+    max_rtol: 1.0e-09
     timeout_seconds: 1800
     modifiers: {rotorWorld.lubricationRunTime: true}
     # lossPower flips sign at the pitch point every tooth: at the loosened regression rtol the
