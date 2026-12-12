@@ -905,7 +905,14 @@ cases:
     # F_sp_mean leaves its 1e-9 denominator floor; which side of that edge the first sample lands
     # on depends on the solver path. The rest of the run reproduces; the fault-event timing above
     # is checked by the report at its own tier.
-    skip_initial_fraction: 1.0e-6
+    # skip_initial_fraction 1e-6 -> 0.02 (= 9 ms, 2026-12-12): since the backlash-by-default
+    # re-store (2026-11-09) the mesh starts in the gap and F_sp_mean stays at 0 until ~1.4 ms, so
+    # loadShare1 = F_sp[1]/max(F_sp_mean, 1e-9) is a ratio of round-off (0..4) until ~4.1 ms and
+    # differs from run to run. After that window the run reproduces the reference to 1e-7 at
+    # rtol 1e-10 and to 1e-3 from 4.9 ms on at 1e-9; nothing else in the case failed.
+    skip_initial_fraction: 2.0e-2
+    # max_rtol (measured 2026-12-12, library 766c67b): with that window it passes at 10x rtol.
+    max_rtol: 1.0e-9
     modifiers:
       useSunFault: true
     variables: [time, N, z_s, z_p, z_r, f_c_t, f_mesh_t, f_sun_t, f_planet_t,
@@ -942,7 +949,14 @@ cases:
     # F_sp_mean leaves its 1e-9 denominator floor; which side of that edge the first sample lands
     # on depends on the solver path. The rest of the run reproduces; the fault-event timing above
     # is checked by the report at its own tier.
-    skip_initial_fraction: 1.0e-6
+    # skip_initial_fraction 1e-6 -> 0.02 (= 9 ms, 2026-12-12): since the backlash-by-default
+    # re-store (2026-11-09) the mesh starts in the gap and F_sp_mean stays at 0 until ~1.4 ms, so
+    # loadShare1 = F_sp[1]/max(F_sp_mean, 1e-9) is a ratio of round-off (0..4) until ~4.1 ms and
+    # differs from run to run. After that window the run reproduces the reference to 1e-7 at
+    # rtol 1e-10 and to 1e-3 from 4.9 ms on at 1e-9; nothing else in the case failed.
+    skip_initial_fraction: 2.0e-2
+    # max_rtol (measured 2026-12-12, library 766c67b): with that window it passes at 10x rtol.
+    max_rtol: 1.0e-9
     modifiers:
       usePlanetFault: true
     variables: [time, N, z_s, z_p, z_r, f_c_t, f_mesh_t, f_sun_t, f_planet_t,
@@ -968,7 +982,14 @@ cases:
     # F_sp_mean leaves its 1e-9 denominator floor; which side of that edge the first sample lands
     # on depends on the solver path. The rest of the run reproduces; the fault-event timing above
     # is checked by the report at its own tier.
-    skip_initial_fraction: 1.0e-6
+    # skip_initial_fraction 1e-6 -> 0.02 (= 9 ms, 2026-12-12): since the backlash-by-default
+    # re-store (2026-11-09) the mesh starts in the gap and F_sp_mean stays at 0 until ~1.4 ms, so
+    # loadShare1 = F_sp[1]/max(F_sp_mean, 1e-9) is a ratio of round-off (0..4) until ~4.1 ms and
+    # differs from run to run. After that window the run reproduces the reference to 1e-7 at
+    # rtol 1e-10 and to 1e-3 from 4.9 ms on at 1e-9; nothing else in the case failed.
+    skip_initial_fraction: 2.0e-2
+    # max_rtol (measured 2026-12-12, library 766c67b): with that window it passes at 10x rtol.
+    max_rtol: 1.0e-9
     modifiers:
       useRingFault: true
     variables: [time, N, z_s, z_p, z_r, f_c_t, f_mesh_t, f_sun_t, f_planet_t,
