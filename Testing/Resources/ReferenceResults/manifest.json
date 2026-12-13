@@ -141,7 +141,80 @@
       "bearing1.q_load",
       "time"
     ],
-    "bytes": 186405
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "cpu_time": 4.8591142520308495,
+      "steps": 42711,
+      "rhs_evaluations": 44356,
+      "jacobian_evaluations": 854,
+      "time_events": 97,
+      "error_test_failures": 97,
+      "convergence_failures": 0,
+      "state_events": 95,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rotordynamicsdevelopment'",
+    "units": {
+      "bearing1.f_imp": "Hz"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 178724,
+    "record": {
+      "schema": 1,
+      "record_id": "bed7efe57dc78d2cd139d371f043a74d9cc0d7f5acff725c391fd9db39002170",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-13T23:47:10",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "e604451798bca56673587bd151bd682f",
+        "impact_fmu_id": "rotordynamics_testmodels_bearingandshafts_20261213_234706_af0df5c",
+        "model_description_sha256": "f648c3c3fa52145e6ffc2b74749e31e157d9d4cbd4f08c9e4b4fe64bddb48c40"
+      },
+      "experiment": {
+        "case_entry_sha256": "4c59616c94c621ad9b680c9d8beb3cd8e042b9f67787001d2bae1fd374dd4d9a",
+        "descriptor": "impact workspace 'rotordynamicsdevelopment'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "rotordynamics_testmodels_bearingandshafts_20261213_234705_dfcde02",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rotordynamicsdevelopment",
+        "definition_sha256": "c0e79f0b062ae2e1473ad212aef7035d222bfa733ba797885a39e46c7103f1f8"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.BearingAndShafts",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ],
+        "modifiers": {
+          "bearing1.m_ball": 0.0005,
+          "bearing1.useFault": true
+        }
+      },
+      "result": {
+        "bytes": 178724,
+        "file": "BearingAndShafts.npz",
+        "format": "npz",
+        "sha256": "f835b601275dabaec5c6df72871fdd0c7103675b4d650e2a8ce8e65f69ce68a1"
+      },
+      "run": {
+        "utc": "2026-12-13T23:47:17+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "873d526c6dc71affb873eba30f7c90fcfbd928e1",
+          "dirty": false
+        }
+      }
+    }
   },
   {
     "name": "BearingFaultDemo",
