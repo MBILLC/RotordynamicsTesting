@@ -1,0 +1,61 @@
+{
+ "experiment": {
+  "base": {
+   "analysis": {
+    "parameters": [
+     {
+      "name": "start_time",
+      "value": 0.0
+     },
+     {
+      "name": "final_time",
+      "value": 0.05
+     },
+     {
+      "name": "interval",
+      "value": 0
+     }
+    ],
+    "simulationLogLevel": "WARNING",
+    "simulationOptions": {
+     "dynamic_diagnostics": false,
+     "filter": "['time', 'alpha_contact', 'omega_run', 'k_cage_target', 'f_imp_target', 'bearing.f_imp', 'aSensor.a_out*']",
+     "ncp": 50000
+    },
+    "solverOptions": {
+     "rtol": 1e-09
+    },
+    "type": "dynamic"
+   },
+   "expansion": {
+    "algorithm": "FULLFACTORIAL"
+   },
+   "model": {
+    "modelica": {
+     "className": "RotorDynamics.TestModels.AngularContactFaultFrequencyCheck",
+     "compilerLogLevel": "warning",
+     "compilerOptions": {
+      "generate_html_diagnostics": false,
+      "include_protected_variables": false
+     },
+     "fmiTarget": "me",
+     "fmiVersion": "2.0",
+     "platform": "auto",
+     "runtimeOptions": {}
+    }
+   },
+   "modifiers": {
+    "variables": [
+     {
+      "dataType": "REAL",
+      "kind": "value",
+      "name": "alpha_contact",
+      "value": 0.4363323129985824
+     }
+    ]
+   }
+  },
+  "extensions": [],
+  "version": 3
+ }
+}

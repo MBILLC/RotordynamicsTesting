@@ -1,0 +1,79 @@
+{
+ "experiment": {
+  "base": {
+   "analysis": {
+    "parameters": [
+     {
+      "name": "start_time",
+      "value": 0.0
+     },
+     {
+      "name": "final_time",
+      "value": 0.2
+     },
+     {
+      "name": "interval",
+      "value": 0
+     }
+    ],
+    "simulationLogLevel": "WARNING",
+    "simulationOptions": {
+     "dynamic_diagnostics": false,
+     "filter": "['time', 'mu', 'tau_load', 'omega1', 'ratio_teeth', 'ratio_radius', 'err_ratio_used', 'err_ratio_gap', 'err_ratio_kinematic', 'err_eta', 'P_ports', 'P_residual_rel', 'err_statics_u', 'err_statics_a', 'err_resultant', 'screwMesh.i_ratio', 'screwMesh.i_pitchRadius', 'screwMesh.Sigma', 'screwMesh.Sigma_w', 'screwMesh.d1', 'screwMesh.d2', 'screwMesh.a_centre', 'screwMesh.alpha_t1', 'screwMesh.alpha_t2', 'screwMesh.eta_forward', 'screwMesh.F_n', 'screwMesh.F_u1', 'screwMesh.F_u2', 'screwMesh.F_a1', 'screwMesh.F_a2', 'screwMesh.F_r', 'screwMesh.v_slide']",
+     "ncp": 4000
+    },
+    "solverOptions": {
+     "rtol": 1e-10
+    },
+    "type": "dynamic"
+   },
+   "expansion": {
+    "algorithm": "FULLFACTORIAL"
+   },
+   "model": {
+    "modelica": {
+     "className": "RotorDynamics.TestModels.CrossedHelicalMeshCheck",
+     "compilerLogLevel": "warning",
+     "compilerOptions": {
+      "generate_html_diagnostics": false,
+      "include_protected_variables": false
+     },
+     "fmiTarget": "me",
+     "fmiVersion": "2.0",
+     "platform": "auto",
+     "runtimeOptions": {}
+    }
+   },
+   "modifiers": {
+    "variables": [
+     {
+      "dataType": "REAL",
+      "kind": "value",
+      "name": "screwMesh.beta1",
+      "value": 0.1745329252
+     },
+     {
+      "dataType": "REAL",
+      "kind": "value",
+      "name": "screwMesh.beta2",
+      "value": 0.3490658504
+     },
+     {
+      "dataType": "REAL",
+      "kind": "value",
+      "name": "gear1.D",
+      "value": 0.04569419753
+     },
+     {
+      "dataType": "REAL",
+      "kind": "value",
+      "name": "gear2.D",
+      "value": 0.07662079962
+     }
+    ]
+   }
+  },
+  "extensions": [],
+  "version": 3
+ }
+}
