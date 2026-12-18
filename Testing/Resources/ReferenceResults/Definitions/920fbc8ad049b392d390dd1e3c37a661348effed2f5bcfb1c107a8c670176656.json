@@ -1,0 +1,54 @@
+{
+ "experiment": {
+  "base": {
+   "analysis": {
+    "parameters": [
+     {
+      "name": "start_time",
+      "value": 0.0
+     },
+     {
+      "name": "final_time",
+      "value": 0.5
+     },
+     {
+      "name": "interval",
+      "value": 0
+     }
+    ],
+    "simulationLogLevel": "WARNING",
+    "simulationOptions": {
+     "dynamic_diagnostics": false,
+     "filter": "['time', 'a_c', 'k_t', 'c_t', 'dr_pin2', 'dpsi_pin2', 'omega_c', 'alpha_c', 'm_p', 'gain', 'phi_lag', 'R1_target', 'R2_target', 'Frad1_target', 'Ftan1_target', 'tau_ramp1_target', 'tau_ramp2_target', 'R1', 'R2', 'lag1', 'lag2', 'eps_qs', 'err_R1', 'err_R2', 'err_Frad1', 'err_Ftan1', 'err_lag1', 'err_tauRamp1', 'err_tauRamp2', 'err_a2', 'err_psi2', 'post1.F_radial', 'post1.F_tang', 'post1.tau_post', 'post1.psi', 'post2.F_radial', 'post2.F_tang', 'post2.tau_post', 'post2.psi', 'post2.a_eff', 'planet1.r_c*', 'planet2.r_c*']",
+     "ncp": 5000
+    },
+    "solverOptions": {
+     "rtol": 1e-10
+    },
+    "type": "dynamic"
+   },
+   "expansion": {
+    "algorithm": "FULLFACTORIAL"
+   },
+   "model": {
+    "modelica": {
+     "className": "RotorDynamics.TestModels.CarrierPostCheck",
+     "compilerLogLevel": "warning",
+     "compilerOptions": {
+      "generate_html_diagnostics": false,
+      "include_protected_variables": false
+     },
+     "fmiTarget": "me",
+     "fmiVersion": "2.0",
+     "platform": "auto",
+     "runtimeOptions": {}
+    }
+   },
+   "modifiers": {
+    "variables": []
+   }
+  },
+  "extensions": [],
+  "version": 3
+ }
+}

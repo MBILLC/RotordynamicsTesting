@@ -1,0 +1,54 @@
+{
+ "experiment": {
+  "base": {
+   "analysis": {
+    "parameters": [
+     {
+      "name": "start_time",
+      "value": 0.0
+     },
+     {
+      "name": "final_time",
+      "value": 0.2
+     },
+     {
+      "name": "interval",
+      "value": 0
+     }
+    ],
+    "simulationLogLevel": "WARNING",
+    "simulationOptions": {
+     "dynamic_diagnostics": false,
+     "filter": "['time', 'psi_c', 'omega1', 'tau_load', 'd_delta', 'd_kt', 'd_este', 'd_env1', 'd_env2', 'd_Floa', 'd_F1x', 'd_F1y', 'd_tau1', 'd_tau2', 'd_omega2', 'err_theta_m', 'phi_F1', 'gearMeshA.theta_m', 'gearMeshB.theta_m', 'gearMeshA.delta', 'gearMeshA.k_t', 'gearMeshA.e_ste', 'gearMeshA.F_1*']",
+     "ncp": 8000
+    },
+    "solverOptions": {
+     "rtol": 1e-10
+    },
+    "type": "dynamic"
+   },
+   "expansion": {
+    "algorithm": "FULLFACTORIAL"
+   },
+   "model": {
+    "modelica": {
+     "className": "RotorDynamics.TestModels.GearMeshOrbitInvarianceCheck",
+     "compilerLogLevel": "warning",
+     "compilerOptions": {
+      "generate_html_diagnostics": false,
+      "include_protected_variables": false
+     },
+     "fmiTarget": "me",
+     "fmiVersion": "2.0",
+     "platform": "auto",
+     "runtimeOptions": {}
+    }
+   },
+   "modifiers": {
+    "variables": []
+   }
+  },
+  "extensions": [],
+  "version": 3
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "experiment": {
+  "base": {
+   "analysis": {
+    "parameters": [
+     {
+      "name": "start_time",
+      "value": 0.0
+     },
+     {
+      "name": "final_time",
+      "value": 1.2
+     },
+     {
+      "name": "interval",
+      "value": 0
+     }
+    ],
+    "simulationLogLevel": "WARNING",
+    "simulationOptions": {
+     "dynamic_diagnostics": false,
+     "filter": "['time', 'meshIS_A.lossPower', 'meshIS_B.lossPower', 'meshHX_A.lossPower', 'meshHX_B.lossPower', 'meshIH_A.lossPower', 'meshIH_B.lossPower', 'meshHX_A.F_ax1', 'meshHX_B.F_ax1', 'meshIS_C.sigma', 'meshHX_C.sigma', 'meshIH_C.sigma', 'meshHX_C.tau_1', 'meshIH_C.tau_1']",
+     "ncp": 12000
+    },
+    "solverOptions": {
+     "rtol": 1e-11
+    },
+    "type": "dynamic"
+   },
+   "expansion": {
+    "algorithm": "FULLFACTORIAL"
+   },
+   "model": {
+    "modelica": {
+     "className": "RotorDynamics.TestModels.GearMeshFrictionReversalVariantsCheck",
+     "compilerLogLevel": "warning",
+     "compilerOptions": {
+      "generate_html_diagnostics": false,
+      "include_protected_variables": false
+     },
+     "fmiTarget": "me",
+     "fmiVersion": "2.0",
+     "platform": "auto",
+     "runtimeOptions": {}
+    }
+   },
+   "modifiers": {
+    "variables": []
+   }
+  },
+  "extensions": [],
+  "version": 3
+ }
+}

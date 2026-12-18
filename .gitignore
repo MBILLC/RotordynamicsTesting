@@ -39,3 +39,8 @@ Testing/Resources/_worksession/
 # Pre-re-store copies of references. Belt-and-braces only: the previous versions of
 # these tracked .npz are already recoverable from git history.
 Testing/Resources/ReferenceResults_backup_*/
+
+# The Dymola cross-tool run's own results and logs (Dymola/regression_cases_rotordynamics_dymola.yaml):
+# reproducible, same class as Results/ above. The case list and the report stay tracked.
+Testing/Resources/Dymola/Results/
+Testing/Resources/Dymola/*.log

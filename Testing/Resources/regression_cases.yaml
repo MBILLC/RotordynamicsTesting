@@ -1285,7 +1285,7 @@ cases:
     # trajectory a different signal rather than the same one at lower density.
     final_time: 0.3
     ncp: 15000
-    rtol: 1.0e-7
+    rtol: 1.0e-8
     tolerance: 0.01
     modifiers: {}
     variables: [time, gearMesh.z1, gearMesh.z2, gearMesh.k_mesh, gearMesh.k_t,
@@ -1304,7 +1304,7 @@ cases:
     # question is a sideband spectrum, not reproducibility.
     final_time: 0.3
     ncp: 15000
-    rtol: 1.0e-7
+    rtol: 1.0e-8
     tolerance: 0.01
     modifiers: {}
     variables: [time, gearMesh.z1, gearMesh.z2, gearMesh.k_mesh, gearMesh.k_t,
@@ -1322,7 +1322,7 @@ cases:
     # four bearings with useFriction = true) so the case tests the rig as shipped.
     final_time: 0.6
     ncp: 12000
-    rtol: 1.0e-7
+    rtol: 1.0e-8
     tolerance: 0.01
     modifiers: {}
     variables: [time, gear1.omega, gear2.omega, gear1.flange_a.theta,
@@ -1346,7 +1346,7 @@ cases:
     # clears 5 cycles with margin.
     final_time: 0.20
     ncp: 4000
-    rtol: 1.0e-7
+    rtol: 1.0e-8
     tolerance: 0.01
     modifiers: {}
     variables: [time, gear1.omega, gear2.omega, gear4.omega,
@@ -3339,13 +3339,25 @@ cases:
     modifiers: {}
     variables: [time, loadShareSpread, F_sp_mean, F_sp_max, F_sp_min, gearbox.carrier.omega, gearbox.sun.omega,
                 gearbox.planet*.omega, gearbox.meshSP*.F_loa, gearbox.meshRP*.F_loa, gearbox.planet*.r_c*]
+  # rtol 1e-10 / max_rtol 1e-9 (2026-12-18, Dymola 2027x cross-tool check): the fault ramp-in
+  # (World.t_ramp, from 0.01 s) excites a lightly damped mesh/housing oscillation. Between
+  # t = 0.018 and 0.037 s its amplitude is integration-error dominated: gearMesh.F_loa differs
+  # between tools by 12.8% of range at rtol 1e-6, 3.5% at 1e-8, 0.3% at 1e-9 and 1e-4% at 1e-10
+  # (Dymola Radau vs the Impact Radau5ODE reference); everywhere else, and at every impact peak
+  # (85 of 85, same times and heights), the tools agree to <0.1%. Impact is already converged at
+  # 1e-8 (1e-8 vs 1e-9 references: 4e-4 N on F_loa), so the reference is stored at 1e-10 and the
+  # checking run is capped at max_rtol 1e-9, the loosest rtol at which a second tool's integration
+  # error in that window stays inside the 1% funnel. With that cap F_loa passes at the default 1%
+  # tolerance (0.3% at 1e-9), so no variable_tolerances widening is needed; at 1e-8 it would need
+  # ~5% on F_loa (3.5% max deviation), which would hide a real change in the ramp-in transient.
   - name: GearboxToothFaultSteadyStartDemo
     enabled: true
     model: RotorDynamics.Examples.GearboxToothFaultSteadyStartDemo
     start_time: 0.0
     final_time: 0.3
     ncp: 15000
-    rtol: 1.0e-07
+    rtol: 1.0e-10
+    max_rtol: 1.0e-9
     tolerance: 0.01
     solver: Radau5ODE
     modifiers: {}

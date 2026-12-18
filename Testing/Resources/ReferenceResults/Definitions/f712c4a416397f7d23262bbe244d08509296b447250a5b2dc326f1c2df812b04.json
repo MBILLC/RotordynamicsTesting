@@ -1,0 +1,54 @@
+{
+ "experiment": {
+  "base": {
+   "analysis": {
+    "parameters": [
+     {
+      "name": "start_time",
+      "value": 0.0
+     },
+     {
+      "name": "final_time",
+      "value": 0.12
+     },
+     {
+      "name": "interval",
+      "value": 0
+     }
+    ],
+    "simulationLogLevel": "WARNING",
+    "simulationOptions": {
+     "dynamic_diagnostics": false,
+     "filter": "['time', 'N', 'z_s', 'z_p', 'z_r', 'a_c', 'ratio', 'f_mesh_t', 'F_sp_t', 'omega_c_t', 'gamma_s*', 'gamma_r*', 'err_gamma_s*', 'err_gamma_r*', 'k_sum_sp', 'k_sum_rp', 'F_sum_sp', 'tau_sun', 'F_sun_x', 'F_sun_y', 'err_F_sp', 'err_omega_c', 'err_f_mesh', 'loadShareSpread']",
+     "ncp": 12000
+    },
+    "solverOptions": {
+     "rtol": 1e-09
+    },
+    "type": "dynamic"
+   },
+   "expansion": {
+    "algorithm": "FULLFACTORIAL"
+   },
+   "model": {
+    "modelica": {
+     "className": "RotorDynamics.TestModels.PlanetaryMeshPhasingCheck",
+     "compilerLogLevel": "warning",
+     "compilerOptions": {
+      "generate_html_diagnostics": false,
+      "include_protected_variables": false
+     },
+     "fmiTarget": "me",
+     "fmiVersion": "2.0",
+     "platform": "auto",
+     "runtimeOptions": {}
+    }
+   },
+   "modifiers": {
+    "variables": []
+   }
+  },
+  "extensions": [],
+  "version": 3
+ }
+}
