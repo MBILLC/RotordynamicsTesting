@@ -490,7 +490,7 @@
       "linear_solver_type": "DENSE",
       "atol": 1e-08,
       "rtol": 1e-08,
-      "cpu_time": 5.281567500991514,
+      "cpu_time": 4.8591142520308495,
       "steps": 42711,
       "rhs_evaluations": 44356,
       "jacobian_evaluations": 854,
@@ -500,8 +500,7 @@
       "state_events": 95,
       "kind": "dynamic"
     },
-    "descriptor": "impact workspace 'rd-xtool-dymola'",
-    "tool": "impact",
+    "descriptor": "impact workspace 'rotordynamicsdevelopment'",
     "units": {
       "bearing1.f_imp": "Hz"
     },
