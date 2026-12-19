@@ -613,7 +613,19 @@ cases:
     # difference there produces a large point-wise excess even though every OTHER point
     # (8826 of 8827, measured) agrees to sub-0.1%. See GearMesh.mo's F_1 documentation and
     # the regression-testing skill's note on startup-edge sensitivity.
-    skip_initial_fraction: 5.0e-3
+    # skip_initial_fraction 0.6 (0.12 s: the ramps end at 0.1 s, plus 20 ms of ring-down), 2026-12-18: with
+    # backlash on (GearMesh default since 2026-11-08) the mesh separates ~35 times between 0.055
+    # and 0.09 s, and rig A's F_1 and delta there depend on the exact re-contact instants. Up to
+    # 0.073 s Impact and Dymola agree to the microsecond; after it the separations drift, and
+    # Dymola disagrees with ITSELF between rtol 1e-10 and 1e-11 by 2226 N of F_1[2] (of 4500 N),
+    # so no tolerance makes the window reproducible. The state the separations leave behind
+    # rings down over the next 20 ms (F_1[2] 64 N off at 0.10-0.11 s, 5.6 N at 0.11-0.12 s, at
+    # Dymola rtol 1e-8); from 0.12 s on every Dymola tolerance from 1e-8 to 1e-11 agrees with
+    # Impact to within 0.7 N of ~3300 N. The invariance channels d_* and err_theta_m
+    # passed over the whole run in that study; the skip is per case, so they too are now
+    # compared from 0.12 s on. The older 1 ms skip (initial engagement, above)
+    # is contained in this one.
+    skip_initial_fraction: 0.6
     modifiers: {}
     # The d_* columns are the test: every one of them is an exact zero, and an exact zero
     # reproduces as an exact zero. err_theta_m is the one channel subtraction cannot see.
@@ -826,7 +838,13 @@ cases:
     start_time: 0.0
     final_time: 0.33
     ncp: 3000
-    rtol: 1.0e-8
+    # 1e-9 (was 1e-8), 2026-12-18: the Dymola cross-tool run (rtol x100) failed a_sensor at
+    # 1e-6 while it passed 31/31 at 1e-8 (0.02 %); one decade tighter on both sides.
+    # max_rtol 1e-8: against the 1e-9 reference, Impact's own check run at 1e-7 (x100) fails
+    # a_sensor (error 0.43) and passes 31/31 at 1e-8, so the check run is capped one decade
+    # above the reference. Dymola passes 31/31 at both 1e-7 and 1e-8.
+    rtol: 1.0e-9
+    max_rtol: 1.0e-8
     modifiers: {}
     variables: [time, N, z_s, z_p, z_r, ratio, f_c_t, f_mesh_t, f_pass_t, h_rim, k_sun,
                 F_sp*, F_rp*, F_sp_mean, F_sp_t, loadShare*,
@@ -838,7 +856,13 @@ cases:
     start_time: 0.0
     final_time: 0.33
     ncp: 3000
-    rtol: 1.0e-8
+    # 1e-9 (was 1e-8), 2026-12-18: the Dymola cross-tool run (rtol x100) failed a_sensor at
+    # 1e-6 while it passed 31/31 at 1e-8 (0.02 %); one decade tighter on both sides.
+    # max_rtol 1e-8: against the 1e-9 reference, Impact's own check run at 1e-7 (x100) fails
+    # a_sensor (error 0.43) and passes 31/31 at 1e-8, so the check run is capped one decade
+    # above the reference. Dymola passes 31/31 at both 1e-7 and 1e-8.
+    rtol: 1.0e-9
+    max_rtol: 1.0e-8
     modifiers:
       floatingSun: true
     variables: [time, N, z_s, z_p, z_r, ratio, f_c_t, f_mesh_t, f_pass_t, h_rim, k_sun,

@@ -119,6 +119,23 @@ Owner decisions on §6:
     without the change (Dym_Pendulum 1.4e-4, Dym_Linearize_HeatingSystem_nonlinear B), so they predate it.
   - With these fixes, 5 of the 101 TestModels FAILs in §5 are gone (MomentLeverArm ×4,
     PlanetaryOverhungSmoke_NoBacklash).
+- **PlanetaryGearboxDemo, _FloatingSun** (item 4): reference 10× tighter, rtol 1e-8 → 1e-9, in
+  both case lists, and re-stored in Impact. Impact's own check at the normal ×100 (1e-7) then failed
+  `a_sensor` against the tighter reference (error 0.43) and passed 31/31 at 1e-8, so both cases carry
+  `max_rtol: 1.0e-8`. Dymola: 62/62 at 1e-7 and at the 1e-8 cap. Old references in
+  `ReferenceResults_backup_20261218b/`.
+- **GearMeshOrbitInvarianceCheck** (§5, 6 % on `F_1`): the tolerance study found no convergence.
+  With backlash on, the mesh separates ~35 times between 0.055 and 0.09 s; up to 0.073 s Impact and
+  Dymola agree on every separation to the microsecond, after it the separations drift, and Dymola
+  disagrees with itself between rtol 1e-10 and 1e-11 by 2226 N of `F_1[2]`.
+  | Dymola rtol | 1e-8 | 1e-9 | 1e-10 | 1e-11 |
+  |---|---|---|---|---|
+  | `F_1[2]` funnel error (N), whole run | 897 | 1547 | 174 | 1304 |
+  | max `F_1[2]` deviation from 0.12 s on (N, of ~3300) | 0.72 | 0.07 | 0.01 | 0.03 |
+
+  The ring-down after the ramp ends (0.1 s) takes 20 ms. Owner decision: compare from 0.12 s on
+  (`skip_initial_fraction: 0.6`, documented in the case list) and correct the model comment, which
+  still said the ramped load keeps the mesh on one flank. Dymola: 16/16.
 - **Commit** (item 1): done on branch `dymola-crosstool-2026-12` in RotorDynamics and
   RotordynamicsTesting, not pushed.
 
