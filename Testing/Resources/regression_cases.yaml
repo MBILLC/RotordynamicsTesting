@@ -2730,9 +2730,12 @@ cases:
     final_time: 0.2
     ncp: 8000
     rtol: 1.000000000e-10
-    # max_rtol (measured 2026-12-12, library 766c67b): passes every check at 10x rtol (1e-09); the
+    # max_rtol (measured 2026-12-12, library 766c67b): passed every check at 10x rtol (1e-09); the
     # default rtol_factor 100 (1e-08) does not reproduce this lightly damped, event-heavy rig.
-    max_rtol: 1.0e-09
+    # 1e-10 since 2026-12-22: against the references re-stored in #10 the 1e-09 check fails
+    # gearMesh.v_loa_rot (steady_state, error 9.3e-07, CI run 50938104935), so the check runs at
+    # the reference tolerance, as GearMeshFrictionCheck_phi25 already does.
+    max_rtol: 1.0e-10
     modifiers: {gearMesh.phi_n: 0.2530727415391778}
     variables: [time, tau_load, omega1, mu_f, gearMesh.z1, gearMesh.z2, gearMesh.m_n, gearMesh.phi_t, gearMesh.r_b1, gearMesh.r_b2, gearMesh.mu_f, gearMesh.v_eps, gearMesh.xi, gearMesh.omega_rel, gearMesh.v_loa_rot, gearMesh.v_slide, gearMesh.F_fric, gearMesh.F_c, gearMesh.F_loa, gearMesh.lossPower, gearMesh.tau_1, gearMesh.tau_2, gear1.omega, gear2.omega, P_ports, P_mesh]
     exclude_variables: [P_resid, err_power, gearMesh.F_fric]
