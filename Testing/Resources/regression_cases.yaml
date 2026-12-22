@@ -3004,6 +3004,44 @@ cases:
     # tier (sec 3.89/3.92). The physical trajectories above are what this case guards.
     exclude_variables: [err_F_rev, err_Frack]
 
+  - name: RackPinionReversalCheck
+    enabled: true
+    model: RotorDynamics.TestModels.RackPinionReversalCheck
+    start_time: 0.0
+    final_time: 1.3
+    ncp: 6500
+    # Report sec 3.74 (RR1-RR2): the rig as built, pinion ABOVE the rack (the default). Added
+    # 2026-12-22: until then only the pinion-below variant above was guarded, so the
+    # SmoothRamp change of 2409c27 reached the report's sec 3.74 rows unseen. rtol 1e-11 for
+    # the PinionBelow case's reason (coast-flank residuals are a micron deflection formed from
+    # metre-scale rolled arcs).
+    rtol: 1.0e-11
+    timeout_seconds: 1800
+    modifiers: {}
+    variables: [time, err_F_rev, err_Frack, err_delta_coast, err_gap, nFlankChanges,
+                rackPinion.sigma, rackPinion.v_rack, rackPinion.F_loa, t_release, v_release]
+    # Solver-error residuals, as in RackPinionReversalCheck_PinionBelow: checked by the report
+    # at their own tier, not reproducible at the regression's 100x rtol.
+    exclude_variables: [err_F_rev, err_Frack]
+
+  - name: GearMeshSpeedReversalCheck
+    enabled: true
+    model: RotorDynamics.TestModels.GearMeshSpeedReversalCheck
+    start_time: 0.0
+    final_time: 1.2
+    ncp: 6000
+    # Report sec 3.71 (SR1-SR3): a speed-driven gearbox reversed through the backlash against
+    # a viscous load; the release at the torque zero and the full-backlash traverse. Added
+    # 2026-12-22: the case was missing, so the SmoothRamp change of 2409c27 (release speed
+    # -1.18 -> -1.31 rad/s) reached the report unseen. rtol 1e-11 for the rack rig's reason.
+    rtol: 1.0e-11
+    timeout_seconds: 1800
+    modifiers: {}
+    variables: [time, err_omega2, err_F_rev, err_tau2, err_delta_coast, err_gap, nFlankChanges,
+                gearMesh.sigma, gearMesh.F_loa, gear2.omega, t_release, omega2_release]
+    # Solver-error residuals (reference ~1e-10 noise): the report checks them at their tier.
+    exclude_variables: [err_F_rev, err_tau2]
+
   - name: CompliantCrossedAxisReversalCheck
     enabled: true
     model: RotorDynamics.TestModels.CompliantCrossedAxisReversalCheck
