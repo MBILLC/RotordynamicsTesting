@@ -8065,6 +8065,94 @@
     }
   },
   {
+    "name": "GearMeshSpeedReversalCheck",
+    "model": "RotorDynamics.TestModels.GearMeshSpeedReversalCheck",
+    "variables": [
+      "err_delta_coast",
+      "err_gap",
+      "err_omega2",
+      "gear2.omega",
+      "gearMesh.F_loa",
+      "gearMesh.sigma",
+      "nFlankChanges",
+      "omega2_release",
+      "t_release",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "rtol": 1e-11,
+      "cpu_time": 1.0356186959979823,
+      "steps": 38253,
+      "rhs_evaluations": 48981,
+      "jacobian_evaluations": 696,
+      "time_events": 7,
+      "error_test_failures": 2280,
+      "convergence_failures": 2,
+      "state_events": 52,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'overnight-rd-regr-refs'",
+    "units": {
+      "gearMesh.F_loa": "N",
+      "gear2.omega": "rad/s",
+      "t_release": "s",
+      "omega2_release": "rad/s"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 163155,
+    "record": {
+      "schema": 1,
+      "record_id": "4d8bf6647858e4f001f1fdc035ed544e9df0ba4042176b702c6b27c3d8d9401a",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-22T00:39:22",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "dfa44e746b3940a1a1ca8ad43fd0ba06",
+        "impact_fmu_id": "_tordynamics_testmodels_gearmeshspeedreversalcheck_20261222_003910_4f171ac",
+        "model_description_sha256": "93e93b36c29ae5245b86bacf983e0335d390471c1e81313998d784408bb91b62"
+      },
+      "experiment": {
+        "case_entry_sha256": "9119c36b19b817d04bdeaa7605509e4d8fb807c50e6c93543d8d2d1310fb883e",
+        "descriptor": "impact workspace 'overnight-rd-regr-refs'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_tordynamics_testmodels_gearmeshspeedreversalcheck_20261222_003910_5562f39",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "overnight-rd-regr-refs",
+        "definition_sha256": "bf1f9d2185662fe5fc7d251847f480c266f15add9e4afd952bb000f05c80531d"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.GearMeshSpeedReversalCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 163155,
+        "file": "GearMeshSpeedReversalCheck.npz",
+        "format": "npz",
+        "sha256": "2583c31a8705bdd4a536ff09b90fb2e7a17a9d7639e4cebd78a5da2f805b6e30"
+      },
+      "run": {
+        "utc": "2026-12-22T00:39:27+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "6466931d521ec981441bcd6673ac3abaa734c22f",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
     "name": "GearMeshSteadyInitCheck",
     "model": "RotorDynamics.TestModels.GearMeshSteadyInitCheck",
     "variables": [
@@ -15897,6 +15985,93 @@
         "modcheck": {
           "api": 1,
           "commit": "91b36a6783fdf02d2ec0f56c2d7eb81d949925c4",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "RackPinionReversalCheck",
+    "model": "RotorDynamics.TestModels.RackPinionReversalCheck",
+    "variables": [
+      "err_delta_coast",
+      "err_gap",
+      "nFlankChanges",
+      "rackPinion.F_loa",
+      "rackPinion.sigma",
+      "rackPinion.v_rack",
+      "t_release",
+      "time",
+      "v_release"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "rtol": 1e-11,
+      "cpu_time": 0.8487017189981998,
+      "steps": 17850,
+      "rhs_evaluations": 22530,
+      "jacobian_evaluations": 327,
+      "time_events": 7,
+      "error_test_failures": 894,
+      "convergence_failures": 0,
+      "state_events": 32,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'overnight-rd-regr-refs'",
+    "units": {
+      "rackPinion.F_loa": "N",
+      "rackPinion.v_rack": "m/s",
+      "t_release": "s",
+      "v_release": "m/s"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 131658,
+    "record": {
+      "schema": 1,
+      "record_id": "225ec7c757eb6f1750694d65a9b72ff34fa4d4cc9d92f374ed1081a2ac683189",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-22T00:39:05",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "e07a6883e65f889e5eb985da8177c5e7",
+        "impact_fmu_id": "rotordynamics_testmodels_rackpinionreversalcheck_20261222_003902_5e42a7c",
+        "model_description_sha256": "2a7a434766cfd5421929ca2ffb3977690894e2ee12caa61fefc17fe1fd3ac87e"
+      },
+      "experiment": {
+        "case_entry_sha256": "58c66388e17db68193f9e221906b5067d3482882a419b6305632f2f7ff3a93f0",
+        "descriptor": "impact workspace 'overnight-rd-regr-refs'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "rotordynamics_testmodels_rackpinionreversalcheck_20261222_003902_dd44c31",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "overnight-rd-regr-refs",
+        "definition_sha256": "af9b9db63be198de06efd5c18ffd98badcebb540a9f338fb563659fc5a821d0f"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.RackPinionReversalCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 131658,
+        "file": "RackPinionReversalCheck.npz",
+        "format": "npz",
+        "sha256": "954695fbc41e523f0fadfd7485b232e9994c8743ebf2f685ac58416493a9ef31"
+      },
+      "run": {
+        "utc": "2026-12-22T00:39:10+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "6466931d521ec981441bcd6673ac3abaa734c22f",
           "dirty": false
         }
       }
