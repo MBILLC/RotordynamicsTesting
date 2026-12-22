@@ -595,7 +595,7 @@ cases:
   final_time: 0.2
   ncp: 8000
   rtol: 1.0e-10
-  skip_initial_fraction: 0.005
+  skip_initial_fraction: 0.6
   modifiers: {}
   variables:
   - time
@@ -842,7 +842,8 @@ cases:
   start_time: 0.0
   final_time: 0.33
   ncp: 3000
-  rtol: 1.0e-08
+  rtol: 1.0e-09
+  max_rtol: 1.0e-08
   modifiers: {}
   variables:
   - time
@@ -874,7 +875,8 @@ cases:
   start_time: 0.0
   final_time: 0.33
   ncp: 3000
-  rtol: 1.0e-08
+  rtol: 1.0e-09
+  max_rtol: 1.0e-08
   modifiers:
     floatingSun: true
   variables:

@@ -23,7 +23,7 @@
      "ncp": 3000
     },
     "solverOptions": {
-     "rtol": 1e-08
+     "rtol": 1e-09
     },
     "type": "dynamic"
    },
@@ -45,14 +45,7 @@
     }
    },
    "modifiers": {
-    "variables": [
-     {
-      "dataType": "BOOLEAN",
-      "kind": "value",
-      "name": "floatingSun",
-      "value": true
-     }
-    ]
+    "variables": []
    }
   },
   "extensions": [],

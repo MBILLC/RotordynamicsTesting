@@ -14248,15 +14248,15 @@
       "linear_multistep_method": "BDF",
       "nonlinear_solver": "Newton",
       "linear_solver_type": "DENSE",
-      "rtol": 1e-08,
-      "cpu_time": 59.58528004100663,
-      "steps": 177564,
-      "rhs_evaluations": 196016,
-      "jacobian_evaluations": 3059,
+      "rtol": 1e-09,
+      "cpu_time": 80.52782684699969,
+      "steps": 260338,
+      "rhs_evaluations": 285562,
+      "jacobian_evaluations": 4462,
       "time_events": 3,
-      "error_test_failures": 1719,
-      "convergence_failures": 1,
-      "state_events": 93,
+      "error_test_failures": 2298,
+      "convergence_failures": 2,
+      "state_events": 95,
       "kind": "dynamic"
     },
     "descriptor": "impact workspace 'rd-xtool-dymola'",
@@ -14282,28 +14282,28 @@
     },
     "display_units": {},
     "format": "npz",
-    "bytes": 362548,
+    "bytes": 352698,
     "record": {
       "schema": 1,
-      "record_id": "3db8c4a51dec7690a614c3341d5314a21a6cf85543841ff678de2438df65e2b2",
+      "record_id": "c2fd8b691300e14b249cf1e4fa824f2d4e2552fecd33856a38a9253a6f1cfdf3",
       "executable": {
         "fmi_version": "2.0",
-        "generation_date": "2026-12-18T02:18:02",
+        "generation_date": "2026-12-18T23:53:23",
         "generation_tool": "Optimica Compiler Toolkit",
         "guid": "2ce00b66f9b0203a6d3954f25450ad5b",
-        "impact_fmu_id": "rotordynamics_examples_planetarygearboxdemo_20261218_021731_2836dc0",
-        "model_description_sha256": "2799c8c5cfe664463c4e1185074705916b2bdec3e037fa13649c62544c516641"
+        "impact_fmu_id": "rotordynamics_examples_planetarygearboxdemo_20261218_235255_418e9dd",
+        "model_description_sha256": "91f2b3d6267c9f406cb16e119d07f1c4ae2d53e9c147e962935fe8c5ac46d186"
       },
       "experiment": {
-        "case_entry_sha256": "d56b631b97bc4e737c457d01dbae47c566da1a400067f58a9305be57cb3a6ca3",
+        "case_entry_sha256": "9c113a9084b638b9bdf3ada198825e428e145aee11a773ac4c9389f2d52c52df",
         "descriptor": "impact workspace 'rd-xtool-dymola'",
         "engine": "impact",
         "impact_case_id": "case_1",
-        "impact_experiment_id": "rotordynamics_examples_planetarygearboxdemo_20261218_021731_006acc3",
+        "impact_experiment_id": "rotordynamics_examples_planetarygearboxdemo_20261218_235255_231d82e",
         "released": true,
         "rtol_factor": 1.0,
         "workspace": "rd-xtool-dymola",
-        "definition_sha256": "a2066160f5b4467a44dbe26419fe4a8babc79331f2bfc24b428047149deaa87d"
+        "definition_sha256": "4feef79f3e66a4c5eed166f426a9314a6c0580adef37ea09346722cafaf671c7"
       },
       "model": {
         "class": "RotorDynamics.Examples.PlanetaryGearboxDemo",
@@ -14315,16 +14315,16 @@
         ]
       },
       "result": {
-        "bytes": 362548,
+        "bytes": 352698,
         "file": "PlanetaryGearboxDemo.npz",
         "format": "npz",
-        "sha256": "81e354075a2ec28330cbe70d6e48fc7ae170fe49e11280d9936d1e2914a5af41"
+        "sha256": "f1c33eaf901d7f9db1795cbcdb27f7454cad7dfe5137a5aab8e706e4a7cd3fad"
       },
       "run": {
-        "utc": "2026-12-18T02:19:11+00:00",
+        "utc": "2026-12-18T23:54:53+00:00",
         "modcheck": {
           "api": 1,
-          "commit": "91b36a6783fdf02d2ec0f56c2d7eb81d949925c4",
+          "commit": "a1743c6e85b80c3babb34195f8a2ffa1a6b7028d",
           "dirty": false
         }
       }
@@ -14372,15 +14372,15 @@
       "linear_multistep_method": "BDF",
       "nonlinear_solver": "Newton",
       "linear_solver_type": "DENSE",
-      "rtol": 1e-08,
-      "cpu_time": 58.25219679399743,
-      "steps": 177315,
-      "rhs_evaluations": 195905,
-      "jacobian_evaluations": 3047,
+      "rtol": 1e-09,
+      "cpu_time": 80.59324001599998,
+      "steps": 259899,
+      "rhs_evaluations": 285298,
+      "jacobian_evaluations": 4462,
       "time_events": 3,
-      "error_test_failures": 1739,
-      "convergence_failures": 1,
-      "state_events": 95,
+      "error_test_failures": 2344,
+      "convergence_failures": 2,
+      "state_events": 94,
       "kind": "dynamic"
     },
     "descriptor": "impact workspace 'rd-xtool-dymola'",
@@ -14406,28 +14406,28 @@
     },
     "display_units": {},
     "format": "npz",
-    "bytes": 362677,
+    "bytes": 352799,
     "record": {
       "schema": 1,
-      "record_id": "4b05223847cc04a745d56c7634507e8d05b648cac05601945d8d107e0ce488b4",
+      "record_id": "69ba51f9b3d6469ef3a1b100cde3662f2a5d140c54b738a98b91be51af0a4b61",
       "executable": {
         "fmi_version": "2.0",
-        "generation_date": "2026-12-18T02:19:43",
+        "generation_date": "2026-12-18T23:55:25",
         "generation_tool": "Optimica Compiler Toolkit",
         "guid": "ad42f29b3f4a75d09233f0c0add221c0",
-        "impact_fmu_id": "rotordynamics_examples_planetarygearboxdemo_20261218_021911_035a376",
-        "model_description_sha256": "84b782f0fac1e498eb60380d5a563f4e93d935acb6e7b03d6a3b03c5bf37bdff"
+        "impact_fmu_id": "rotordynamics_examples_planetarygearboxdemo_20261218_235455_3464055",
+        "model_description_sha256": "bafbf266be279534f90d463deb8f02165dc8f68ca8ab94e9313bee9914438b20"
       },
       "experiment": {
-        "case_entry_sha256": "81ea33538eb1b496cf349a5c3dba3682b57336bcf13288d1e2b065dd9b1badfa",
+        "case_entry_sha256": "2d3b6f99c8a786c24db2145efdf0362ab2ce2d3ccc640ebbeeb6f7c51400c272",
         "descriptor": "impact workspace 'rd-xtool-dymola'",
         "engine": "impact",
         "impact_case_id": "case_1",
-        "impact_experiment_id": "rotordynamics_examples_planetarygearboxdemo_20261218_021911_eb0a8c0",
+        "impact_experiment_id": "rotordynamics_examples_planetarygearboxdemo_20261218_235455_3232fba",
         "released": true,
         "rtol_factor": 1.0,
         "workspace": "rd-xtool-dymola",
-        "definition_sha256": "b30200829357508351384457f931499a9b74edf58839e9fcab210580e1fe4a27"
+        "definition_sha256": "63f5727715aea1bdd0c03113c05113d7350af406a97664a106c631556d0c0692"
       },
       "model": {
         "class": "RotorDynamics.Examples.PlanetaryGearboxDemo",
@@ -14442,16 +14442,16 @@
         }
       },
       "result": {
-        "bytes": 362677,
+        "bytes": 352799,
         "file": "PlanetaryGearboxDemo_FloatingSun.npz",
         "format": "npz",
-        "sha256": "e672e60bc8c7e514eaa90e14f2cd1128cbb87193e3f3af337da79f5b9a49d744"
+        "sha256": "319ea05e6dce5baabfa3a92b6ee9d4ebf3e807369e39f9330834217e46b2746c"
       },
       "run": {
-        "utc": "2026-12-18T02:20:50+00:00",
+        "utc": "2026-12-18T23:57:02+00:00",
         "modcheck": {
           "api": 1,
-          "commit": "91b36a6783fdf02d2ec0f56c2d7eb81d949925c4",
+          "commit": "a1743c6e85b80c3babb34195f8a2ffa1a6b7028d",
           "dirty": false
         }
       }
