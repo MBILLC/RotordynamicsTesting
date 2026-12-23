@@ -165,10 +165,15 @@ cases:
     final_time: 8.0
     ncp: 40000
     rtol: 1.0e-8
+    # max_rtol (2026-12-23): in Dymola bearing1.contact fails at 100x, passes at the reference tolerance.
+    max_rtol: 1.0e-8
+    # The orbit is only 0.6 um and is excited by the 26 us fault impacts, much shorter than the
+    # 200 us output grid. Dymola and Impact differ by 10 nm (1.6 % of range), only within 0.5 ms of an impact.
+    variable_tolerances: {"rRotor.r_out*": 2.5e-2}
     modifiers:
       bearing1.useFault: true
       bearing1.m_ball: 5.0e-4
-    variables: [time, "rotor.flange_a.r*", "rotor.v*", bearing1.contact,
+    variables: [time, "rRotor.r_out*", wRotor.w, bearing1.contact,
                 bearing1.f_imp, bearing1.q_load]
 
   # ── Shaft orientation (library 1.2.0) ────────────────────────────────────
@@ -722,7 +727,7 @@ cases:
                 err_F_sp, err_F_rp, err_delta_sp, err_delta_rp,
                 err_tau_ring, err_tau_carrier,
                 loadShareSpread, F_sp_mean, F_sp_max, F_sp_min,
-                carrier.omega, sun.omega]
+                gearbox.carrier.omega, gearbox.sun.omega]
 
   # ---- Planetary Phase G5: mesh phasing and harmonic cancellation ----
   - name: PlanetaryMeshPhasingCheck
@@ -743,6 +748,9 @@ cases:
     # gamma_s/gamma_r are the phasing result and are exact constants; k_sum_sp and F_sun_x
     # are the signals whose harmonic content the report reads. Freezing both means a future
     # edit that broke the cancellation would fail here even if nobody re-ran the FFT.
+    # One sample at the first take-up of the backlash (t = 0.57 ms) differs between Dymola and
+    # Impact by up to 0.27 % of range.
+    variable_tolerances: {F_sun_x: 5.0e-3, F_sun_y: 5.0e-3}
     variables: [time, N, z_s, z_p, z_r, a_c, ratio, f_mesh_t, F_sp_t, omega_c_t,
                 gamma_s*, gamma_r*, err_gamma_s*, err_gamma_r*,
                 k_sum_sp, k_sum_rp, F_sum_sp, tau_sun, F_sun_x, F_sun_y,
@@ -768,6 +776,8 @@ cases:
     final_time: 0.05
     ncp: 20000
     rtol: 1.0e-9
+    # max_rtol (2026-12-23): in Dymola ring.a[4] and ring.a_dot[4] fail at 100x, passes at the reference tolerance.
+    max_rtol: 1.0e-9
     modifiers: {}
     # NO err_f* and NO b_leak*: both are computed near-zeros, and a stored 1e-11 cannot be
     # reproduced to 0.1% OF ITSELF -- see the regression-testing skill section 11.2. The
@@ -3022,6 +3032,9 @@ cases:
     timeout_seconds: 1800
     # Report sec 3.92: the same rig with the pinion BELOW the rack -- the rack runs the other way.
     modifiers: {rackPinion.pinionAbove: false}
+    # Dymola switches contact events with a fixed hysteresis of ~1e-10 m, so its measured gap is
+    # 1.67e-6 short in relative terms. The reference is ~0; 5e-3 allows 5e-6 of the gap.
+    variable_tolerances: {err_gap: 5.0e-3}
     variables: [time, err_F_rev, err_Frack, err_delta_coast, err_gap, nFlankChanges,
                 rackPinion.sigma, rackPinion.v_rack]
     # The err_* residuals measure SOLVER error (their reference is ~1e-10 noise at rtol 1e-11)
@@ -3043,6 +3056,9 @@ cases:
     rtol: 1.0e-11
     timeout_seconds: 1800
     modifiers: {}
+    # Dymola switches contact events with a fixed hysteresis of ~1e-10 m, so its measured gap is
+    # 1.67e-6 short in relative terms. The reference is ~0; 5e-3 allows 5e-6 of the gap.
+    variable_tolerances: {err_gap: 5.0e-3}
     variables: [time, err_F_rev, err_Frack, err_delta_coast, err_gap, nFlankChanges,
                 rackPinion.sigma, rackPinion.v_rack, rackPinion.F_loa, t_release, v_release]
     # Solver-error residuals, as in RackPinionReversalCheck_PinionBelow: checked by the report
@@ -3062,6 +3078,9 @@ cases:
     rtol: 1.0e-11
     timeout_seconds: 1800
     modifiers: {}
+    # Dymola switches contact events with a fixed hysteresis of ~1e-10 m, so its measured gap is
+    # 1.67e-6 short in relative terms. The reference is ~0; 5e-3 allows 5e-6 of the gap.
+    variable_tolerances: {err_gap: 5.0e-3}
     variables: [time, err_omega2, err_F_rev, err_tau2, err_delta_coast, err_gap, nFlankChanges,
                 gearMesh.sigma, gearMesh.F_loa, gear2.omega, t_release, omega2_release]
     # Solver-error residuals (reference ~1e-10 noise): the report checks them at their tier.
@@ -3103,6 +3122,9 @@ cases:
     rtol: 1.0e-11
     timeout_seconds: 3600
     modifiers: {}
+    # The friction-power peak at a flank impact is one or two samples wide; Dymola and Impact
+    # place the event 6 us apart, 1.7 % of range at 2 points and 1e-6 everywhere else.
+    variable_tolerances: {"meshI*.lossPower": 2.0e-2}
     variables: [time, meshIS_A.lossPower, meshIS_B.lossPower, meshHX_A.lossPower, meshHX_B.lossPower,
                 meshIH_A.lossPower, meshIH_B.lossPower, meshHX_A.F_ax1, meshHX_B.F_ax1,
                 meshIS_C.sigma, meshHX_C.sigma, meshIH_C.sigma, meshHX_C.tau_1, meshIH_C.tau_1]
@@ -3134,6 +3156,9 @@ cases:
     rtol: 1.0e-11
     timeout_seconds: 1800
     modifiers: {}
+    # Dymola switches contact events with a fixed hysteresis of ~1e-10 m, so its measured gap is
+    # 1.67e-6 short in relative terms. The reference is ~0; 5e-3 allows 5e-6 of the gap.
+    variable_tolerances: {err_gap: 5.0e-3}
     variables: [time, err_delta_coast, err_gap, nFlankChanges, rackPinion.sigma, rackPinion.F_ax1,
                 rackPinion.F_sep, rackPinion.v_rack]
 
@@ -3146,6 +3171,9 @@ cases:
     rtol: 1.0e-11
     timeout_seconds: 1800
     modifiers: {}
+    # Dymola switches contact events with a fixed hysteresis of ~1e-10 m, so its measured gap is
+    # 1.67e-6 short in relative terms. The reference is ~0; 5e-3 allows 5e-6 of the gap.
+    variable_tolerances: {err_gap: 5.0e-3}
     variables: [time, err_delta_coast, err_gap, nFlankChanges, rackPinion.sigma, rackPinion.F_ax1,
                 rackPinion.F_sep, rackPinion.v_rack, dz, L_lag]
 
@@ -3359,6 +3387,8 @@ cases:
     final_time: 0.02
     ncp: 1000
     rtol: 1.0e-10
+    # max_rtol (2026-12-23): in Dymola gearMesh.v_kin fails at 100x, passes at the reference tolerance.
+    max_rtol: 1.0e-10
     modifiers: {}
     variables: [time, gearMesh.F_loa, gearMesh.v_kin, gear1.omega, gear2.omega,
                 "gear1.r_c*", "gear2.r_c*"]
@@ -3448,6 +3478,9 @@ cases:
     rtol: 1.0e-11
     timeout_seconds: 1800
     modifiers: {rotorWorld.enableAnimation: true, rotorWorld.showForces: true}
+    # Dymola switches contact events with a fixed hysteresis of ~1e-10 m, so its measured gap is
+    # 1.67e-6 short in relative terms. The reference is ~0; 5e-3 allows 5e-6 of the gap.
+    variable_tolerances: {err_gap: 5.0e-3}
     variables: [time, err_delta_coast, err_gap, nFlankChanges, rackPinion.sigma, rackPinion.F_ax1,
                 rackPinion.F_sep, rackPinion.v_rack]
 
@@ -3474,6 +3507,8 @@ cases:
     rtol: 1.0e-10
     solver: Radau5ODE
     modifiers: {}
+    # Noise around zero (1e-11) in both tools.
+    exclude_variables: [loadShareSpread]
     variables: [time, loadShareSpread, F_sp_mean, F_sp_max, F_sp_min, gearbox.carrier.omega, gearbox.sun.omega,
                 gearbox.planet*.omega, gearbox.meshSP*.F_loa, gearbox.meshRP*.F_loa, gearbox.planet*.r_c*]
   # rtol 1e-10 / max_rtol 1e-9 (2026-12-18, Dymola 2027x cross-tool check): the fault ramp-in
@@ -3517,3 +3552,426 @@ cases:
     modifiers: {}
     variables: [time, "whirl.flange_a.phi*", "skewed.flange_a.phi*", tiltB, whirl.omega, skewed.omega,
                 w_f, w_b, A_skew]
+
+  # Models that had no case until 2026-12-23. The cross-tool run of that day found a wrong
+  # constant (b_gap = 0) in DoubleHelicalFloatingPinionCheck that no case could show.
+  # Closed-form residuals (err_*) stay out: they are solver noise around zero, and the
+  # report checks them. The signals behind them are compared instead.
+
+  - name: DoubleHelicalFloatingPinionCheck
+    enabled: true
+    model: RotorDynamics.TestModels.DoubleHelicalFloatingPinionCheck
+    start_time: 0.0
+    final_time: 0.3
+    ncp: 3000
+    # b_gap (22.4 mm) and gear2.m (9.60 kg) are the values Dymola 2027x lost to an inlined function.
+    rtol: 1.0e-10
+    modifiers: {}
+    variables: [time, b_gap, b_half, gear1.m, gear2.m, k_axial, dz, meshA.F_ax1, meshB.F_ax1,
+                meshA.F_loa, meshB.F_loa, meshA.tau_1, meshB.tau_1, gear2.omega]
+
+  - name: ClutchedGearboxReversalCheck
+    enabled: true
+    model: RotorDynamics.TestModels.ClutchedGearboxReversalCheck
+    start_time: 0.0
+    final_time: 1.3
+    ncp: 6500
+    rtol: 1.0e-10
+    timeout_seconds: 1800
+    modifiers: {}
+    variables: [time, gear1.omega, gear2.omega, gearMesh.F_loa, gearMesh.sigma, gearMesh.tau_1,
+                gearMesh.tau_2, clutchA.locked, clutchB.locked, P_mesh_12, nFlankChanges,
+                nSeparations, t_flankChange]
+
+  - name: GearMeshTorqueReversalCheck
+    enabled: true
+    model: RotorDynamics.TestModels.GearMeshTorqueReversalCheck
+    start_time: 0.0
+    final_time: 0.9
+    ncp: 4500
+    # rtol 1e-11 for the reason given at GearMeshSpeedReversalCheck.
+    rtol: 1.0e-11
+    timeout_seconds: 1800
+    modifiers: {}
+    variables: [time, gear2.omega, gearMesh.F_loa, gearMesh.sigma, gearMesh.delta, P_in, P_out,
+                E_src, E_thru, E_mesh, E_diss, nFlankChanges, nSeparations, t_release, t_coast,
+                gap_measured, t_separated]
+
+  - name: RackPinionCheck
+    enabled: true
+    model: RotorDynamics.TestModels.RackPinionCheck
+    start_time: 0.0
+    final_time: 0.6
+    ncp: 3000
+    rtol: 1.0e-10
+    modifiers: {}
+    variables: [time, v_target, Fsep_target, tau_target, Fax_target, M2_target, rackPinion.F_loa,
+                rackPinion.F_tang, rackPinion.tau_1, rackPinion.v_rack, pinion.omega]
+
+  - name: WormMeshCheck
+    enabled: true
+    model: RotorDynamics.TestModels.WormMeshCheck
+    start_time: 0.0
+    final_time: 0.2
+    ncp: 2000
+    rtol: 1.0e-10
+    modifiers: {}
+    variables: [time, wormMesh.tau_1, wormMesh.tau_2, wormMesh.lossPower, worm.omega, wheel.omega,
+                etaR_src, etaI_src, gamma_lock_src, lock_margin, P_ports]
+
+  - name: PlanetaryHelicalThrustCheck
+    enabled: true
+    model: RotorDynamics.TestModels.PlanetaryHelicalThrustCheck
+    start_time: 0.0
+    final_time: 0.1
+    ncp: 5000
+    rtol: 1.0e-9
+    solver: Radau5ODE
+    timeout_seconds: 1800
+    modifiers: {}
+    # The planets' thrusts cancel, so the reference is ~0 against ~1800 N per bearing. 2.5e-2 allows
+    # 0.06 N, for the 0.04 N that is left at the 100x check-run tolerance.
+    variable_tolerances: {F_pbA_total: 2.5e-2}
+    variables: [time, omega_c_t, F_sp_t, F_ax_sp_t, F_sp_mean, F_ax_sp_mean, F_pbA_total,
+                F_sunBearing, F_ringBearing, "M_pbA_tilt*"]
+
+  - name: PlanetaryHelicalThrustCancellationCheck
+    enabled: true
+    model: RotorDynamics.TestModels.PlanetaryHelicalThrustCancellationCheck
+    start_time: 0.0
+    final_time: 0.3
+    ncp: 6000
+    rtol: 1.0e-9
+    solver: Radau5ODE
+    timeout_seconds: 1800
+    modifiers: {}
+    variables: [time, thrustRatio, meshSP.F_ax1, meshRP.F_ax1, meshSP.F_loa, meshRP.F_loa,
+                sunBearing.F_za, ringBearing.F_za, sun.omega, planet.omega]
+
+  - name: TorqueSourceFaultedBearingInitCheck
+    enabled: true
+    model: RotorDynamics.TestModels.TorqueSourceFaultedBearingInitCheck
+    start_time: 0.0
+    final_time: 0.05
+    ncp: 5000
+    rtol: 1.0e-9
+    modifiers: {}
+    variables: [time, disc.omega, torsionShaft.theta_rel, bearing.F_n, bearing.contact,
+                bearing.f_imp, "bearing.F_imp*", "bearing.F_sd*", "support.flange.r*"]
+
+  # Checks that stop on their own assert. The run itself is the test; the stored numbers also
+  # show which value moved.
+
+  - name: EvidenceAnnotationRoundTripCheck
+    enabled: true
+    model: RotorDynamics.TestModels.EvidenceAnnotationRoundTripCheck
+    start_time: 0.0
+    final_time: 1
+    ncp: 100
+    rtol: 1.0e-9
+    modifiers: {}
+    variables: [time, gain, x]
+
+  - name: GearFamiliesPoseCheck
+    enabled: true
+    model: RotorDynamics.TestModels.GearFamiliesPoseCheck
+    start_time: 0.0
+    final_time: 0.01
+    ncp: 2
+    rtol: 1.0e-8
+    modifiers: {}
+    variables: [time, a_screw, bevel.gamma1, "bevel.r2*", "bevel.r_apex*", "bevelTurned.r2*",
+                "bevelBack.r2*", screw.Sigma, "screw.r2*", screwOpposite.Sigma, "rackAbove.r_rack*",
+                "rackBelow.r_rack*", hypoid.a_offset, "hypoid.r2*", "hypoidRight.r2*",
+                "hypoidZero.r2*", herringbone.b_gap]
+
+  - name: GearFaultDotCheck
+    enabled: true
+    model: RotorDynamics.TestModels.GearFaultDotCheck
+    start_time: 0.0
+    final_time: 0.01
+    ncp: 2
+    rtol: 1.0e-8
+    modifiers: {}
+    variables: [time, phi_c, tf1, tf2, ref1, ref2, psi]
+
+  - name: GearFileNameCheck
+    enabled: true
+    model: RotorDynamics.TestModels.GearFileNameCheck
+    start_time: 0.0
+    final_time: 1
+    ncp: 2
+    rtol: 1.0e-8
+    modifiers: {}
+    variables: [time, nCases, nMatched]
+
+  - name: WormPoseCheck
+    enabled: true
+    model: RotorDynamics.TestModels.WormPoseCheck
+    start_time: 0.0
+    final_time: 0.01
+    ncp: 2
+    rtol: 1.0e-8
+    modifiers: {}
+    variables: [time, "e_worm*"]
+
+  - name: BevelPairPoseCheck
+    enabled: true
+    model: RotorDynamics.TestModels.BevelPairPoseCheck
+    start_time: 0.0
+    final_time: 0.002
+    ncp: 100
+    rtol: 1.0e-9
+    modifiers: {}
+    variables: [time, "pose_gear2_a.station.c*", "pose_bearing2_b.station.r_0*",
+                "pose_shaft2_a.station.T*", "wrongWay.r_02*", gear1.omega, gear2.omega]
+
+  - name: GearTrainPoseCheck
+    enabled: true
+    model: RotorDynamics.TestModels.GearTrainPoseCheck
+    start_time: 0.0
+    final_time: 0.002
+    ncp: 100
+    rtol: 1.0e-9
+    modifiers: {}
+    variables: [time, "pose_gear*.station.c*", "pose_gear*.station.g",
+                "pose_bearing3b_b.station.r_0*", gear1.omega, gear4.omega]
+
+  - name: ShaftLinePoseCheck
+    enabled: true
+    model: RotorDynamics.TestModels.ShaftLinePoseCheck
+    start_time: 0.0
+    final_time: 0.01
+    ncp: 200
+    rtol: 1.0e-9
+    modifiers: {}
+    variables: [time, "pose_shaft*.station.r_0*", "pose_free*.station.r_0*",
+                "pose_bearing1_a.station.T*", rotor.flange_a.theta]
+
+  # Examples without a drawing of their own.
+
+  - name: GasTurbineGeneratorLoadStep
+    enabled: true
+    model: RotorDynamics.Examples.GasTurbineGeneratorLoadStep
+    start_time: 0.0
+    final_time: 1.5
+    ncp: 3000
+    rtol: 1.0e-9
+    modifiers: {}
+    variables: [time, turbine.omega, generator.omega, gearMesh.F_loa, gearMesh.delta,
+                hsShaft.theta_rel, lsShaft.theta_rel, fuel.y, genLoad.y]
+
+  - name: RotationalAdapterElastoBacklashDemo
+    enabled: true
+    model: RotorDynamics.Examples.RotationalAdapterElastoBacklashDemo
+    start_time: 0.0
+    final_time: 0.5
+    ncp: 2500
+    rtol: 1.0e-10
+    modifiers: {}
+    variables: [time, disc.omega, disc.flange_a.theta, coupling.rotational.phi_rel,
+                coupling.rotational.tau, t_engage]
+
+  - name: BearingFrictionDemo
+    enabled: true
+    model: RotorDynamics.Examples.RotationalExamples.BearingFrictionDemo
+    start_time: 0.0
+    final_time: 0.0038
+    ncp: 1000
+    rtol: 1.0e-9
+    modifiers: {}
+    variables: [time, omegaSensor.w, disc.flange_a.theta, t_stop]
+
+  - name: GRCPlanetaryStage
+    enabled: true
+    model: RotorDynamics.Examples.NLRGRCTwin.GRCPlanetaryStage
+    start_time: 0.0
+    final_time: 3.72
+    ncp: 3720
+    rtol: 1.0e-9
+    solver: Radau5ODE
+    timeout_seconds: 1800
+    modifiers: {}
+    variables: [time, omega_c_t, omega_s_t, omega_p_t, f_mesh_t, F_loa_sp_t, gearbox.sun.omega,
+                gearbox.carrier.omega, F_sp_mean, "F_sp_mag*", "loadShare*", P_carrier, P_sun,
+                sunOffset]
+    exclude_variables: [loadShareSpread]
+
+  # 3-D examples: the drawn copies of models that mostly have a case of their own. They guard
+  # what the parents cannot: that the model still translates with the World's 3-D view on, that the
+  # drawing changes no physics, and that the second line is placed where it belongs (station).
+  # Short runs for that reason.
+
+  - name: CrossedHelical3D
+    enabled: true
+    model: RotorDynamics.Examples.GearVisualization.CrossedHelical3D
+    start_time: 0.0
+    final_time: 0.1
+    ncp: 500
+    rtol: 1.0e-9
+    modifiers: {}
+    variables: [time, gear1.omega, gear2.omega, screwMesh.F_n, screwMesh.F_a1, screwMesh.F_a2,
+                "gear2.flange_a.station.r_0*"]
+
+  - name: DoubleHelical3D
+    enabled: true
+    model: RotorDynamics.Examples.GearVisualization.DoubleHelical3D
+    start_time: 0.0
+    final_time: 0.1
+    ncp: 1000
+    rtol: 1.0e-10
+    # max_rtol (2026-12-23): at 100x the backlash take-up (4 to 29 ms) moves meshA/B.tau_1 by 2.7 % of
+    # range in Impact; passes at the reference tolerance.
+    max_rtol: 1.0e-10
+    modifiers: {}
+    variables: [time, b_gap, gear2.m, gear2.omega, meshA.tau_1, meshB.tau_1,
+                "gear2.flange_a.station.r_0*"]
+
+  - name: GRCPlanetaryStage3D
+    enabled: true
+    model: RotorDynamics.Examples.GearVisualization.GRCPlanetaryStage3D
+    start_time: 0.0
+    final_time: 0.5
+    ncp: 500
+    rtol: 1.0e-9
+    solver: Radau5ODE
+    timeout_seconds: 1800
+    modifiers: {}
+    variables: [time, gearbox.sun.omega, gearbox.carrier.omega, F_sp_mean,
+                "gearbox.flange_ring.station.r_0*"]
+
+  - name: GasTurbineGeneratorLoadStep3D
+    enabled: true
+    model: RotorDynamics.Examples.GearVisualization.GasTurbineGeneratorLoadStep3D
+    start_time: 0.0
+    final_time: 0.6
+    ncp: 600
+    rtol: 1.0e-9
+    modifiers: {}
+    variables: [time, turbine.omega, generator.omega, gearMesh.F_loa,
+                "generator.flange_a.station.r_0*"]
+
+  - name: GearboxToothFault3D
+    enabled: true
+    model: RotorDynamics.Examples.GearVisualization.GearboxToothFault3D
+    start_time: 0.0
+    final_time: 0.1
+    ncp: 2000
+    rtol: 1.0e-9
+    tolerance: 0.01
+    modifiers: {}
+    variables: [time, gearMesh.F_loa, gearMesh.delta, gear1.omega, gear2.omega,
+                "gear2.flange_a.station.r_0*"]
+
+  - name: Hypoid3D
+    enabled: true
+    model: RotorDynamics.Examples.GearVisualization.Hypoid3D
+    start_time: 0.0
+    final_time: 0.1
+    ncp: 500
+    rtol: 1.0e-9
+    modifiers: {}
+    variables: [time, hypoidMesh.F_a1, hypoidMesh.F_r1, hypoidMesh.F_a2, hypoidMesh.F_r2,
+                hypoidMesh.tau_1, hypoidMesh.tau_2, "hypoidMesh.flange_2.station.r_0*"]
+
+  - name: PlanetaryGearbox3D
+    enabled: true
+    model: RotorDynamics.Examples.GearVisualization.PlanetaryGearbox3D
+    start_time: 0.0
+    final_time: 0.05
+    ncp: 1000
+    rtol: 1.0e-9
+    solver: Radau5ODE
+    timeout_seconds: 1800
+    modifiers: {}
+    variables: [time, F_sp_mean, tau_out, gearbox.sun.omega, gearbox.carrier.omega,
+                "gearbox.flange_ring.station.r_0*"]
+
+  - name: RackPinion3D
+    enabled: true
+    model: RotorDynamics.Examples.GearVisualization.RackPinion3D
+    start_time: 0.0
+    final_time: 0.6
+    ncp: 1000
+    rtol: 1.0e-10
+    modifiers: {}
+    variables: [time, rackPinion.F_loa, rackPinion.v_rack, pinion.omega,
+                "pinion.flange_a.station.r_0*"]
+
+  - name: SpiralBevelDrive3D
+    enabled: true
+    model: RotorDynamics.Examples.GearVisualization.SpiralBevelDrive3D
+    start_time: 0.0
+    final_time: 0.2
+    ncp: 1000
+    rtol: 1.0e-10
+    modifiers: {}
+    variables: [time, bevelMesh.F_tang, bevelMesh.F_a1, bevelMesh.F_a2, gear1.omega, gear2.omega,
+                "gear2.flange_a.station.r_0*"]
+
+  - name: TwoStageGearbox3D
+    enabled: true
+    model: RotorDynamics.Examples.GearVisualization.TwoStageGearbox3D
+    start_time: 0.0
+    final_time: 0.1
+    ncp: 2000
+    rtol: 1.0e-9
+    tolerance: 0.01
+    modifiers: {}
+    variables: [time, gear1.omega, gear2.omega, gear4.omega, mesh1.F_loa, mesh2.F_loa,
+                "gear4.flange_a.station.r_0*"]
+
+  - name: Worm3D
+    enabled: true
+    model: RotorDynamics.Examples.GearVisualization.Worm3D
+    start_time: 0.0
+    final_time: 0.2
+    ncp: 1000
+    rtol: 1.0e-10
+    modifiers: {}
+    variables: [time, wormMesh.tau_1, wormMesh.tau_2, worm.omega, wheel.omega,
+                "wheel.flange_a.station.r_0*"]
+
+  - name: WormWheel57Teeth
+    enabled: true
+    model: RotorDynamics.Examples.GearVisualization.WormWheel57Teeth
+    start_time: 0.0
+    final_time: 0.2
+    ncp: 1000
+    rtol: 1.0e-10
+    modifiers: {}
+    variables: [time, wormMesh.tau_1, wormMesh.tau_2, worm.omega, wheel.omega, wheel.D,
+                "wheel.flange_a.station.r_0*"]
+
+  - name: BearingFault3D
+    enabled: true
+    model: RotorDynamics.Examples.ShaftLineVisualization.BearingFault3D
+    start_time: 0.0
+    final_time: 0.05
+    ncp: 5000
+    rtol: 1.0e-9
+    tolerance: 0.03
+    modifiers: {}
+    variables: [time, bearing1.F_n, bearing1.contact, "bearing1.F_sd*", "rotor.flange_a.r*",
+                "bearing1.flange_a.station.r_0*"]
+
+  - name: IMSBearingTestRig3D
+    enabled: true
+    model: RotorDynamics.Examples.ShaftLineVisualization.IMSBearingTestRig3D
+    start_time: 0.0
+    final_time: 0.05
+    ncp: 500
+    rtol: 1.0e-9
+    modifiers: {}
+    variables: [time, bearing1.f_imp, bearing1.T_imp, "rHousing1.r_out*", "rHousing2.r_out*",
+                "shaft4.flange_b.station.r_0*"]
+
+  - name: IshibashiRotorKit3D
+    enabled: true
+    model: RotorDynamics.Examples.ShaftLineVisualization.IshibashiRotorKit3D
+    start_time: 0.0
+    final_time: 3
+    ncp: 3000
+    rtol: 1.0e-9
+    modifiers: {}
+    variables: [time, wRotor.w, "rRotor.r_out*", "rotor.flange_a.r*", "rotor.flange_a.station.r_0*"]

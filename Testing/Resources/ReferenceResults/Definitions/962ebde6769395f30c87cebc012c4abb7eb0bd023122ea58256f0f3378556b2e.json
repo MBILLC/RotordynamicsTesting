@@ -9,7 +9,7 @@
      },
      {
       "name": "final_time",
-      "value": 0.2
+      "value": 0.1
      },
      {
       "name": "interval",
@@ -19,11 +19,11 @@
     "simulationLogLevel": "WARNING",
     "simulationOptions": {
      "dynamic_diagnostics": false,
-     "filter": "['time', 'gear1.omega', 'gear2.omega', 'gear4.omega', 'mesh1.f_mesh', 'mesh2.f_mesh', 'mesh1.delta', 'mesh2.delta', 'mesh1.F_loa', 'mesh2.F_loa', 'mesh1.a_centre', 'mesh2.a_centre', 'acc1.a_out*', 'acc2.a_out*', 'acc3.a_out*']",
-     "ncp": 4000
+     "filter": "['time', 'gearMesh.F_loa', 'gearMesh.delta', 'gear1.omega', 'gear2.omega', 'gear2.flange_a.station.r_0*']",
+     "ncp": 2000
     },
     "solverOptions": {
-     "rtol": 1e-07
+     "rtol": 1e-09
     },
     "type": "dynamic"
    },
@@ -32,7 +32,7 @@
    },
    "model": {
     "modelica": {
-     "className": "RotorDynamics.Examples.TwoStageGearboxDemo",
+     "className": "RotorDynamics.Examples.GearVisualization.GearboxToothFault3D",
      "compilerLogLevel": "warning",
      "compilerOptions": {
       "generate_html_diagnostics": false,

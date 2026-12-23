@@ -1,0 +1,55 @@
+{
+ "experiment": {
+  "base": {
+   "analysis": {
+    "parameters": [
+     {
+      "name": "start_time",
+      "value": 0.0
+     },
+     {
+      "name": "final_time",
+      "value": 3.72
+     },
+     {
+      "name": "interval",
+      "value": 0
+     }
+    ],
+    "simulationLogLevel": "WARNING",
+    "simulationOptions": {
+     "dynamic_diagnostics": false,
+     "filter": "['time', 'omega_c_t', 'omega_s_t', 'omega_p_t', 'f_mesh_t', 'F_loa_sp_t', 'gearbox.sun.omega', 'gearbox.carrier.omega', 'F_sp_mean', 'F_sp_mag*', 'loadShare*', 'P_carrier', 'P_sun', 'sunOffset']",
+     "ncp": 3720,
+     "solver": "Radau5ODE"
+    },
+    "solverOptions": {
+     "rtol": 1e-09
+    },
+    "type": "dynamic"
+   },
+   "expansion": {
+    "algorithm": "FULLFACTORIAL"
+   },
+   "model": {
+    "modelica": {
+     "className": "RotorDynamics.Examples.NLRGRCTwin.GRCPlanetaryStage",
+     "compilerLogLevel": "warning",
+     "compilerOptions": {
+      "generate_html_diagnostics": false,
+      "include_protected_variables": false
+     },
+     "fmiTarget": "me",
+     "fmiVersion": "2.0",
+     "platform": "auto",
+     "runtimeOptions": {}
+    }
+   },
+   "modifiers": {
+    "variables": []
+   }
+  },
+  "extensions": [],
+  "version": 3
+ }
+}
