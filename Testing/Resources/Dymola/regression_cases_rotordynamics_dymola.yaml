@@ -1770,6 +1770,32 @@ cases:
   - bearing.t_c
   - bearing.F_imp*
   - bearing.F_sd*
+- name: RampedFaultInitCheck_steady
+  enabled: true
+  model: RotorDynamics.TestModels.RampedFaultInitCheck
+  start_time: 0.0
+  final_time: 0.05
+  ncp: 50000
+  rtol: 1.0e-09
+  modifiers:
+    t_ramp: 0.01
+    initShafts: true
+    initSteadyState: true
+  tolerance: 0.03
+  integral_abs_variables:
+  - aSensor.a_out*
+  integral_tolerance: 0.03
+  variables:
+  - time
+  - aSensor.a_out*
+  - bearing.f_imp
+  - bearing.contact
+  - bearing.F_n
+  - bearing.t_c
+  - bearing.F_imp*
+  - bearing.F_sd*
+  - bearing.delta_r*
+  - bearing.delta_phi*
 - name: RampedIMSBearingTestRigCheck
   enabled: true
   model: RotorDynamics.TestModels.RampedIMSBearingTestRigCheck

@@ -18763,6 +18763,117 @@
     }
   },
   {
+    "name": "RampedFaultInitCheck_steady",
+    "model": "RotorDynamics.TestModels.RampedFaultInitCheck",
+    "variables": [
+      "aSensor.a_out[1]",
+      "aSensor.a_out[2]",
+      "bearing.F_imp[1]",
+      "bearing.F_imp[2]",
+      "bearing.F_n",
+      "bearing.F_sd[1]",
+      "bearing.F_sd[2]",
+      "bearing.contact",
+      "bearing.delta_phi[1]",
+      "bearing.delta_phi[2]",
+      "bearing.delta_r[1]",
+      "bearing.delta_r[2]",
+      "bearing.f_imp",
+      "bearing.t_c",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "rtol": 1e-09,
+      "cpu_time": 7.621024342995952,
+      "steps": 51149,
+      "rhs_evaluations": 51721,
+      "jacobian_evaluations": 864,
+      "time_events": 8,
+      "error_test_failures": 97,
+      "convergence_failures": 0,
+      "state_events": 6,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-steady-1224'",
+    "tool": "impact",
+    "units": {
+      "bearing.delta_r[1]": "m",
+      "bearing.delta_r[2]": "m",
+      "bearing.delta_phi[1]": "rad",
+      "bearing.delta_phi[2]": "rad",
+      "bearing.F_sd[1]": "N",
+      "bearing.F_sd[2]": "N",
+      "bearing.F_imp[1]": "N",
+      "bearing.F_imp[2]": "N",
+      "bearing.f_imp": "Hz",
+      "bearing.F_n": "N",
+      "bearing.t_c": "s",
+      "aSensor.a_out[1]": "m/s2",
+      "aSensor.a_out[2]": "m/s2"
+    },
+    "display_units": {
+      "bearing.delta_phi[1]": "deg",
+      "bearing.delta_phi[2]": "deg"
+    },
+    "format": "npz",
+    "bytes": 3158066,
+    "record": {
+      "schema": 1,
+      "record_id": "9f322108d1b88ced7caa467fdc61150daa7d439ae84c079f9521071b1303214d",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-24T05:06:54",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "293efb09e64b6eb7bd586c2d6773fba",
+        "impact_fmu_id": "rotordynamics_testmodels_rampedfaultinitcheck_20261224_050647_75ec8c5",
+        "model_description_sha256": "b3828490c36977e597c2c85ac4bcc11d6cbc1395ae0aca96888f9dd2a2cd1266"
+      },
+      "experiment": {
+        "case_entry_sha256": "24e34f2d799693c037d7dd5008fdc0e8616c04037bcf6f80992e7018d950eb2b",
+        "descriptor": "impact workspace 'rd-steady-1224'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "rotordynamics_testmodels_rampedfaultinitcheck_20261224_050647_3df8f77",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-steady-1224",
+        "definition_sha256": "8dd79d647805004e48a6b188ab9642a19a220cc18b319b2e503f4f0ae2bef676"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.RampedFaultInitCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ],
+        "modifiers": {
+          "initShafts": true,
+          "initSteadyState": true,
+          "t_ramp": 0.01
+        }
+      },
+      "result": {
+        "bytes": 3158066,
+        "file": "RampedFaultInitCheck_steady.npz",
+        "format": "npz",
+        "sha256": "32f80676e07f8f65f175f87c672e049c94c43d7dba1d04d9e7d8f52d584d77b6"
+      },
+      "run": {
+        "utc": "2026-12-24T05:07:10+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
     "name": "RampedIMSBearingTestRigCheck",
     "model": "RotorDynamics.TestModels.RampedIMSBearingTestRigCheck",
     "variables": [
