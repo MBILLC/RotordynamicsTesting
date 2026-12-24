@@ -1682,10 +1682,8 @@ cases:
     final_time: 0.05
     ncp: 50000
     rtol: 1.0e-9
-    # initSteadyState stays FALSE. RampedFaultInitCheckConvergenceIssue.md records an
-    # unresolved failure with every component at steady-state init; that is an open
-    # modelling question, and a regression case is the wrong place to pin it down -- it
-    # would either fail for a known reason or freeze a trajectory nobody has validated.
+    # initSteadyState stays FALSE here; the steady start of every component is the case
+    # RampedFaultInitCheck_steady below.
     modifiers:
       t_ramp: 0.01
       initSteadyState: false
@@ -1699,6 +1697,26 @@ cases:
                 bearing.t_c, "bearing.F_imp*", "bearing.F_sd*"]
 
   # ---- Phase E: the ramp on the full four-bearing IMS rig ----
+  - name: RampedFaultInitCheck_steady
+    enabled: true
+    # Shafts, bearing and housing all start in steady state (RotorDynamics, decision record
+    # 2026-12-24). The housing must not move before the fault ramp starts at 0.1*t_ramp.
+    model: RotorDynamics.TestModels.RampedFaultInitCheck
+    start_time: 0.0
+    final_time: 0.05
+    ncp: 50000
+    rtol: 1.0e-9
+    modifiers:
+      t_ramp: 0.01
+      initShafts: true
+      initSteadyState: true
+    tolerance: 0.03
+    integral_abs_variables: ["aSensor.a_out*"]
+    integral_tolerance: 0.03
+    variables: [time, "aSensor.a_out*", bearing.f_imp, bearing.contact, bearing.F_n,
+                bearing.t_c, "bearing.F_imp*", "bearing.F_sd*", "bearing.delta_r*",
+                "bearing.delta_phi*"]
+
   - name: RampedIMSBearingTestRigCheck
     enabled: true
     model: RotorDynamics.TestModels.RampedIMSBearingTestRigCheck
