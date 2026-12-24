@@ -481,7 +481,10 @@
       "bearing1.contact",
       "bearing1.f_imp",
       "bearing1.q_load",
-      "time"
+      "rRotor.r_out[1]",
+      "rRotor.r_out[2]",
+      "time",
+      "wRotor.w"
     ],
     "metrics": {
       "solver": "CVode",
@@ -490,7 +493,7 @@
       "linear_solver_type": "DENSE",
       "atol": 1e-08,
       "rtol": 1e-08,
-      "cpu_time": 4.8591142520308495,
+      "cpu_time": 4.963762330007739,
       "steps": 42711,
       "rhs_evaluations": 44356,
       "jacobian_evaluations": 854,
@@ -500,34 +503,38 @@
       "state_events": 95,
       "kind": "dynamic"
     },
-    "descriptor": "impact workspace 'rotordynamicsdevelopment'",
+    "descriptor": "impact workspace 'rd-port-1223'",
+    "tool": "impact",
     "units": {
-      "bearing1.f_imp": "Hz"
+      "bearing1.f_imp": "Hz",
+      "rRotor.r_out[1]": "m",
+      "rRotor.r_out[2]": "m",
+      "wRotor.w": "rad/s"
     },
     "display_units": {},
     "format": "npz",
-    "bytes": 178724,
+    "bytes": 570171,
     "record": {
       "schema": 1,
-      "record_id": "9ebb74e852427e01238d6314aaf27314746cccee91b543182e0143e96f064a4b",
+      "record_id": "9646e3307fdabfa084e094c1506a9b3a7ea9eeddd4d2dc4c47efc1c1760346b7",
       "executable": {
         "fmi_version": "2.0",
-        "generation_date": "2026-12-18T02:10:35",
+        "generation_date": "2026-12-23T18:50:48",
         "generation_tool": "Optimica Compiler Toolkit",
-        "guid": "934220f552cf989581fb0336f7249ece",
-        "impact_fmu_id": "rotordynamics_testmodels_bearingandshafts_20261218_021031_211f905",
-        "model_description_sha256": "851969fc9a3ee54fa6b37df8518cb50c81f52083592e5b9ac4a61981bee70219"
+        "guid": "1b5e4830910b96f37bf523f20d9a0552",
+        "impact_fmu_id": "rotordynamics_testmodels_bearingandshafts_20261223_185044_6f0b9f1",
+        "model_description_sha256": "42fa6343e50764d8e1828e55d0441f3b29de231b753ff9ada91a193a2b19bd68"
       },
       "experiment": {
-        "case_entry_sha256": "4c59616c94c621ad9b680c9d8beb3cd8e042b9f67787001d2bae1fd374dd4d9a",
-        "descriptor": "impact workspace 'rd-xtool-dymola'",
+        "case_entry_sha256": "54e94d0789e6492b85ec6d56c680cce6b3d100f33d87a83bab658c21c6108716",
+        "descriptor": "impact workspace 'rd-port-1223'",
         "engine": "impact",
         "impact_case_id": "case_1",
-        "impact_experiment_id": "rotordynamics_testmodels_bearingandshafts_20261218_021031_36662c7",
+        "impact_experiment_id": "rotordynamics_testmodels_bearingandshafts_20261223_185043_21a9941",
         "released": true,
         "rtol_factor": 1.0,
-        "workspace": "rd-xtool-dymola",
-        "definition_sha256": "c0e79f0b062ae2e1473ad212aef7035d222bfa733ba797885a39e46c7103f1f8"
+        "workspace": "rd-port-1223",
+        "definition_sha256": "484fefc34f05ba21cfe7f38543dce0f1fc2caae31ee35b2647f6e74325399e51"
       },
       "model": {
         "class": "RotorDynamics.TestModels.BearingAndShafts",
@@ -543,16 +550,109 @@
         }
       },
       "result": {
-        "bytes": 178724,
+        "bytes": 570171,
         "file": "BearingAndShafts.npz",
         "format": "npz",
-        "sha256": "f835b601275dabaec5c6df72871fdd0c7103675b4d650e2a8ce8e65f69ce68a1"
+        "sha256": "9239498329c924f5915f1bc25413673d9bb65d735a25cef0f150028dde71a3b0"
       },
       "run": {
-        "utc": "2026-12-18T02:10:44+00:00",
+        "utc": "2026-12-23T18:51:03+00:00",
         "modcheck": {
           "api": 1,
-          "commit": "91b36a6783fdf02d2ec0f56c2d7eb81d949925c4",
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "BearingFault3D",
+    "model": "RotorDynamics.Examples.ShaftLineVisualization.BearingFault3D",
+    "variables": [
+      "bearing1.F_n",
+      "bearing1.F_sd[1]",
+      "bearing1.F_sd[2]",
+      "bearing1.contact",
+      "bearing1.flange_a.station.r_0[1]",
+      "bearing1.flange_a.station.r_0[2]",
+      "bearing1.flange_a.station.r_0[3]",
+      "rotor.flange_a.r[1]",
+      "rotor.flange_a.r[2]",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "rtol": 1e-09,
+      "cpu_time": 1.2052781660022447,
+      "steps": 5681,
+      "rhs_evaluations": 5987,
+      "jacobian_evaluations": 98,
+      "time_events": 6,
+      "error_test_failures": 44,
+      "convergence_failures": 0,
+      "state_events": 6,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-port-1223'",
+    "tool": "impact",
+    "units": {
+      "bearing1.flange_a.station.r_0[1]": "m",
+      "bearing1.flange_a.station.r_0[2]": "m",
+      "bearing1.flange_a.station.r_0[3]": "m",
+      "bearing1.F_sd[1]": "N",
+      "bearing1.F_sd[2]": "N",
+      "bearing1.F_n": "N",
+      "rotor.flange_a.r[1]": "m",
+      "rotor.flange_a.r[2]": "m"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 178748,
+    "record": {
+      "schema": 1,
+      "record_id": "eab756dcfc9e3a026aa9cbacadb4cac33a4d9e5d20715087be98bb9b9c11bf97",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T18:48:28",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "45f272f62c9b60dcd8fd3e8197ceefdd",
+        "impact_fmu_id": "_cs_examples_shaftlinevisualization_bearingfault3d_20261223_184815_0f9dc88",
+        "model_description_sha256": "4ab75f2828ad40e7674284225fe9a89f84e2d109829fe3827c85e31578dfa1ca"
+      },
+      "experiment": {
+        "case_entry_sha256": "f1ae727d2c282a8bbd6dbb53184d74a772445ad323ff0f4e7b3e465bad301d4f",
+        "descriptor": "impact workspace 'rd-port-1223'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_cs_examples_shaftlinevisualization_bearingfault3d_20261223_184815_7fc3569",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-port-1223",
+        "definition_sha256": "d40ea040f75ea9c5aca84472270469bc727429a71bbde97eb564ba86b1c81fb3"
+      },
+      "model": {
+        "class": "RotorDynamics.Examples.ShaftLineVisualization.BearingFault3D",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 178748,
+        "file": "BearingFault3D.npz",
+        "format": "npz",
+        "sha256": "e43b0172c4da8ca5f428ff132e32db0797b75f38c6052c52c5ccf7d0ba860031"
+      },
+      "run": {
+        "utc": "2026-12-23T18:48:36+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
           "dirty": false
         }
       }
@@ -684,6 +784,90 @@
         "modcheck": {
           "api": 1,
           "commit": "91b36a6783fdf02d2ec0f56c2d7eb81d949925c4",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "BearingFrictionDemo",
+    "model": "RotorDynamics.Examples.RotationalExamples.BearingFrictionDemo",
+    "variables": [
+      "disc.flange_a.theta",
+      "omegaSensor.w",
+      "t_stop",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-09,
+      "rtol": 1e-09,
+      "cpu_time": 0.09556761200656183,
+      "steps": 1010,
+      "rhs_evaluations": 1018,
+      "jacobian_evaluations": 17,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "state_events": 1,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-port-1223'",
+    "tool": "impact",
+    "units": {
+      "t_stop": "s",
+      "disc.flange_a.theta": "rad",
+      "omegaSensor.w": "rad/s"
+    },
+    "display_units": {
+      "disc.flange_a.theta": "deg"
+    },
+    "format": "npz",
+    "bytes": 18697,
+    "record": {
+      "schema": 1,
+      "record_id": "69d3d2fddbaed13f91a40b91432037dac0a4072162558fcae689180575f0d0e7",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T18:33:13",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "3eb5d7cc1481d287c6217e6b17536ab5",
+        "impact_fmu_id": "_s_examples_rotationalexamples_bearingfrictiondemo_20261223_183310_319fc79",
+        "model_description_sha256": "6f58c78cf6bdb2b94c3593171bf2538fda88c57c3e5c2624a36bfb7e7494d87d"
+      },
+      "experiment": {
+        "case_entry_sha256": "dbdfdf42823c8aa5a5768a0c7c0ee386d5329d7f540fae839d27556e24dcda68",
+        "descriptor": "impact workspace 'rd-port-1223'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_s_examples_rotationalexamples_bearingfrictiondemo_20261223_183310_2876e8a",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-port-1223",
+        "definition_sha256": "97f99741c513cb2ccdf6837cb3668d1364831798bb429ab293cfe4ed24b56c2c"
+      },
+      "model": {
+        "class": "RotorDynamics.Examples.RotationalExamples.BearingFrictionDemo",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 18697,
+        "file": "BearingFrictionDemo.npz",
+        "format": "npz",
+        "sha256": "07e115f2742cb0e8b712cfa9a677618f852d2e3a5e21664c5b20e184cdcd8065"
+      },
+      "run": {
+        "utc": "2026-12-23T18:33:17+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
           "dirty": false
         }
       }
@@ -1458,6 +1642,111 @@
     }
   },
   {
+    "name": "BevelPairPoseCheck",
+    "model": "RotorDynamics.TestModels.BevelPairPoseCheck",
+    "variables": [
+      "gear1.omega",
+      "gear2.omega",
+      "pose_bearing2_b.station.r_0[1]",
+      "pose_bearing2_b.station.r_0[2]",
+      "pose_bearing2_b.station.r_0[3]",
+      "pose_gear2_a.station.c[1]",
+      "pose_gear2_a.station.c[2]",
+      "pose_gear2_a.station.c[3]",
+      "pose_shaft2_a.station.T[1,1]",
+      "pose_shaft2_a.station.T[1,2]",
+      "pose_shaft2_a.station.T[1,3]",
+      "pose_shaft2_a.station.T[2,1]",
+      "pose_shaft2_a.station.T[2,2]",
+      "pose_shaft2_a.station.T[2,3]",
+      "pose_shaft2_a.station.T[3,1]",
+      "pose_shaft2_a.station.T[3,2]",
+      "pose_shaft2_a.station.T[3,3]",
+      "time",
+      "wrongWay.r_02[1]",
+      "wrongWay.r_02[2]",
+      "wrongWay.r_02[3]"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "rtol": 1e-09,
+      "cpu_time": 0.027552029001526535,
+      "steps": 380,
+      "rhs_evaluations": 434,
+      "jacobian_evaluations": 7,
+      "error_test_failures": 7,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-port-1223'",
+    "tool": "impact",
+    "units": {
+      "wrongWay.r_02[1]": "m",
+      "wrongWay.r_02[2]": "m",
+      "wrongWay.r_02[3]": "m",
+      "pose_gear2_a.station.c[1]": "m",
+      "pose_gear2_a.station.c[2]": "m",
+      "pose_gear2_a.station.c[3]": "m",
+      "pose_bearing2_b.station.r_0[1]": "m",
+      "pose_bearing2_b.station.r_0[2]": "m",
+      "pose_bearing2_b.station.r_0[3]": "m",
+      "gear1.omega": "rad/s",
+      "gear2.omega": "rad/s"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 7154,
+    "record": {
+      "schema": 1,
+      "record_id": "e194cfa5ae54363df90117d015e919f11c161f46fe012f5efc7a0df03af533ca",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T18:31:50",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "16a32c53211db73b9a6601e815a359ee",
+        "impact_fmu_id": "rotordynamics_testmodels_bevelpairposecheck_20261223_183142_0e7e1c1",
+        "model_description_sha256": "e2264734ffc5f9385b855557b99f9bb91fe7b67026c0aee5a15120edf174e194"
+      },
+      "experiment": {
+        "case_entry_sha256": "350fae34e53e8d9103b3312c74d4673e2b9b62075139e11b64338abc50837699",
+        "descriptor": "impact workspace 'rd-port-1223'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "rotordynamics_testmodels_bevelpairposecheck_20261223_183141_48e2d38",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-port-1223",
+        "definition_sha256": "d88683fa187823e8eaf250808994b1669d551cd4f15e5a53028d87624a8c6c44"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.BevelPairPoseCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 7154,
+        "file": "BevelPairPoseCheck.npz",
+        "format": "npz",
+        "sha256": "a1fc442a122dfe553ceddbd40c67217ee449bd7a173f62008a5c79ff54391410"
+      },
+      "run": {
+        "utc": "2026-12-23T18:31:55+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
     "name": "BrakeDemo",
     "model": "RotorDynamics.Examples.BrakeExample.BrakeDemo",
     "variables": [
@@ -1633,6 +1922,101 @@
         "modcheck": {
           "api": 1,
           "commit": "91b36a6783fdf02d2ec0f56c2d7eb81d949925c4",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "ClutchedGearboxReversalCheck",
+    "model": "RotorDynamics.TestModels.ClutchedGearboxReversalCheck",
+    "variables": [
+      "P_mesh_12",
+      "clutchA.locked",
+      "clutchB.locked",
+      "gear1.omega",
+      "gear2.omega",
+      "gearMesh.F_loa",
+      "gearMesh.sigma",
+      "gearMesh.tau_1",
+      "gearMesh.tau_2",
+      "nFlankChanges",
+      "nSeparations",
+      "t_flankChange",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "rtol": 1e-10,
+      "cpu_time": 1.9889480609999737,
+      "steps": 30576,
+      "rhs_evaluations": 39729,
+      "jacobian_evaluations": 610,
+      "time_events": 39,
+      "error_test_failures": 1759,
+      "convergence_failures": 14,
+      "state_events": 66,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-port-1223'",
+    "tool": "impact",
+    "units": {
+      "gear1.omega": "rad/s",
+      "gearMesh.F_loa": "N",
+      "gearMesh.tau_1": "N.m",
+      "gearMesh.tau_2": "N.m",
+      "gear2.omega": "rad/s",
+      "P_mesh_12": "W",
+      "t_flankChange": "s"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 207821,
+    "record": {
+      "schema": 1,
+      "record_id": "243bb48f61ea3fdcceea720537095da2c79fe8554f4df6790c33510d5159a5d6",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T18:27:43",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "ffb45d5891912ba6df26b5b9387c45b",
+        "impact_fmu_id": "_rdynamics_testmodels_clutchedgearboxreversalcheck_20261223_182730_602e07c",
+        "model_description_sha256": "7ab7c5b8a7e206cab244eb26a1439308b074affc91dae800dd8989d07b8b40ff"
+      },
+      "experiment": {
+        "case_entry_sha256": "0b45037f02b53a102dc2dc40b05d0e4d1b2325a050b67404a978f99b5c07b8c0",
+        "descriptor": "impact workspace 'rd-port-1223'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_rdynamics_testmodels_clutchedgearboxreversalcheck_20261223_182730_535823a",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-port-1223",
+        "definition_sha256": "7e8d04dce87803c46ed95f250238211034ba93fa3b400c5401de885f2a2058e7"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.ClutchedGearboxReversalCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 207821,
+        "file": "ClutchedGearboxReversalCheck.npz",
+        "format": "npz",
+        "sha256": "535e8cf61caaeb9914e4fa4d81333608939ff2aa3adb199a72c46832c74a0454"
+      },
+      "run": {
+        "utc": "2026-12-23T18:27:56+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
           "dirty": false
         }
       }
@@ -2457,6 +2841,98 @@
         "modcheck": {
           "api": 1,
           "commit": "91b36a6783fdf02d2ec0f56c2d7eb81d949925c4",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "CrossedHelical3D",
+    "model": "RotorDynamics.Examples.GearVisualization.CrossedHelical3D",
+    "variables": [
+      "gear1.omega",
+      "gear2.flange_a.station.r_0[1]",
+      "gear2.flange_a.station.r_0[2]",
+      "gear2.flange_a.station.r_0[3]",
+      "gear2.omega",
+      "screwMesh.F_a1",
+      "screwMesh.F_a2",
+      "screwMesh.F_n",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-09,
+      "rtol": 1e-09,
+      "cpu_time": 0.049981995005509816,
+      "steps": 544,
+      "rhs_evaluations": 591,
+      "jacobian_evaluations": 10,
+      "time_events": 3,
+      "error_test_failures": 6,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-port-1223'",
+    "tool": "impact",
+    "units": {
+      "gear1.omega": "rad/s",
+      "screwMesh.F_n": "N",
+      "screwMesh.F_a1": "N",
+      "screwMesh.F_a2": "N",
+      "gear2.omega": "rad/s",
+      "gear2.flange_a.station.r_0[1]": "m",
+      "gear2.flange_a.station.r_0[2]": "m",
+      "gear2.flange_a.station.r_0[3]": "m"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 22059,
+    "record": {
+      "schema": 1,
+      "record_id": "9166c439994de7b78dc473a9fac7d62780ba3f0feb37fa48e33c6f3a9bca92c2",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T18:34:23",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "bbdf03c69c5636f1dc3326491bfbb867",
+        "impact_fmu_id": "_amics_examples_gearvisualization_crossedhelical3d_20261223_183418_0b63b8d",
+        "model_description_sha256": "7504d0aabb48935881717768ce94ba7b95a16b404138210e67e6ac71e81cd9e2"
+      },
+      "experiment": {
+        "case_entry_sha256": "61f775dc9912478522df5d7bbc055dc735a12d54125fd134921fbfb62a7c2466",
+        "descriptor": "impact workspace 'rd-port-1223'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_amics_examples_gearvisualization_crossedhelical3d_20261223_183418_e35f37a",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-port-1223",
+        "definition_sha256": "ed093c40be11c496e8dcf62ff72de7faa791357f6deb79b9f51fb3fc513d1aeb"
+      },
+      "model": {
+        "class": "RotorDynamics.Examples.GearVisualization.CrossedHelical3D",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 22059,
+        "file": "CrossedHelical3D.npz",
+        "format": "npz",
+        "sha256": "9fdfd0fa704c1ac89bfc4b65461b40480d3d0ffd80009fac213ce9a154fc54f7"
+      },
+      "run": {
+        "utc": "2026-12-23T18:34:27+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
           "dirty": false
         }
       }
@@ -3430,6 +3906,201 @@
     }
   },
   {
+    "name": "DoubleHelical3D",
+    "model": "RotorDynamics.Examples.GearVisualization.DoubleHelical3D",
+    "variables": [
+      "b_gap",
+      "gear2.flange_a.station.r_0[1]",
+      "gear2.flange_a.station.r_0[2]",
+      "gear2.flange_a.station.r_0[3]",
+      "gear2.m",
+      "gear2.omega",
+      "meshA.tau_1",
+      "meshB.tau_1",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-10,
+      "rtol": 1e-10,
+      "cpu_time": 0.465715423997608,
+      "steps": 8074,
+      "rhs_evaluations": 12590,
+      "jacobian_evaluations": 556,
+      "time_events": 3,
+      "error_test_failures": 514,
+      "convergence_failures": 1,
+      "state_events": 460,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-port-1223'",
+    "tool": "impact",
+    "units": {
+      "b_gap": "m",
+      "gear2.m": "kg",
+      "gear2.omega": "rad/s",
+      "meshA.tau_1": "N.m",
+      "meshB.tau_1": "N.m",
+      "gear2.flange_a.station.r_0[1]": "m",
+      "gear2.flange_a.station.r_0[2]": "m",
+      "gear2.flange_a.station.r_0[3]": "m"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 33508,
+    "record": {
+      "schema": 1,
+      "record_id": "bd224aa4e372c78e241edb613980f7cb11d2c4a02503dea2b4fc072f1fac3cfd",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T18:34:47",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "1ef57b978c1e373cdfda950f650c6aad",
+        "impact_fmu_id": "_namics_examples_gearvisualization_doublehelical3d_20261223_183428_59c9a6e",
+        "model_description_sha256": "d9b070167c3076e82558d7ce9e9782e95b8301f87c25b110ef72000c2082156f"
+      },
+      "experiment": {
+        "case_entry_sha256": "fbdfc85400f1bb95d92b2e12ee3ab07bc5c559eaae4cb43b8326320cbb11672c",
+        "descriptor": "impact workspace 'rd-port-1223'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_namics_examples_gearvisualization_doublehelical3d_20261223_183428_837f772",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-port-1223",
+        "definition_sha256": "696a3e26db11b988cd0d414643dd9ab244b6710cf682ac3ac30ad574c8e1e844"
+      },
+      "model": {
+        "class": "RotorDynamics.Examples.GearVisualization.DoubleHelical3D",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 33508,
+        "file": "DoubleHelical3D.npz",
+        "format": "npz",
+        "sha256": "815b0a46dc67444c5be992eb743d782d4f22f7eb174ac453924c201422eae6aa"
+      },
+      "run": {
+        "utc": "2026-12-23T18:34:52+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "DoubleHelicalFloatingPinionCheck",
+    "model": "RotorDynamics.TestModels.DoubleHelicalFloatingPinionCheck",
+    "variables": [
+      "b_gap",
+      "b_half",
+      "dz",
+      "gear1.m",
+      "gear2.m",
+      "gear2.omega",
+      "k_axial",
+      "meshA.F_ax1",
+      "meshA.F_loa",
+      "meshA.tau_1",
+      "meshB.F_ax1",
+      "meshB.F_loa",
+      "meshB.tau_1",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-10,
+      "rtol": 1e-10,
+      "cpu_time": 0.6584885969932657,
+      "steps": 11832,
+      "rhs_evaluations": 18030,
+      "jacobian_evaluations": 741,
+      "time_events": 5,
+      "error_test_failures": 714,
+      "convergence_failures": 2,
+      "state_events": 594,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-port-1223'",
+    "tool": "impact",
+    "units": {
+      "b_half": "m",
+      "b_gap": "m",
+      "gear1.m": "kg",
+      "gear2.m": "kg",
+      "k_axial": "N/m",
+      "gear2.omega": "rad/s",
+      "meshA.F_loa": "N",
+      "meshA.F_ax1": "N",
+      "meshA.tau_1": "N.m",
+      "meshB.F_loa": "N",
+      "meshB.F_ax1": "N",
+      "meshB.tau_1": "N.m"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 163613,
+    "record": {
+      "schema": 1,
+      "record_id": "118337208dfd163a098b5a08fd4977349e73be26f2f94f71e3b91f989d652702",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T18:27:23",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "fdbf840f34715aa45a71c6d5d8cc441a",
+        "impact_fmu_id": "_amics_testmodels_doublehelicalfloatingpinioncheck_20261223_182705_d8a6ceb",
+        "model_description_sha256": "3cb434d2750bbd92b00e907528f898aa9c6238d0ff3c159cb5439c16d9531422"
+      },
+      "experiment": {
+        "case_entry_sha256": "4d29f8726d56a51a5a7ca6d993d2b327ce750dcd91168f48e06fca4a1bd54d5b",
+        "descriptor": "impact workspace 'rd-port-1223'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_amics_testmodels_doublehelicalfloatingpinioncheck_20261223_182705_e1e4ae5",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-port-1223",
+        "definition_sha256": "f5f84d1e90c4ee9f6f8be2e48f9a81398eac518f15cbf3ad9c05c8a0080885b2"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.DoubleHelicalFloatingPinionCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 163613,
+        "file": "DoubleHelicalFloatingPinionCheck.npz",
+        "format": "npz",
+        "sha256": "a17c334b11a92c67c2c78383f1c7616eaf1de30f97f39e5328b69836a85c7ca7"
+      },
+      "run": {
+        "utc": "2026-12-23T18:27:29+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
     "name": "DoubleHelicalReversalCheck",
     "model": "RotorDynamics.TestModels.DoubleHelicalReversalCheck",
     "variables": [
@@ -3523,6 +4194,768 @@
       "time"
     ],
     "bytes": 26617
+  },
+  {
+    "name": "EvidenceAnnotationRoundTripCheck",
+    "model": "RotorDynamics.TestModels.EvidenceAnnotationRoundTripCheck",
+    "variables": [
+      "gain",
+      "time",
+      "x"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-09,
+      "rtol": 1e-09,
+      "cpu_time": 0.00884186899929773,
+      "steps": 124,
+      "rhs_evaluations": 142,
+      "jacobian_evaluations": 3,
+      "error_test_failures": 2,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-port-1223'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 1761,
+    "record": {
+      "schema": 1,
+      "record_id": "d3049f0769b3a1d78d4905ae30725163fa493b7e17046b0af1474b3aef46c197",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T18:30:08",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "88ca82a12003ae7ec28393c385e45365",
+        "impact_fmu_id": "_amics_testmodels_evidenceannotationroundtripcheck_20261223_183007_95fbaa8",
+        "model_description_sha256": "4dc4878f5ecedd2c70e075b7e813546d6e6105cd31e090576ef350f76f8771ba"
+      },
+      "experiment": {
+        "case_entry_sha256": "f4d3d936838d547f56e147b75df37f1b290fa298d0557d694b492779bf113fa2",
+        "descriptor": "impact workspace 'rd-port-1223'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_amics_testmodels_evidenceannotationroundtripcheck_20261223_183007_1be586a",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-port-1223",
+        "definition_sha256": "9d21c3d0f15bc1242c1d868fe1d443644d3c580797e943f00e63a8f29cfd52e6"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.EvidenceAnnotationRoundTripCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 1761,
+        "file": "EvidenceAnnotationRoundTripCheck.npz",
+        "format": "npz",
+        "sha256": "501ce6fd8b39a5e89d0b6f98cc3d24798983a7705fed456dd94b2be06d3fbbdc"
+      },
+      "run": {
+        "utc": "2026-12-23T18:30:11+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "GRCPlanetaryStage",
+    "model": "RotorDynamics.Examples.NLRGRCTwin.GRCPlanetaryStage",
+    "variables": [
+      "F_loa_sp_t",
+      "F_sp_mag[1]",
+      "F_sp_mag[2]",
+      "F_sp_mag[3]",
+      "F_sp_mean",
+      "P_carrier",
+      "P_sun",
+      "f_mesh_t",
+      "gearbox.carrier.omega",
+      "gearbox.sun.omega",
+      "loadShare[1]",
+      "loadShare[2]",
+      "loadShare[3]",
+      "omega_c_t",
+      "omega_p_t",
+      "omega_s_t",
+      "sunOffset",
+      "time"
+    ],
+    "metrics": {
+      "solver": "Radau5(explicit)",
+      "rtol": 1e-09,
+      "cpu_time": 26.27352500500274,
+      "steps": 20761,
+      "rhs_evaluations": 183543,
+      "jacobian_evaluations": 15837,
+      "time_events": 3,
+      "error_test_failures": 928,
+      "state_events": 124,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-port-1223'",
+    "tool": "impact",
+    "units": {
+      "f_mesh_t": "Hz",
+      "omega_c_t": "rad/s",
+      "omega_s_t": "rad/s",
+      "omega_p_t": "rad/s",
+      "F_loa_sp_t": "N",
+      "gearbox.carrier.omega": "rad/s",
+      "gearbox.sun.omega": "rad/s",
+      "F_sp_mag[1]": "N",
+      "F_sp_mag[2]": "N",
+      "F_sp_mag[3]": "N",
+      "F_sp_mean": "N",
+      "P_carrier": "W",
+      "P_sun": "W",
+      "sunOffset": "m"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 308818,
+    "record": {
+      "schema": 1,
+      "record_id": "7d34a1646422c7771b79ce6745982acebcd2b2065d844f56e08a43daa81538f4",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T18:33:45",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "a921caa51075958b51bcfb07dc64dd70",
+        "impact_fmu_id": "_tordynamics_examples_nlrgrctwin_grcplanetarystage_20261223_183317_aea6f7d",
+        "model_description_sha256": "415cdfe5fc4d05b985ce00f53b6f22be2344900fcbf4ea33dfa07dea8208c7a4"
+      },
+      "experiment": {
+        "case_entry_sha256": "e9e0d598ae48426492363693944f4780a273fe63d01b3736a985318b2cfb9921",
+        "descriptor": "impact workspace 'rd-port-1223'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_tordynamics_examples_nlrgrctwin_grcplanetarystage_20261223_183317_fa4e6bf",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-port-1223",
+        "definition_sha256": "b293ee6563f668a274743e9d28361f69ae7c3111716117dca6d1f416a12003a6"
+      },
+      "model": {
+        "class": "RotorDynamics.Examples.NLRGRCTwin.GRCPlanetaryStage",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 308818,
+        "file": "GRCPlanetaryStage.npz",
+        "format": "npz",
+        "sha256": "f596bfa4525fe01bec74e798aac6033b1b4e51bb8062a23bf5d63db9ec85ba6b"
+      },
+      "run": {
+        "utc": "2026-12-23T18:34:17+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "GRCPlanetaryStage3D",
+    "model": "RotorDynamics.Examples.GearVisualization.GRCPlanetaryStage3D",
+    "variables": [
+      "F_sp_mean",
+      "gearbox.carrier.omega",
+      "gearbox.flange_ring.station.r_0[1]",
+      "gearbox.flange_ring.station.r_0[2]",
+      "gearbox.flange_ring.station.r_0[3]",
+      "gearbox.sun.omega",
+      "time"
+    ],
+    "metrics": {
+      "solver": "Radau5(explicit)",
+      "rtol": 1e-09,
+      "cpu_time": 8.142866587993922,
+      "steps": 4943,
+      "rhs_evaluations": 43335,
+      "jacobian_evaluations": 1202,
+      "time_events": 1,
+      "error_test_failures": 399,
+      "state_events": 124,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-port-1223'",
+    "tool": "impact",
+    "units": {
+      "gearbox.carrier.omega": "rad/s",
+      "gearbox.flange_ring.station.r_0[1]": "m",
+      "gearbox.flange_ring.station.r_0[2]": "m",
+      "gearbox.flange_ring.station.r_0[3]": "m",
+      "gearbox.sun.omega": "rad/s",
+      "F_sp_mean": "N"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 18867,
+    "record": {
+      "schema": 1,
+      "record_id": "e5b08d56c2b8827e8c41b6830b2d27c47606cfd7f573910d9ad74550cd288bd4",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T18:35:23",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "c7c0c1fda08a41adc4a8d2bd791c8735",
+        "impact_fmu_id": "_cs_examples_gearvisualization_grcplanetarystage3d_20261223_183453_56bb5a7",
+        "model_description_sha256": "bf84dbba43dc7689c7c8ad96c2221f93e4aff6803beebae4a342657657872553"
+      },
+      "experiment": {
+        "case_entry_sha256": "720c26cd6b1dc8144813c6232d6d602bdd4e575c599291cf781c0ad4fa0622a3",
+        "descriptor": "impact workspace 'rd-port-1223'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_cs_examples_gearvisualization_grcplanetarystage3d_20261223_183453_6210b68",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-port-1223",
+        "definition_sha256": "678740c985e0b44b0d8356aef1f651bbdc0762efea568d23bedaac04cd9c30f4"
+      },
+      "model": {
+        "class": "RotorDynamics.Examples.GearVisualization.GRCPlanetaryStage3D",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 18867,
+        "file": "GRCPlanetaryStage3D.npz",
+        "format": "npz",
+        "sha256": "62c5baa17cf39e50d0aa7cd604dcb1b0d055ab224283772ba0b6e6a35ea6be5c"
+      },
+      "run": {
+        "utc": "2026-12-23T18:35:36+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "GasTurbineGeneratorLoadStep",
+    "model": "RotorDynamics.Examples.GasTurbineGeneratorLoadStep",
+    "variables": [
+      "fuel.y",
+      "gearMesh.F_loa",
+      "gearMesh.delta",
+      "genLoad.y",
+      "generator.omega",
+      "hsShaft.theta_rel",
+      "lsShaft.theta_rel",
+      "time",
+      "turbine.omega"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "rtol": 1e-09,
+      "cpu_time": 1.7399525210057618,
+      "steps": 21009,
+      "rhs_evaluations": 22638,
+      "jacobian_evaluations": 354,
+      "time_events": 2,
+      "error_test_failures": 104,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-port-1223'",
+    "tool": "impact",
+    "units": {
+      "hsShaft.theta_rel": "rad",
+      "lsShaft.theta_rel": "rad",
+      "turbine.omega": "rad/s",
+      "gearMesh.delta": "m",
+      "gearMesh.F_loa": "N",
+      "generator.omega": "rad/s"
+    },
+    "display_units": {
+      "hsShaft.theta_rel": "deg",
+      "lsShaft.theta_rel": "deg"
+    },
+    "format": "npz",
+    "bytes": 155056,
+    "record": {
+      "schema": 1,
+      "record_id": "038115c05d82c7c1aabdfe63ea8847746b2ffae4cd6e324df8e329cb32b9be07",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T18:32:57",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "fb87078b51fcbe570c081dca434cc578",
+        "impact_fmu_id": "rotordynamics_examples_gasturbinegeneratorloadstep_20261223_183242_abc761e",
+        "model_description_sha256": "55c6c79b72e619fb2196de9c574368a2cc45891c942207787d9c5476a773130e"
+      },
+      "experiment": {
+        "case_entry_sha256": "097304905009b5b8412721e0d90ec7dd12f6ee58f4718fe9081495ef07a5f1c2",
+        "descriptor": "impact workspace 'rd-port-1223'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "rotordynamics_examples_gasturbinegeneratorloadstep_20261223_183242_ba19737",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-port-1223",
+        "definition_sha256": "5615b0d63393776ff25efb190318e15bfd9a57517f877b85f134bce0ff865323"
+      },
+      "model": {
+        "class": "RotorDynamics.Examples.GasTurbineGeneratorLoadStep",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 155056,
+        "file": "GasTurbineGeneratorLoadStep.npz",
+        "format": "npz",
+        "sha256": "e28bb46efec3c8f031654c9a6e9777db7ba3b6786176bdd9e9ab6d78b105497d"
+      },
+      "run": {
+        "utc": "2026-12-23T18:33:03+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "GasTurbineGeneratorLoadStep3D",
+    "model": "RotorDynamics.Examples.GearVisualization.GasTurbineGeneratorLoadStep3D",
+    "variables": [
+      "gearMesh.F_loa",
+      "generator.flange_a.station.r_0[1]",
+      "generator.flange_a.station.r_0[2]",
+      "generator.flange_a.station.r_0[3]",
+      "generator.omega",
+      "time",
+      "turbine.omega"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "rtol": 1e-09,
+      "cpu_time": 1.642984071993851,
+      "steps": 10115,
+      "rhs_evaluations": 10662,
+      "jacobian_evaluations": 171,
+      "time_events": 2,
+      "error_test_failures": 36,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-port-1223'",
+    "tool": "impact",
+    "units": {
+      "turbine.omega": "rad/s",
+      "gearMesh.F_loa": "N",
+      "generator.flange_a.station.r_0[1]": "m",
+      "generator.flange_a.station.r_0[2]": "m",
+      "generator.flange_a.station.r_0[3]": "m",
+      "generator.omega": "rad/s"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 15588,
+    "record": {
+      "schema": 1,
+      "record_id": "eeff2db605e5ff59214711770f4e614741e61f45ebdb2e3b4e2a3ee914defd5b",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T18:35:58",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "4a8b2cf5549f24f168fc493d701bb926",
+        "impact_fmu_id": "_s_gearvisualization_gasturbinegeneratorloadstep3d_20261223_183537_4af3085",
+        "model_description_sha256": "4525454c6d31eb56f308b4e57a23353262e9723bf311d45a3912a65350a8b7e7"
+      },
+      "experiment": {
+        "case_entry_sha256": "0f4ffef70eb1c038e299dc5fa718877ab9ccb118e3745c17690776b41acf0baa",
+        "descriptor": "impact workspace 'rd-port-1223'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_s_gearvisualization_gasturbinegeneratorloadstep3d_20261223_183537_57c499b",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-port-1223",
+        "definition_sha256": "3e7708b7c4cee55aab83aec9c45f2aaab8054f599e45f0263da4e3443f549047"
+      },
+      "model": {
+        "class": "RotorDynamics.Examples.GearVisualization.GasTurbineGeneratorLoadStep3D",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 15588,
+        "file": "GasTurbineGeneratorLoadStep3D.npz",
+        "format": "npz",
+        "sha256": "f5abd396cb7da1720a65ce84ab0a9656955cd38f3efe4538fc4b87c9e9b78d75"
+      },
+      "run": {
+        "utc": "2026-12-23T18:38:09+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "GearFamiliesPoseCheck",
+    "model": "RotorDynamics.TestModels.GearFamiliesPoseCheck",
+    "variables": [
+      "a_screw",
+      "bevel.gamma1",
+      "bevel.r2[1]",
+      "bevel.r2[2]",
+      "bevel.r2[3]",
+      "bevel.r_apex[1]",
+      "bevel.r_apex[2]",
+      "bevel.r_apex[3]",
+      "bevelBack.r2[1]",
+      "bevelBack.r2[2]",
+      "bevelBack.r2[3]",
+      "bevelTurned.r2[1]",
+      "bevelTurned.r2[2]",
+      "bevelTurned.r2[3]",
+      "herringbone.b_gap",
+      "hypoid.a_offset",
+      "hypoid.r2[1]",
+      "hypoid.r2[2]",
+      "hypoid.r2[3]",
+      "hypoidRight.r2[1]",
+      "hypoidRight.r2[2]",
+      "hypoidRight.r2[3]",
+      "hypoidZero.r2[1]",
+      "hypoidZero.r2[2]",
+      "hypoidZero.r2[3]",
+      "rackAbove.r_rack[1]",
+      "rackAbove.r_rack[2]",
+      "rackAbove.r_rack[3]",
+      "rackBelow.r_rack[1]",
+      "rackBelow.r_rack[2]",
+      "rackBelow.r_rack[3]",
+      "screw.Sigma",
+      "screw.r2[1]",
+      "screw.r2[2]",
+      "screw.r2[3]",
+      "screwOpposite.Sigma",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "cpu_time": 0.000379165998310782,
+      "steps": 4,
+      "rhs_evaluations": 8,
+      "jacobian_evaluations": 1,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-port-1223'",
+    "tool": "impact",
+    "units": {
+      "bevel.r_apex[1]": "m",
+      "bevel.r_apex[2]": "m",
+      "screw.r2[3]": "m",
+      "herringbone.b_gap": "m",
+      "bevel.gamma1": "rad",
+      "bevel.r_apex[3]": "m",
+      "screw.r2[1]": "m",
+      "screw.r2[2]": "m",
+      "screw.Sigma": "rad",
+      "screwOpposite.Sigma": "rad",
+      "rackAbove.r_rack[3]": "m",
+      "rackAbove.r_rack[1]": "m",
+      "rackAbove.r_rack[2]": "m",
+      "rackBelow.r_rack[3]": "m",
+      "rackBelow.r_rack[1]": "m",
+      "rackBelow.r_rack[2]": "m",
+      "bevel.r2[3]": "m",
+      "bevelTurned.r2[3]": "m",
+      "bevelBack.r2[3]": "m",
+      "bevel.r2[1]": "m",
+      "bevel.r2[2]": "m",
+      "bevelTurned.r2[1]": "m",
+      "bevelTurned.r2[2]": "m",
+      "bevelBack.r2[1]": "m",
+      "bevelBack.r2[2]": "m",
+      "hypoid.a_offset": "m",
+      "hypoid.r2[1]": "m",
+      "hypoid.r2[3]": "m",
+      "hypoid.r2[2]": "m",
+      "hypoidRight.r2[3]": "m",
+      "hypoidRight.r2[1]": "m",
+      "hypoidRight.r2[2]": "m",
+      "hypoidZero.r2[3]": "m",
+      "hypoidZero.r2[1]": "m",
+      "hypoidZero.r2[2]": "m"
+    },
+    "display_units": {
+      "bevel.gamma1": "deg",
+      "screw.Sigma": "deg",
+      "screwOpposite.Sigma": "deg"
+    },
+    "format": "npz",
+    "bytes": 7791,
+    "record": {
+      "schema": 1,
+      "record_id": "36b0afd4fccd8e366d5c064ba9b9fa7f0d411a4b266cd2db0d38fe74ca2e8f20",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T18:30:19",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "5b62edc1c1d0733d6b024b82d66c48ef",
+        "impact_fmu_id": "rotordynamics_testmodels_gearfamiliesposecheck_20261223_183012_9d8b1c7",
+        "model_description_sha256": "c0c4126cf5df9f17e0be21935e0c035db843467f8b61b29c27250e9867e1181f"
+      },
+      "experiment": {
+        "case_entry_sha256": "4ea085ce4a159cbcc02f37f0cab62c7f9058369488bac5fed8128f1baf696fd0",
+        "descriptor": "impact workspace 'rd-port-1223'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "rotordynamics_testmodels_gearfamiliesposecheck_20261223_183012_f3080e7",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-port-1223",
+        "definition_sha256": "96c631399d9934341dfaf52dc03d3980a7f67d0859249f9561a5734e47663a3d"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.GearFamiliesPoseCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 7791,
+        "file": "GearFamiliesPoseCheck.npz",
+        "format": "npz",
+        "sha256": "a951c18bbe5e28634d685937589b9294009c3d7a5d6752ae931c05ede97ce776"
+      },
+      "run": {
+        "utc": "2026-12-23T18:30:26+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "GearFaultDotCheck",
+    "model": "RotorDynamics.TestModels.GearFaultDotCheck",
+    "variables": [
+      "phi_c",
+      "psi",
+      "ref1",
+      "ref2",
+      "tf1",
+      "tf2",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "cpu_time": 0.0005420429952209815,
+      "steps": 4,
+      "rhs_evaluations": 8,
+      "jacobian_evaluations": 1,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-port-1223'",
+    "tool": "impact",
+    "units": {
+      "phi_c": "rad",
+      "tf1": "rad",
+      "tf2": "rad",
+      "ref1": "rad",
+      "ref2": "rad",
+      "psi": "rad"
+    },
+    "display_units": {
+      "phi_c": "deg",
+      "tf1": "deg",
+      "tf2": "deg",
+      "ref1": "deg",
+      "ref2": "deg",
+      "psi": "deg"
+    },
+    "format": "npz",
+    "bytes": 1339,
+    "record": {
+      "schema": 1,
+      "record_id": "a113a8576194a029da2a082abad0683f2b14f6820950daa414eb2a3ac34fb660",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T18:30:37",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "e3e671fe148a2770ec63fe415db37",
+        "impact_fmu_id": "rotordynamics_testmodels_gearfaultdotcheck_20261223_183027_eb8590c",
+        "model_description_sha256": "2af99790f711519fa88bc499ae224bb92b2af5e491db64df95d67cf61d780260"
+      },
+      "experiment": {
+        "case_entry_sha256": "08a5884af646d178a14e0f3415d50cbf486f1e41461888a5c32bc2022573b2f4",
+        "descriptor": "impact workspace 'rd-port-1223'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "rotordynamics_testmodels_gearfaultdotcheck_20261223_183027_ba51605",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-port-1223",
+        "definition_sha256": "56bf14aa6950bc10dd9adadea6659885d0227f9bd097f474eef5e063cc7873b5"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.GearFaultDotCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 1339,
+        "file": "GearFaultDotCheck.npz",
+        "format": "npz",
+        "sha256": "8bc20c42e0130df12639223fe0d406226705c3a7247b7d13ec5b3bd73a238083"
+      },
+      "run": {
+        "utc": "2026-12-23T18:30:42+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "GearFileNameCheck",
+    "model": "RotorDynamics.TestModels.GearFileNameCheck",
+    "variables": [
+      "nCases",
+      "nMatched",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "cpu_time": 0.00037906700163148344,
+      "steps": 4,
+      "rhs_evaluations": 8,
+      "jacobian_evaluations": 1,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-port-1223'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 595,
+    "record": {
+      "schema": 1,
+      "record_id": "e6a21683295ff7579d83fd769287aa2b69a8a9030ef5c19b296a37da4f323130",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T18:30:45",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "1a0b3435fd4d8bb1fd82e0b5812cb237",
+        "impact_fmu_id": "rotordynamics_testmodels_gearfilenamecheck_20261223_183043_8c5b1f9",
+        "model_description_sha256": "9c2dbf9e02fdc995f8649ecd8bbb7a134fb7687ed624004b0b13556310bc9923"
+      },
+      "experiment": {
+        "case_entry_sha256": "c78444d08d9f88f3c347032537c1d273397aab417da423614d0f22820c139fa9",
+        "descriptor": "impact workspace 'rd-port-1223'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "rotordynamics_testmodels_gearfilenamecheck_20261223_183043_7db72eb",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-port-1223",
+        "definition_sha256": "8331efa8841c591a674a031faa1d349d9a779f6f9c992ed3b049cf18855ba788"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.GearFileNameCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 595,
+        "file": "GearFileNameCheck.npz",
+        "format": "npz",
+        "sha256": "f8bb4a00d32ff7501cba3480680d76321e4e8ed26dedab7ec94fececf00d8455"
+      },
+      "run": {
+        "utc": "2026-12-23T18:30:48+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
   },
   {
     "name": "GearMeshBacklashCheck",
@@ -8242,6 +9675,112 @@
     }
   },
   {
+    "name": "GearMeshTorqueReversalCheck",
+    "model": "RotorDynamics.TestModels.GearMeshTorqueReversalCheck",
+    "variables": [
+      "E_diss",
+      "E_mesh",
+      "E_src",
+      "E_thru",
+      "P_in",
+      "P_out",
+      "gap_measured",
+      "gear2.omega",
+      "gearMesh.F_loa",
+      "gearMesh.delta",
+      "gearMesh.sigma",
+      "nFlankChanges",
+      "nSeparations",
+      "t_coast",
+      "t_release",
+      "t_separated",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-11,
+      "rtol": 1e-11,
+      "cpu_time": 1.2008903469977668,
+      "steps": 38477,
+      "rhs_evaluations": 42571,
+      "jacobian_evaluations": 665,
+      "time_events": 2,
+      "error_test_failures": 505,
+      "convergence_failures": 2,
+      "state_events": 22,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-port-1223'",
+    "tool": "impact",
+    "units": {
+      "t_separated": "s",
+      "E_src": "J",
+      "E_thru": "J",
+      "E_mesh": "J",
+      "E_diss": "J",
+      "gear2.omega": "rad/s",
+      "gearMesh.delta": "m",
+      "gearMesh.F_loa": "N",
+      "P_in": "W",
+      "P_out": "W",
+      "t_release": "s",
+      "t_coast": "s",
+      "gap_measured": "m"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 203808,
+    "record": {
+      "schema": 1,
+      "record_id": "5d04015f5ec230f5eda664d440e7aa75794cad9dace061cce4711b0e882af545",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T18:28:08",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "130e450c8a0adc69d93c86311379c377",
+        "impact_fmu_id": "_ordynamics_testmodels_gearmeshtorquereversalcheck_20261223_182757_0a9d474",
+        "model_description_sha256": "cb251abf59a0e30bf770708b31670470c277d502a19336ab6c911d2c71af1b46"
+      },
+      "experiment": {
+        "case_entry_sha256": "0b4757a4dc0ed5f2ca4bba3e90b4caadf6113d8e43afc669953cf54f1c589fd3",
+        "descriptor": "impact workspace 'rd-port-1223'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_ordynamics_testmodels_gearmeshtorquereversalcheck_20261223_182757_45ea5e0",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-port-1223",
+        "definition_sha256": "6068db86608d093d28011768cf9089663dc992f729be938297f7955cacfb1c41"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.GearMeshTorqueReversalCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 203808,
+        "file": "GearMeshTorqueReversalCheck.npz",
+        "format": "npz",
+        "sha256": "65dd8c8df49ade125d21d772439c2c0042789caeca6e579d27022b720f1f5321"
+      },
+      "run": {
+        "utc": "2026-12-23T18:28:14+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
     "name": "GearNoLoadLossCheck",
     "model": "RotorDynamics.TestModels.GearNoLoadLossCheck",
     "variables": [
@@ -8326,6 +9865,208 @@
         "modcheck": {
           "api": 1,
           "commit": "91b36a6783fdf02d2ec0f56c2d7eb81d949925c4",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "GearTrainPoseCheck",
+    "model": "RotorDynamics.TestModels.GearTrainPoseCheck",
+    "variables": [
+      "gear1.omega",
+      "gear4.omega",
+      "pose_bearing3b_b.station.r_0[1]",
+      "pose_bearing3b_b.station.r_0[2]",
+      "pose_bearing3b_b.station.r_0[3]",
+      "pose_gear1_a.station.c[1]",
+      "pose_gear1_a.station.c[2]",
+      "pose_gear1_a.station.c[3]",
+      "pose_gear1_a.station.g",
+      "pose_gear2_a.station.c[1]",
+      "pose_gear2_a.station.c[2]",
+      "pose_gear2_a.station.c[3]",
+      "pose_gear2_a.station.g",
+      "pose_gear3_a.station.c[1]",
+      "pose_gear3_a.station.c[2]",
+      "pose_gear3_a.station.c[3]",
+      "pose_gear3_a.station.g",
+      "pose_gear4_a.station.c[1]",
+      "pose_gear4_a.station.c[2]",
+      "pose_gear4_a.station.c[3]",
+      "pose_gear4_a.station.g",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "rtol": 1e-09,
+      "cpu_time": 0.06471804399916437,
+      "steps": 373,
+      "rhs_evaluations": 410,
+      "jacobian_evaluations": 7,
+      "error_test_failures": 3,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-port-1223'",
+    "tool": "impact",
+    "units": {
+      "gear4.omega": "rad/s",
+      "pose_gear1_a.station.c[1]": "m",
+      "pose_gear1_a.station.c[2]": "m",
+      "pose_gear1_a.station.c[3]": "m",
+      "pose_gear2_a.station.c[1]": "m",
+      "pose_gear2_a.station.c[2]": "m",
+      "pose_gear2_a.station.c[3]": "m",
+      "pose_gear3_a.station.c[1]": "m",
+      "pose_gear3_a.station.c[2]": "m",
+      "pose_gear3_a.station.c[3]": "m",
+      "pose_gear4_a.station.c[1]": "m",
+      "pose_gear4_a.station.c[2]": "m",
+      "pose_gear4_a.station.c[3]": "m",
+      "pose_bearing3b_b.station.r_0[1]": "m",
+      "pose_bearing3b_b.station.r_0[2]": "m",
+      "pose_bearing3b_b.station.r_0[3]": "m",
+      "gear1.omega": "rad/s"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 7240,
+    "record": {
+      "schema": 1,
+      "record_id": "ab478b6112e84c2ef20edc1b4aeab4fad4e5e1083f312b3bca696973bbb581e7",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T18:32:20",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "953f155036a9b1f3a1f42d417f4406b6",
+        "impact_fmu_id": "rotordynamics_testmodels_geartrainposecheck_20261223_183156_90c6ed1",
+        "model_description_sha256": "51dae1dfa7c102dcbe9f017b00c52ce4dfcacc579386568fdb9c554b4e93bbdf"
+      },
+      "experiment": {
+        "case_entry_sha256": "6aa030fdddab30e423c7870edbef1c7894a91bf46a040ed9ff6c2702949fec3f",
+        "descriptor": "impact workspace 'rd-port-1223'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "rotordynamics_testmodels_geartrainposecheck_20261223_183156_666b550",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-port-1223",
+        "definition_sha256": "8eaefa8ff87872c26930c60fac354a055aaf3f3e784cc8160e62f32251779e73"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.GearTrainPoseCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 7240,
+        "file": "GearTrainPoseCheck.npz",
+        "format": "npz",
+        "sha256": "ce1993de24836e22ddf6a5c418ec77cd87d2456dad78ba4cda0220bb1b0488bf"
+      },
+      "run": {
+        "utc": "2026-12-23T18:32:27+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "GearboxToothFault3D",
+    "model": "RotorDynamics.Examples.GearVisualization.GearboxToothFault3D",
+    "variables": [
+      "gear1.omega",
+      "gear2.flange_a.station.r_0[1]",
+      "gear2.flange_a.station.r_0[2]",
+      "gear2.flange_a.station.r_0[3]",
+      "gear2.omega",
+      "gearMesh.F_loa",
+      "gearMesh.delta",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "rtol": 1e-09,
+      "cpu_time": 1.4906975910125766,
+      "steps": 19174,
+      "rhs_evaluations": 21783,
+      "jacobian_evaluations": 332,
+      "time_events": 5,
+      "error_test_failures": 349,
+      "convergence_failures": 0,
+      "state_events": 7,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-port-1223'",
+    "tool": "impact",
+    "units": {
+      "gear2.omega": "rad/s",
+      "gear1.omega": "rad/s",
+      "gearMesh.delta": "m",
+      "gearMesh.F_loa": "N",
+      "gear2.flange_a.station.r_0[1]": "m",
+      "gear2.flange_a.station.r_0[2]": "m",
+      "gear2.flange_a.station.r_0[3]": "m"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 66536,
+    "record": {
+      "schema": 1,
+      "record_id": "165d386026fc0c64ff9befa5c73a595784d9a178048008a0dbf9a111fba19edb",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T18:44:01",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "f98489d7142228aa66e92beb2400e4c2",
+        "impact_fmu_id": "_cs_examples_gearvisualization_gearboxtoothfault3d_20261223_183855_338feb1",
+        "model_description_sha256": "5edc3570aa6146c5f84323fb0147ab8096dadd668d8a25706d78f0e0370d4e86"
+      },
+      "experiment": {
+        "case_entry_sha256": "9b234aa695832bac4afb0171bb4eb4f4038ec07aa23836e20295eb1de90b02fe",
+        "descriptor": "impact workspace 'rd-port-1223'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_cs_examples_gearvisualization_gearboxtoothfault3d_20261223_183855_a13cca4",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-port-1223",
+        "definition_sha256": "962ebde6769395f30c87cebc012c4abb7eb0bd023122ea58256f0f3378556b2e"
+      },
+      "model": {
+        "class": "RotorDynamics.Examples.GearVisualization.GearboxToothFault3D",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 66536,
+        "file": "GearboxToothFault3D.npz",
+        "format": "npz",
+        "sha256": "818972584925de10706cfa2156f644a1d762145f824911e2a64164e594156b04"
+      },
+      "run": {
+        "utc": "2026-12-23T18:44:07+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
           "dirty": false
         }
       }
@@ -9393,6 +11134,100 @@
       "time"
     ],
     "bytes": 104785
+  },
+  {
+    "name": "Hypoid3D",
+    "model": "RotorDynamics.Examples.GearVisualization.Hypoid3D",
+    "variables": [
+      "hypoidMesh.F_a1",
+      "hypoidMesh.F_a2",
+      "hypoidMesh.F_r1",
+      "hypoidMesh.F_r2",
+      "hypoidMesh.flange_2.station.r_0[1]",
+      "hypoidMesh.flange_2.station.r_0[2]",
+      "hypoidMesh.flange_2.station.r_0[3]",
+      "hypoidMesh.tau_1",
+      "hypoidMesh.tau_2",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-09,
+      "rtol": 1e-09,
+      "cpu_time": 0.09571095800492913,
+      "steps": 581,
+      "rhs_evaluations": 650,
+      "jacobian_evaluations": 13,
+      "time_events": 3,
+      "error_test_failures": 11,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-port-1223'",
+    "tool": "impact",
+    "units": {
+      "hypoidMesh.tau_1": "N.m",
+      "hypoidMesh.tau_2": "N.m",
+      "hypoidMesh.F_a1": "N",
+      "hypoidMesh.F_r1": "N",
+      "hypoidMesh.F_a2": "N",
+      "hypoidMesh.F_r2": "N",
+      "hypoidMesh.flange_2.station.r_0[1]": "m",
+      "hypoidMesh.flange_2.station.r_0[2]": "m",
+      "hypoidMesh.flange_2.station.r_0[3]": "m"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 15476,
+    "record": {
+      "schema": 1,
+      "record_id": "bd1ffaf7237b5f886a3d5d4e980077ad66a42941a097e79d229860e1a73876ad",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T18:44:15",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "b442ec219c96a1ede085e45cd4affb22",
+        "impact_fmu_id": "rotordynamics_examples_gearvisualization_hypoid3d_20261223_184408_e78c859",
+        "model_description_sha256": "c67a1d4ec1a001c8f97bd3d77536f286cf2e389af20cc42ce1fdeb8a963e7f29"
+      },
+      "experiment": {
+        "case_entry_sha256": "ad2bd6a76b8ef3b5e5366d9f2ab53f5ee6200eb0710bff91e88bc60907ca7cad",
+        "descriptor": "impact workspace 'rd-port-1223'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "rotordynamics_examples_gearvisualization_hypoid3d_20261223_184407_6e2d57d",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-port-1223",
+        "definition_sha256": "adc33984bb7d8b4cd8e4bbeb1f917115cd9685f9efa6c52000f04dabadd98949"
+      },
+      "model": {
+        "class": "RotorDynamics.Examples.GearVisualization.Hypoid3D",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 15476,
+        "file": "Hypoid3D.npz",
+        "format": "npz",
+        "sha256": "54b8ec7558c6e40560e8c986b12926ecb49dd8f2f7a8c2562161aa69c34e377f"
+      },
+      "run": {
+        "utc": "2026-12-23T18:44:20+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
   },
   {
     "name": "HypoidGearMeshCheck",
@@ -10646,6 +12481,100 @@
     }
   },
   {
+    "name": "IMSBearingTestRig3D",
+    "model": "RotorDynamics.Examples.ShaftLineVisualization.IMSBearingTestRig3D",
+    "variables": [
+      "bearing1.T_imp",
+      "bearing1.f_imp",
+      "rHousing1.r_out[1]",
+      "rHousing1.r_out[2]",
+      "rHousing2.r_out[1]",
+      "rHousing2.r_out[2]",
+      "shaft4.flange_b.station.r_0[1]",
+      "shaft4.flange_b.station.r_0[2]",
+      "shaft4.flange_b.station.r_0[3]",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "SPARSE",
+      "rtol": 1e-09,
+      "cpu_time": 2.7163605990062933,
+      "steps": 26139,
+      "rhs_evaluations": 28281,
+      "jacobian_evaluations": 446,
+      "time_events": 11,
+      "error_test_failures": 82,
+      "convergence_failures": 0,
+      "state_events": 11,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-port-1223'",
+    "tool": "impact",
+    "units": {
+      "shaft4.flange_b.station.r_0[1]": "m",
+      "shaft4.flange_b.station.r_0[2]": "m",
+      "shaft4.flange_b.station.r_0[3]": "m",
+      "rHousing1.r_out[1]": "m",
+      "rHousing1.r_out[2]": "m",
+      "rHousing2.r_out[1]": "m",
+      "rHousing2.r_out[2]": "m",
+      "bearing1.f_imp": "Hz",
+      "bearing1.T_imp": "s"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 20987,
+    "record": {
+      "schema": 1,
+      "record_id": "9fa85c137aa6129ca6936498d43ea59833fe05d29631a82a578bdeecd5a40b85",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T18:48:53",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "f7e1a126362fbcad87b191743ee3189b",
+        "impact_fmu_id": "_amples_shaftlinevisualization_imsbearingtestrig3d_20261223_184836_bb7ce9a",
+        "model_description_sha256": "6e2034fbdf95c4edeae25995e91f9d962f6af6603f81ff6d9e17f47daf379e94"
+      },
+      "experiment": {
+        "case_entry_sha256": "8699a68aaa883f528a0475d6f223f9a2a4c13dd2816dd5b1f91b6ddc27d5b2b0",
+        "descriptor": "impact workspace 'rd-port-1223'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_amples_shaftlinevisualization_imsbearingtestrig3d_20261223_184836_b475453",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-port-1223",
+        "definition_sha256": "63fb0862e4e455a257279e3d397521362347a5d59d3c3ec66469f15e774495ec"
+      },
+      "model": {
+        "class": "RotorDynamics.Examples.ShaftLineVisualization.IMSBearingTestRig3D",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 20987,
+        "file": "IMSBearingTestRig3D.npz",
+        "format": "npz",
+        "sha256": "787ad988ca15c5087da0c2969f4a2b259b7b6dd3cdb62b55d62762d7d25c4e7a"
+      },
+      "run": {
+        "utc": "2026-12-23T18:49:01+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
     "name": "InertialFlexibleShaftCheck",
     "model": "RotorDynamics.TestModels.InertialFlexibleShaftCheck",
     "variables": [
@@ -10916,6 +12845,97 @@
         "modcheck": {
           "api": 1,
           "commit": "91b36a6783fdf02d2ec0f56c2d7eb81d949925c4",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "IshibashiRotorKit3D",
+    "model": "RotorDynamics.Examples.ShaftLineVisualization.IshibashiRotorKit3D",
+    "variables": [
+      "rRotor.r_out[1]",
+      "rRotor.r_out[2]",
+      "rotor.flange_a.r[1]",
+      "rotor.flange_a.r[2]",
+      "rotor.flange_a.station.r_0[1]",
+      "rotor.flange_a.station.r_0[2]",
+      "rotor.flange_a.station.r_0[3]",
+      "time",
+      "wRotor.w"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "rtol": 1e-09,
+      "cpu_time": 0.4868872810038738,
+      "steps": 4601,
+      "rhs_evaluations": 5052,
+      "jacobian_evaluations": 77,
+      "time_events": 1,
+      "error_test_failures": 55,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-port-1223'",
+    "tool": "impact",
+    "units": {
+      "rotor.flange_a.station.r_0[1]": "m",
+      "rotor.flange_a.station.r_0[2]": "m",
+      "rotor.flange_a.station.r_0[3]": "m",
+      "rRotor.r_out[1]": "m",
+      "rotor.flange_a.r[1]": "m",
+      "rRotor.r_out[2]": "m",
+      "rotor.flange_a.r[2]": "m",
+      "wRotor.w": "rad/s"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 53932,
+    "record": {
+      "schema": 1,
+      "record_id": "138125fc89f2e532cef7d3ecde76888480da2b8d7f77304cb752b24ebe2f7a7a",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T18:49:12",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "667ec0a5c6808d74d211be5b39d3bdc2",
+        "impact_fmu_id": "_amples_shaftlinevisualization_ishibashirotorkit3d_20261223_184901_8d33746",
+        "model_description_sha256": "8b159d4e9ca9972d2b971676f0ba223c0dd694322390be70a3cd74a03309961e"
+      },
+      "experiment": {
+        "case_entry_sha256": "966c6859a4b1bca6e7683c0c5679bdeb84a03db21e80e7dfe7bbae3f1eabc72d",
+        "descriptor": "impact workspace 'rd-port-1223'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_amples_shaftlinevisualization_ishibashirotorkit3d_20261223_184901_f3d7a88",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-port-1223",
+        "definition_sha256": "0701c709f927b5f4adb38abf923e1c4e5b923495bbd29c7e42ac8fa701b556c3"
+      },
+      "model": {
+        "class": "RotorDynamics.Examples.ShaftLineVisualization.IshibashiRotorKit3D",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 53932,
+        "file": "IshibashiRotorKit3D.npz",
+        "format": "npz",
+        "sha256": "0b853495a361201ff684b1ebe207b500da46dd5cd2c4ee5a709d8c6e309b526a"
+      },
+      "run": {
+        "utc": "2026-12-23T18:49:22+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
           "dirty": false
         }
       }
@@ -14207,6 +16227,92 @@
     }
   },
   {
+    "name": "PlanetaryGearbox3D",
+    "model": "RotorDynamics.Examples.GearVisualization.PlanetaryGearbox3D",
+    "variables": [
+      "F_sp_mean",
+      "gearbox.carrier.omega",
+      "gearbox.flange_ring.station.r_0[1]",
+      "gearbox.flange_ring.station.r_0[2]",
+      "gearbox.flange_ring.station.r_0[3]",
+      "gearbox.sun.omega",
+      "tau_out",
+      "time"
+    ],
+    "metrics": {
+      "solver": "Radau5(explicit)",
+      "rtol": 1e-09,
+      "cpu_time": 49.911692127992865,
+      "steps": 16864,
+      "rhs_evaluations": 128353,
+      "jacobian_evaluations": 6184,
+      "time_events": 3,
+      "error_test_failures": 343,
+      "state_events": 92,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-port-1223'",
+    "tool": "impact",
+    "units": {
+      "gearbox.carrier.omega": "rad/s",
+      "gearbox.flange_ring.station.r_0[1]": "m",
+      "gearbox.flange_ring.station.r_0[2]": "m",
+      "gearbox.flange_ring.station.r_0[3]": "m",
+      "gearbox.sun.omega": "rad/s",
+      "F_sp_mean": "N",
+      "tau_out": "N.m"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 34245,
+    "record": {
+      "schema": 1,
+      "record_id": "189aa947050a5c22282976b7c193008691027a2a7661f1d309b927d2bae34fc8",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T18:44:55",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "c30b050d6a239f00914acb8ca05ec2a1",
+        "impact_fmu_id": "_ics_examples_gearvisualization_planetarygearbox3d_20261223_184421_7922f11",
+        "model_description_sha256": "5b576e055b924e43bc001f9111a20c187f5b067f0975add65198ca80a478cd9b"
+      },
+      "experiment": {
+        "case_entry_sha256": "92565a48964cca480f1918ded0c3cb1a389fb09fefdb159e0e6153af85ee73f5",
+        "descriptor": "impact workspace 'rd-port-1223'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_ics_examples_gearvisualization_planetarygearbox3d_20261223_184421_301ea17",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-port-1223",
+        "definition_sha256": "bb8d7c27984f103e153b63d074f0ecb5bdb8eeab9db758dc542042e37ac79d7e"
+      },
+      "model": {
+        "class": "RotorDynamics.Examples.GearVisualization.PlanetaryGearbox3D",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 34245,
+        "file": "PlanetaryGearbox3D.npz",
+        "format": "npz",
+        "sha256": "73882f9d4afc4259130e920de5370c1e0fa6fcb1f71cc02413d5c05539eab94f"
+      },
+      "run": {
+        "utc": "2026-12-23T18:46:00+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
     "name": "PlanetaryGearboxDemo",
     "model": "RotorDynamics.Examples.PlanetaryGearboxDemo",
     "variables": [
@@ -14552,6 +16658,187 @@
     }
   },
   {
+    "name": "PlanetaryHelicalThrustCancellationCheck",
+    "model": "RotorDynamics.TestModels.PlanetaryHelicalThrustCancellationCheck",
+    "variables": [
+      "meshRP.F_ax1",
+      "meshRP.F_loa",
+      "meshSP.F_ax1",
+      "meshSP.F_loa",
+      "planet.omega",
+      "ringBearing.F_za",
+      "sun.omega",
+      "sunBearing.F_za",
+      "thrustRatio",
+      "time"
+    ],
+    "metrics": {
+      "solver": "Radau5(explicit)",
+      "rtol": 1e-09,
+      "cpu_time": 3.2380308210122166,
+      "steps": 7282,
+      "rhs_evaluations": 52916,
+      "jacobian_evaluations": 4156,
+      "time_events": 3,
+      "error_test_failures": 117,
+      "state_events": 6,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-port-1223'",
+    "tool": "impact",
+    "units": {
+      "planet.omega": "rad/s",
+      "sun.omega": "rad/s",
+      "meshSP.F_loa": "N",
+      "meshSP.F_ax1": "N",
+      "meshRP.F_loa": "N",
+      "meshRP.F_ax1": "N",
+      "sunBearing.F_za": "N",
+      "ringBearing.F_za": "N"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 363421,
+    "record": {
+      "schema": 1,
+      "record_id": "115e184f0413bdc9d8927e716994b5cdc0e915bef6769e1a03103fd4cfdf2ee4",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T18:29:41",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "682083ad6aa4d2208ae3fb5deb5f801f",
+        "impact_fmu_id": "_estmodels_planetaryhelicalthrustcancellationcheck_20261223_182921_733661a",
+        "model_description_sha256": "ffe425b95af090e6f4bdb902c52146f942c6631f3ce0a4af4da8dba537ca5448"
+      },
+      "experiment": {
+        "case_entry_sha256": "d1b9eeb0e534276b3d31a8a4ca79195cf6698116a9759b9d9ecb55e2d54b4e3c",
+        "descriptor": "impact workspace 'rd-port-1223'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_estmodels_planetaryhelicalthrustcancellationcheck_20261223_182921_c2d5aa0",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-port-1223",
+        "definition_sha256": "6404290cc45d9e7adee2e461a6aa652abd9da6f52b6b1ad777574b51d3b4658e"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.PlanetaryHelicalThrustCancellationCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 363421,
+        "file": "PlanetaryHelicalThrustCancellationCheck.npz",
+        "format": "npz",
+        "sha256": "28362b34fe6aeb6dc52214392a9126a3949165155f61dfe46e6b619d11a21b07"
+      },
+      "run": {
+        "utc": "2026-12-23T18:29:57+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "PlanetaryHelicalThrustCheck",
+    "model": "RotorDynamics.TestModels.PlanetaryHelicalThrustCheck",
+    "variables": [
+      "F_ax_sp_mean",
+      "F_ax_sp_t",
+      "F_pbA_total",
+      "F_ringBearing",
+      "F_sp_mean",
+      "F_sp_t",
+      "F_sunBearing",
+      "M_pbA_tilt[1]",
+      "M_pbA_tilt[2]",
+      "omega_c_t",
+      "time"
+    ],
+    "metrics": {
+      "solver": "Radau5(explicit)",
+      "rtol": 1e-09,
+      "cpu_time": 9.113445836992469,
+      "steps": 8635,
+      "rhs_evaluations": 67437,
+      "jacobian_evaluations": 4408,
+      "time_events": 1,
+      "error_test_failures": 146,
+      "state_events": 82,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-port-1223'",
+    "tool": "impact",
+    "units": {
+      "omega_c_t": "rad/s",
+      "F_sp_t": "N",
+      "F_ax_sp_t": "N",
+      "F_sp_mean": "N",
+      "F_ax_sp_mean": "N",
+      "F_pbA_total": "N",
+      "F_sunBearing": "N",
+      "F_ringBearing": "N",
+      "M_pbA_tilt[1]": "N.m",
+      "M_pbA_tilt[2]": "N.m"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 249201,
+    "record": {
+      "schema": 1,
+      "record_id": "32b6af43f5d1942e90c5d3b102a57677f42a8408c6ec0b5506956c591627f50a",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T18:28:59",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "b897381e66c81f17488117670ac14036",
+        "impact_fmu_id": "_ordynamics_testmodels_planetaryhelicalthrustcheck_20261223_182834_b0d8cdf",
+        "model_description_sha256": "0e4c73dccc156c37bd0607c414748c8007b422b3209a5ff8ea29a9b1fa6ed437"
+      },
+      "experiment": {
+        "case_entry_sha256": "866f2d79aab87115d40e05f0814141eeb54eb38f4b3126c6ab057ac005c9c1bc",
+        "descriptor": "impact workspace 'rd-port-1223'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_ordynamics_testmodels_planetaryhelicalthrustcheck_20261223_182834_c6e6a3e",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-port-1223",
+        "definition_sha256": "99a879b3232fc496d013b3db7a58abc910d63b157f2afbaff7825857f83e3bd9"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.PlanetaryHelicalThrustCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 249201,
+        "file": "PlanetaryHelicalThrustCheck.npz",
+        "format": "npz",
+        "sha256": "6b986faa575d1c6a0cfa58b0aa098c438c71d47cd5cb1274e175581bf901de87"
+      },
+      "run": {
+        "utc": "2026-12-23T18:29:21+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
     "name": "PlanetaryMeshPhasingCheck",
     "model": "RotorDynamics.TestModels.PlanetaryMeshPhasingCheck",
     "variables": [
@@ -14874,6 +17161,8 @@
       "delta_sp_t",
       "err_omega_p",
       "f_mesh_t",
+      "gearbox.carrier.omega",
+      "gearbox.sun.omega",
       "k_rp",
       "k_sp",
       "loadShareSpread",
@@ -14900,7 +17189,7 @@
       "nonlinear_solver": "Newton",
       "linear_solver_type": "DENSE",
       "rtol": 1e-09,
-      "cpu_time": 2.499987299001077,
+      "cpu_time": 2.4713621239934582,
       "steps": 17316,
       "rhs_evaluations": 20533,
       "jacobian_evaluations": 401,
@@ -14910,7 +17199,7 @@
       "state_events": 119,
       "kind": "dynamic"
     },
-    "descriptor": "impact workspace 'rd-xtool-dymola'",
+    "descriptor": "impact workspace 'rd-port-1223'",
     "tool": "impact",
     "units": {
       "m_n": "m",
@@ -14932,6 +17221,8 @@
       "tau_ring_t": "N.m",
       "delta_sp_t": "m",
       "delta_rp_t": "m",
+      "gearbox.carrier.omega": "rad/s",
+      "gearbox.sun.omega": "rad/s",
       "F_sp_max": "N",
       "F_sp_min": "N",
       "F_sp_mean": "N",
@@ -14941,28 +17232,28 @@
       "phi_n": "deg"
     },
     "format": "npz",
-    "bytes": 125046,
+    "bytes": 151520,
     "record": {
       "schema": 1,
-      "record_id": "254ee72e1ef8404b3c30ffe0f5d13f677870ee7f01b399f76354e1e2d268f98b",
+      "record_id": "aeeedb7491ec4b0b576686f40029d0aad113b95dbf0a0c1183397e052e59febf",
       "executable": {
         "fmi_version": "2.0",
-        "generation_date": "2026-12-18T02:14:35",
+        "generation_date": "2026-12-23T18:51:30",
         "generation_tool": "Optimica Compiler Toolkit",
-        "guid": "f7dc757943ff56bfd7ea6f4e8a8861d8",
-        "impact_fmu_id": "rotordynamics_testmodels_planetaryratiocheck_20261218_021410_67a3e80",
-        "model_description_sha256": "f1bd17e50fffce7f6d17338377084775b24451836878f34391624a49e1f1cb89"
+        "guid": "25bc2f907dd11db292ee85dba06cd685",
+        "impact_fmu_id": "rotordynamics_testmodels_planetaryratiocheck_20261223_185104_9d554ae",
+        "model_description_sha256": "2626d42899a0dd4c0b7930170243362ecd25ca5f1adbb9e343d37b20bfdc65ff"
       },
       "experiment": {
-        "case_entry_sha256": "d4d02e06f540e24fc23764282bf99273bdd17b5e001d189d9f9731afdad9e64a",
-        "descriptor": "impact workspace 'rd-xtool-dymola'",
+        "case_entry_sha256": "637333dae7d7f1a9fd2834f37220f0e416834e2d33c99d832586a3cd2977df0c",
+        "descriptor": "impact workspace 'rd-port-1223'",
         "engine": "impact",
         "impact_case_id": "case_1",
-        "impact_experiment_id": "rotordynamics_testmodels_planetaryratiocheck_20261218_021410_7469b70",
+        "impact_experiment_id": "rotordynamics_testmodels_planetaryratiocheck_20261223_185104_dc43d41",
         "released": true,
         "rtol_factor": 1.0,
-        "workspace": "rd-xtool-dymola",
-        "definition_sha256": "04923e0f13191812fa09cf7248827da73868021e0819e6052e20e1ffe64de283"
+        "workspace": "rd-port-1223",
+        "definition_sha256": "c8927261e1306f0efb9ed1c1bdf96c09ac9ad7e5c4c3fe72f57234e3459ac719"
       },
       "model": {
         "class": "RotorDynamics.TestModels.PlanetaryRatioCheck",
@@ -14974,16 +17265,16 @@
         ]
       },
       "result": {
-        "bytes": 125046,
+        "bytes": 151520,
         "file": "PlanetaryRatioCheck.npz",
         "format": "npz",
-        "sha256": "8ada1af500c730e24200031b0b58a70a0c25ffc37cd820fa47aceae39d687170"
+        "sha256": "6d13bcffa53f9e02bbdb7e7fce3ab165539a15410444c956a46e8c4da522286c"
       },
       "run": {
-        "utc": "2026-12-18T02:14:48+00:00",
+        "utc": "2026-12-23T18:51:48+00:00",
         "modcheck": {
           "api": 1,
-          "commit": "91b36a6783fdf02d2ec0f56c2d7eb81d949925c4",
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
           "dirty": false
         }
       }
@@ -15725,6 +18016,94 @@
     }
   },
   {
+    "name": "RackPinion3D",
+    "model": "RotorDynamics.Examples.GearVisualization.RackPinion3D",
+    "variables": [
+      "pinion.flange_a.station.r_0[1]",
+      "pinion.flange_a.station.r_0[2]",
+      "pinion.flange_a.station.r_0[3]",
+      "pinion.omega",
+      "rackPinion.F_loa",
+      "rackPinion.v_rack",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-10,
+      "rtol": 1e-10,
+      "cpu_time": 0.1560798799910117,
+      "steps": 5421,
+      "rhs_evaluations": 6913,
+      "jacobian_evaluations": 103,
+      "time_events": 3,
+      "error_test_failures": 328,
+      "convergence_failures": 5,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-port-1223'",
+    "tool": "impact",
+    "units": {
+      "pinion.flange_a.station.r_0[1]": "m",
+      "pinion.flange_a.station.r_0[2]": "m",
+      "pinion.flange_a.station.r_0[3]": "m",
+      "pinion.omega": "rad/s",
+      "rackPinion.F_loa": "N",
+      "rackPinion.v_rack": "m/s"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 17781,
+    "record": {
+      "schema": 1,
+      "record_id": "0ed3e1fbda727e1f5ea211f66ffe488a149e9b55c9f8ad81df55856a38b2edec",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T18:46:05",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "3c76788fd22aa87520f048df7402aadc",
+        "impact_fmu_id": "_rdynamics_examples_gearvisualization_rackpinion3d_20261223_184600_3225423",
+        "model_description_sha256": "f75a3394cfad7658bd0bfb98019f91a1e1b096128f04b00cfeb0c96819d79ac0"
+      },
+      "experiment": {
+        "case_entry_sha256": "105b34d032d37a115b4f1708b142c9416a359dd5600548b8dad937bb233593e9",
+        "descriptor": "impact workspace 'rd-port-1223'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_rdynamics_examples_gearvisualization_rackpinion3d_20261223_184600_843f584",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-port-1223",
+        "definition_sha256": "ed6293382c864685eec0b6ba28aaeaec79a60758a510eeaa4bc4af1dcd210bec"
+      },
+      "model": {
+        "class": "RotorDynamics.Examples.GearVisualization.RackPinion3D",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 17781,
+        "file": "RackPinion3D.npz",
+        "format": "npz",
+        "sha256": "56889fe806d3c72a078a23b98f62142445f74b2d1a495a8bba0a780fd534013f"
+      },
+      "run": {
+        "utc": "2026-12-23T18:46:15+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
     "name": "RackPinionAxialCouplingReversalCheck",
     "model": "RotorDynamics.TestModels.RackPinionAxialCouplingReversalCheck",
     "variables": [
@@ -15809,6 +18188,102 @@
         "modcheck": {
           "api": 1,
           "commit": "91b36a6783fdf02d2ec0f56c2d7eb81d949925c4",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "RackPinionCheck",
+    "model": "RotorDynamics.TestModels.RackPinionCheck",
+    "variables": [
+      "Fax_target",
+      "Fsep_target",
+      "M2_target",
+      "pinion.omega",
+      "rackPinion.F_loa",
+      "rackPinion.F_tang",
+      "rackPinion.tau_1",
+      "rackPinion.v_rack",
+      "tau_target",
+      "time",
+      "v_target"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-10,
+      "rtol": 1e-10,
+      "cpu_time": 0.3136937079980271,
+      "steps": 5619,
+      "rhs_evaluations": 7003,
+      "jacobian_evaluations": 103,
+      "time_events": 3,
+      "error_test_failures": 275,
+      "convergence_failures": 2,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-port-1223'",
+    "tool": "impact",
+    "units": {
+      "Fax_target": "N",
+      "Fsep_target": "N",
+      "v_target": "m/s",
+      "tau_target": "N.m",
+      "M2_target": "N.m",
+      "pinion.omega": "rad/s",
+      "rackPinion.F_loa": "N",
+      "rackPinion.F_tang": "N",
+      "rackPinion.tau_1": "N.m",
+      "rackPinion.v_rack": "m/s"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 83022,
+    "record": {
+      "schema": 1,
+      "record_id": "bb6475a512057876688817fe0ade0e4a9576bb36d62615d1217445f23eb1cb50",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T18:28:20",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "d99256b455afbefe2c3f3300d22d5e91",
+        "impact_fmu_id": "rotordynamics_testmodels_rackpinioncheck_20261223_182815_636b41e",
+        "model_description_sha256": "690502108f14fe4710b168211a54349ff253a0e51ca95746b4f2de654db6f445"
+      },
+      "experiment": {
+        "case_entry_sha256": "b07eb2772cb66ed324937437f4f20112840a684d48d0cef9b544a6ef9d7d2628",
+        "descriptor": "impact workspace 'rd-port-1223'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "rotordynamics_testmodels_rackpinioncheck_20261223_182815_85bb57d",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-port-1223",
+        "definition_sha256": "07a9befbaf1b4abfddce9217ddef8ff1379ff110ace1dbcd3927ea42a36efeaa"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.RackPinionCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 83022,
+        "file": "RackPinionCheck.npz",
+        "format": "npz",
+        "sha256": "bbad90c58ca62ba4298c70aaa88e3e73e667959ee5cb28a358bb9b98e4f2bafc"
+      },
+      "run": {
+        "utc": "2026-12-23T18:28:24+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
           "dirty": false
         }
       }
@@ -16873,6 +19348,94 @@
     }
   },
   {
+    "name": "RotationalAdapterElastoBacklashDemo",
+    "model": "RotorDynamics.Examples.RotationalAdapterElastoBacklashDemo",
+    "variables": [
+      "coupling.rotational.phi_rel",
+      "coupling.rotational.tau",
+      "disc.flange_a.theta",
+      "disc.omega",
+      "t_engage",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "rtol": 1e-10,
+      "cpu_time": 0.2921012839942705,
+      "steps": 10501,
+      "rhs_evaluations": 13057,
+      "jacobian_evaluations": 205,
+      "error_test_failures": 531,
+      "convergence_failures": 0,
+      "state_events": 41,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-port-1223'",
+    "tool": "impact",
+    "units": {
+      "t_engage": "s",
+      "coupling.rotational.phi_rel": "rad",
+      "disc.flange_a.theta": "rad",
+      "coupling.rotational.tau": "N.m",
+      "disc.omega": "rad/s"
+    },
+    "display_units": {
+      "coupling.rotational.phi_rel": "deg",
+      "disc.flange_a.theta": "deg"
+    },
+    "format": "npz",
+    "bytes": 57751,
+    "record": {
+      "schema": 1,
+      "record_id": "151d89b7517703bd2f2acbe7d2a69cea3de2f5a101239002c374c5185189d685",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T18:33:06",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "26f29b3ed8c367611e51b6165495782",
+        "impact_fmu_id": "_mics_examples_rotationaladapterelastobacklashdemo_20261223_183304_6b3bda5",
+        "model_description_sha256": "b720a07362b8b8ebd6c9946edb5d14ac267ba8c0661cca44b8031f4148b08c10"
+      },
+      "experiment": {
+        "case_entry_sha256": "66a2ba0c30d53d5bf28235b73b5dada530750947b39cb08546e96a4540934b43",
+        "descriptor": "impact workspace 'rd-port-1223'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_mics_examples_rotationaladapterelastobacklashdemo_20261223_183303_5104aa4",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-port-1223",
+        "definition_sha256": "16d3f1345f0dec84ca393d715b1aecf2633966080196af66811b893d1a2e740d"
+      },
+      "model": {
+        "class": "RotorDynamics.Examples.RotationalAdapterElastoBacklashDemo",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 57751,
+        "file": "RotationalAdapterElastoBacklashDemo.npz",
+        "format": "npz",
+        "sha256": "acb96a1da5334f6ce2e61609bb0417ffdae238793ef44c7b5468a715b6dccb98"
+      },
+      "run": {
+        "utc": "2026-12-23T18:33:09+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
     "name": "RotorInitModes",
     "model": "RotorDynamics.TestModels.RotorInitModes",
     "variables": [
@@ -16882,6 +19445,210 @@
       "wSpeed.w"
     ],
     "bytes": 819
+  },
+  {
+    "name": "ShaftLinePoseCheck",
+    "model": "RotorDynamics.TestModels.ShaftLinePoseCheck",
+    "variables": [
+      "pose_bearing1_a.station.T[1,1]",
+      "pose_bearing1_a.station.T[1,2]",
+      "pose_bearing1_a.station.T[1,3]",
+      "pose_bearing1_a.station.T[2,1]",
+      "pose_bearing1_a.station.T[2,2]",
+      "pose_bearing1_a.station.T[2,3]",
+      "pose_bearing1_a.station.T[3,1]",
+      "pose_bearing1_a.station.T[3,2]",
+      "pose_bearing1_a.station.T[3,3]",
+      "pose_freeA_a.station.r_0[1]",
+      "pose_freeA_a.station.r_0[2]",
+      "pose_freeA_a.station.r_0[3]",
+      "pose_freeB_a.station.r_0[1]",
+      "pose_freeB_a.station.r_0[2]",
+      "pose_freeB_a.station.r_0[3]",
+      "pose_shaftLeft_a.station.r_0[1]",
+      "pose_shaftLeft_a.station.r_0[2]",
+      "pose_shaftLeft_a.station.r_0[3]",
+      "pose_shaftMid_a.station.r_0[1]",
+      "pose_shaftMid_a.station.r_0[2]",
+      "pose_shaftMid_a.station.r_0[3]",
+      "rotor.flange_a.theta",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "rtol": 1e-09,
+      "cpu_time": 0.05663181599811651,
+      "steps": 433,
+      "rhs_evaluations": 528,
+      "jacobian_evaluations": 8,
+      "time_events": 1,
+      "error_test_failures": 14,
+      "convergence_failures": 0,
+      "state_events": 1,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-port-1223'",
+    "tool": "impact",
+    "units": {
+      "pose_shaftMid_a.station.r_0[1]": "m",
+      "pose_shaftMid_a.station.r_0[2]": "m",
+      "pose_shaftMid_a.station.r_0[3]": "m",
+      "pose_shaftLeft_a.station.r_0[1]": "m",
+      "pose_shaftLeft_a.station.r_0[2]": "m",
+      "pose_shaftLeft_a.station.r_0[3]": "m",
+      "rotor.flange_a.theta": "rad",
+      "pose_freeA_a.station.r_0[1]": "m",
+      "pose_freeA_a.station.r_0[2]": "m",
+      "pose_freeA_a.station.r_0[3]": "m",
+      "pose_freeB_a.station.r_0[1]": "m",
+      "pose_freeB_a.station.r_0[2]": "m",
+      "pose_freeB_a.station.r_0[3]": "m"
+    },
+    "display_units": {
+      "rotor.flange_a.theta": "deg"
+    },
+    "format": "npz",
+    "bytes": 7995,
+    "record": {
+      "schema": 1,
+      "record_id": "401d76ee12818ba865eef4663345b2621f879701d5d1500b5bc2108d142c9958",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T18:32:35",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "e30fd00b9a94cdd1a4274885cb958782",
+        "impact_fmu_id": "rotordynamics_testmodels_shaftlineposecheck_20261223_183228_bd1f4a9",
+        "model_description_sha256": "20994519fa6ed598e777359ef2154b97b72b13a5d6c7f36a73ac3594248ffabc"
+      },
+      "experiment": {
+        "case_entry_sha256": "a716b32ea1da8a33d88ecec1e0e3ad299a8bdb8e6506e504f4c00ab3307de4fd",
+        "descriptor": "impact workspace 'rd-port-1223'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "rotordynamics_testmodels_shaftlineposecheck_20261223_183228_2d053e3",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-port-1223",
+        "definition_sha256": "c0503309078ce20a66dbe8f3696390c52e90d8edcdafb17c5d397129ed6ae78b"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.ShaftLinePoseCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 7995,
+        "file": "ShaftLinePoseCheck.npz",
+        "format": "npz",
+        "sha256": "04506758dc9a3fb5f95b6a160635d1f1f5ef90447363573684893a932449bbda"
+      },
+      "run": {
+        "utc": "2026-12-23T18:32:42+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "SpiralBevelDrive3D",
+    "model": "RotorDynamics.Examples.GearVisualization.SpiralBevelDrive3D",
+    "variables": [
+      "bevelMesh.F_a1",
+      "bevelMesh.F_a2",
+      "bevelMesh.F_tang",
+      "gear1.omega",
+      "gear2.flange_a.station.r_0[1]",
+      "gear2.flange_a.station.r_0[2]",
+      "gear2.flange_a.station.r_0[3]",
+      "gear2.omega",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "rtol": 1e-10,
+      "cpu_time": 0.2777428840054199,
+      "steps": 3460,
+      "rhs_evaluations": 3852,
+      "jacobian_evaluations": 62,
+      "time_events": 3,
+      "error_test_failures": 45,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-port-1223'",
+    "tool": "impact",
+    "units": {
+      "gear1.omega": "rad/s",
+      "gear2.flange_a.station.r_0[1]": "m",
+      "gear2.flange_a.station.r_0[2]": "m",
+      "gear2.flange_a.station.r_0[3]": "m",
+      "bevelMesh.F_tang": "N",
+      "bevelMesh.F_a1": "N",
+      "bevelMesh.F_a2": "N",
+      "gear2.omega": "rad/s"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 24349,
+    "record": {
+      "schema": 1,
+      "record_id": "e597ae796c6988ec58ff8922c1bd3b26ef4c64d3549a4f91889b38a599f0d219",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T18:46:24",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "23daa3420034322cbe91f4d58f0dd9ae",
+        "impact_fmu_id": "_ics_examples_gearvisualization_spiralbeveldrive3d_20261223_184616_9162db6",
+        "model_description_sha256": "5bf642ec8d6d5c186c34d6431ecd954dba8ceda961f8b9d7fba04fee21c8d681"
+      },
+      "experiment": {
+        "case_entry_sha256": "84a2f939dbf12af8621a43460ee322830fdf7d8818c83be9c5b6343a8aa08d22",
+        "descriptor": "impact workspace 'rd-port-1223'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_ics_examples_gearvisualization_spiralbeveldrive3d_20261223_184615_fe025ca",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-port-1223",
+        "definition_sha256": "33bb23cc9c7237b5973236a9a3eeca6789f12142a7f5645329a20f1170b97db8"
+      },
+      "model": {
+        "class": "RotorDynamics.Examples.GearVisualization.SpiralBevelDrive3D",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 24349,
+        "file": "SpiralBevelDrive3D.npz",
+        "format": "npz",
+        "sha256": "1c1ef89afa7f84fc10358d62c206de6a2b5b1035114e88c76bf40629b6b0a16e"
+      },
+      "run": {
+        "utc": "2026-12-23T18:46:35+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
   },
   {
     "name": "SpiralBevelDriveDemo",
@@ -17321,6 +20088,105 @@
     }
   },
   {
+    "name": "TorqueSourceFaultedBearingInitCheck",
+    "model": "RotorDynamics.TestModels.TorqueSourceFaultedBearingInitCheck",
+    "variables": [
+      "bearing.F_imp[1]",
+      "bearing.F_imp[2]",
+      "bearing.F_n",
+      "bearing.F_sd[1]",
+      "bearing.F_sd[2]",
+      "bearing.contact",
+      "bearing.f_imp",
+      "disc.omega",
+      "support.flange.r[1]",
+      "support.flange.r[2]",
+      "time",
+      "torsionShaft.theta_rel"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "rtol": 1e-09,
+      "cpu_time": 0.9160128650109982,
+      "steps": 8534,
+      "rhs_evaluations": 9686,
+      "jacobian_evaluations": 160,
+      "time_events": 15,
+      "error_test_failures": 151,
+      "convergence_failures": 0,
+      "state_events": 15,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-port-1223'",
+    "tool": "impact",
+    "units": {
+      "disc.omega": "rad/s",
+      "torsionShaft.theta_rel": "rad",
+      "support.flange.r[1]": "m",
+      "support.flange.r[2]": "m",
+      "bearing.F_sd[1]": "N",
+      "bearing.F_sd[2]": "N",
+      "bearing.F_imp[1]": "N",
+      "bearing.F_imp[2]": "N",
+      "bearing.f_imp": "Hz",
+      "bearing.F_n": "N"
+    },
+    "display_units": {
+      "torsionShaft.theta_rel": "deg"
+    },
+    "format": "npz",
+    "bytes": 322866,
+    "record": {
+      "schema": 1,
+      "record_id": "7394c1b854343df49b9a5e020b3601e3e0a6c2cb92e0d04ab6396b947d7c6f99",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T18:30:01",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "e0cbbedf2451714ee3fa7bde4fea66a7",
+        "impact_fmu_id": "_cs_testmodels_torquesourcefaultedbearinginitcheck_20261223_182958_4c505fc",
+        "model_description_sha256": "f1591f90cd3925a996c31a667ff625218e1b882353eef453a9a97a737fbc16cd"
+      },
+      "experiment": {
+        "case_entry_sha256": "ca2d71ac04e14ebe3154d7616672bdeb4b465fd2625cc44a1c5743029d045d25",
+        "descriptor": "impact workspace 'rd-port-1223'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_cs_testmodels_torquesourcefaultedbearinginitcheck_20261223_182958_d8d4840",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-port-1223",
+        "definition_sha256": "dcf2581ad57aa2ce4718dadd264f43d9180c0610d69d04df44f23237d82ba49e"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.TorqueSourceFaultedBearingInitCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 322866,
+        "file": "TorqueSourceFaultedBearingInitCheck.npz",
+        "format": "npz",
+        "sha256": "c745bb7f3dc61a3ac813f70f9b425211a5977d2d7605019a9cd89a5b77f3d3c3"
+      },
+      "run": {
+        "utc": "2026-12-23T18:30:06+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
     "name": "TorqueSourceLargeTwistInitCheck",
     "model": "RotorDynamics.TestModels.TorqueSourceLargeTwistInitCheck",
     "variables": [
@@ -17645,6 +20511,98 @@
     "bytes": 8422
   },
   {
+    "name": "TwoStageGearbox3D",
+    "model": "RotorDynamics.Examples.GearVisualization.TwoStageGearbox3D",
+    "variables": [
+      "gear1.omega",
+      "gear2.omega",
+      "gear4.flange_a.station.r_0[1]",
+      "gear4.flange_a.station.r_0[2]",
+      "gear4.flange_a.station.r_0[3]",
+      "gear4.omega",
+      "mesh1.F_loa",
+      "mesh2.F_loa",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "rtol": 1e-09,
+      "cpu_time": 1.963594375003595,
+      "steps": 13737,
+      "rhs_evaluations": 15690,
+      "jacobian_evaluations": 242,
+      "time_events": 3,
+      "error_test_failures": 273,
+      "convergence_failures": 2,
+      "state_events": 10,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-port-1223'",
+    "tool": "impact",
+    "units": {
+      "gear2.omega": "rad/s",
+      "gear4.omega": "rad/s",
+      "gear1.omega": "rad/s",
+      "mesh1.F_loa": "N",
+      "mesh2.F_loa": "N",
+      "gear4.flange_a.station.r_0[1]": "m",
+      "gear4.flange_a.station.r_0[2]": "m",
+      "gear4.flange_a.station.r_0[3]": "m"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 80351,
+    "record": {
+      "schema": 1,
+      "record_id": "20098131506381b3147b2bd19504e46822c6aa27bbcab4fccf856d1d83176547",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T18:47:23",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "76657dc745ae4a0f9bca0530dd2e341a",
+        "impact_fmu_id": "_mics_examples_gearvisualization_twostagegearbox3d_20261223_184636_7b77c3c",
+        "model_description_sha256": "5c003a1b6b7f81246b904ff51800b6c07b8ab0101550d283d2de72c48d7c3351"
+      },
+      "experiment": {
+        "case_entry_sha256": "08703c0cbe08a4ef74774382e697ccb9ca5f900cc7c91ac4f15218c1311657cc",
+        "descriptor": "impact workspace 'rd-port-1223'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_mics_examples_gearvisualization_twostagegearbox3d_20261223_184636_31eb293",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-port-1223",
+        "definition_sha256": "413bf10d2513b516084bc74bd48afc0188a6c0ab4f1a3a49913e7ae3bdc251e7"
+      },
+      "model": {
+        "class": "RotorDynamics.Examples.GearVisualization.TwoStageGearbox3D",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 80351,
+        "file": "TwoStageGearbox3D.npz",
+        "format": "npz",
+        "sha256": "c03afe59f10b1ef3c9c344c06ad3f36ed10424427af261b7d8957972d4cea7ee"
+      },
+      "run": {
+        "utc": "2026-12-23T18:47:39+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
     "name": "TwoStageGearboxDemo",
     "model": "RotorDynamics.Examples.TwoStageGearboxDemo",
     "variables": [
@@ -17967,6 +20925,268 @@
     }
   },
   {
+    "name": "Worm3D",
+    "model": "RotorDynamics.Examples.GearVisualization.Worm3D",
+    "variables": [
+      "time",
+      "wheel.flange_a.station.r_0[1]",
+      "wheel.flange_a.station.r_0[2]",
+      "wheel.flange_a.station.r_0[3]",
+      "wheel.omega",
+      "worm.omega",
+      "wormMesh.tau_1",
+      "wormMesh.tau_2"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-10,
+      "rtol": 1e-10,
+      "cpu_time": 0.10020606699981727,
+      "steps": 1067,
+      "rhs_evaluations": 1131,
+      "jacobian_evaluations": 21,
+      "time_events": 3,
+      "error_test_failures": 11,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-port-1223'",
+    "tool": "impact",
+    "units": {
+      "worm.omega": "rad/s",
+      "wormMesh.tau_1": "N.m",
+      "wormMesh.tau_2": "N.m",
+      "wheel.omega": "rad/s",
+      "wheel.flange_a.station.r_0[1]": "m",
+      "wheel.flange_a.station.r_0[2]": "m",
+      "wheel.flange_a.station.r_0[3]": "m"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 19107,
+    "record": {
+      "schema": 1,
+      "record_id": "dbbf0b13b8ff1f5f419d735cce9349f19aa03fbc6a526d2da825ebab45e8ae0d",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T18:47:49",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "ed2b7c5f56e8c99301672c78d4694d19",
+        "impact_fmu_id": "rotordynamics_examples_gearvisualization_worm3d_20261223_184739_113fdca",
+        "model_description_sha256": "acda2aa2a322c9ab60ebcb2560fa89114300a01082f15e46c8bd46bfe22b72de"
+      },
+      "experiment": {
+        "case_entry_sha256": "c0fe20623c5ceb5c4f48c191162ab66d81c0271fa03913a09c863c006df22aac",
+        "descriptor": "impact workspace 'rd-port-1223'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "rotordynamics_examples_gearvisualization_worm3d_20261223_184739_d1af13a",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-port-1223",
+        "definition_sha256": "1118dc1194b2c508ad192fe611966dab20acd91067d138ee861c0a4a5b438f3b"
+      },
+      "model": {
+        "class": "RotorDynamics.Examples.GearVisualization.Worm3D",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 19107,
+        "file": "Worm3D.npz",
+        "format": "npz",
+        "sha256": "3eca23a1959712f836439074b4f6345630250590bd518ccacaba37888e04cf1a"
+      },
+      "run": {
+        "utc": "2026-12-23T18:47:54+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "WormMeshCheck",
+    "model": "RotorDynamics.TestModels.WormMeshCheck",
+    "variables": [
+      "P_ports",
+      "etaI_src",
+      "etaR_src",
+      "gamma_lock_src",
+      "lock_margin",
+      "time",
+      "wheel.omega",
+      "worm.omega",
+      "wormMesh.lossPower",
+      "wormMesh.tau_1",
+      "wormMesh.tau_2"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-10,
+      "rtol": 1e-10,
+      "cpu_time": 0.18365687401092146,
+      "steps": 2031,
+      "rhs_evaluations": 2068,
+      "jacobian_evaluations": 35,
+      "time_events": 3,
+      "error_test_failures": 4,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-port-1223'",
+    "tool": "impact",
+    "units": {
+      "gamma_lock_src": "rad",
+      "worm.omega": "rad/s",
+      "wormMesh.tau_1": "N.m",
+      "wormMesh.tau_2": "N.m",
+      "wormMesh.lossPower": "W",
+      "wheel.omega": "rad/s",
+      "P_ports": "W"
+    },
+    "display_units": {
+      "gamma_lock_src": "deg"
+    },
+    "format": "npz",
+    "bytes": 50541,
+    "record": {
+      "schema": 1,
+      "record_id": "544bda3555a6a44912c093b48e099ec391c8f5451909a69219b180be6fffa172",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T18:28:29",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "451840c06797bc84362563bf389a7713",
+        "impact_fmu_id": "rotordynamics_testmodels_wormmeshcheck_20261223_182825_3d3e8cd",
+        "model_description_sha256": "969e22954b8379ffbe8533cce3c5c42f39139fff0baba2f991020eff79f73d35"
+      },
+      "experiment": {
+        "case_entry_sha256": "644f5888c161109ab89eb3327b1264d0365a304bf7ae6ae7ad6a40934b8c58f2",
+        "descriptor": "impact workspace 'rd-port-1223'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "rotordynamics_testmodels_wormmeshcheck_20261223_182825_d867106",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-port-1223",
+        "definition_sha256": "db2f59834b95291cd72bc587f5ced1f74294fe26f9b9e6885ec6f8bbf064b950"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.WormMeshCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 50541,
+        "file": "WormMeshCheck.npz",
+        "format": "npz",
+        "sha256": "f8d2dcb57af7d8d63824bce5aea1ece486eeb777b6e2014ec89cf6270c307a5f"
+      },
+      "run": {
+        "utc": "2026-12-23T18:28:33+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "WormPoseCheck",
+    "model": "RotorDynamics.TestModels.WormPoseCheck",
+    "variables": [
+      "e_worm[1]",
+      "e_worm[2]",
+      "e_worm[3]",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "cpu_time": 0.0003869829961331561,
+      "steps": 4,
+      "rhs_evaluations": 8,
+      "jacobian_evaluations": 1,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-port-1223'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 800,
+    "record": {
+      "schema": 1,
+      "record_id": "a51c21fb69cb5b472a2a59383578d9aa1ff78499eafa5dffc9c36a800479662b",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T18:31:38",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "9b94fe3f2200622965c8639e4feb71b7",
+        "impact_fmu_id": "rotordynamics_testmodels_wormposecheck_20261223_183133_4695051",
+        "model_description_sha256": "7b7717b9f17f1d83ae815829b2c1e47b5af9a095aeba1e4bb3a8c21171aec198"
+      },
+      "experiment": {
+        "case_entry_sha256": "31e1bace8b64a5eab06045f6c6d404fbc86000864952f5f4bbd46578ea84877d",
+        "descriptor": "impact workspace 'rd-port-1223'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "rotordynamics_testmodels_wormposecheck_20261223_183133_830547e",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-port-1223",
+        "definition_sha256": "db3c64eec01c827743d49cc971f0ad705292609feec328be1a2679d8e57e5ced"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.WormPoseCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 800,
+        "file": "WormPoseCheck.npz",
+        "format": "npz",
+        "sha256": "d970b1d75347cc65ff3f7dc72e74b066667984b63927cd2f1f8bc6ca16290961"
+      },
+      "run": {
+        "utc": "2026-12-23T18:31:41+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
     "name": "WormSelfLockingCreepCheck",
     "model": "RotorDynamics.TestModels.WormSelfLockingCreepCheck",
     "variables": [
@@ -18048,6 +21268,98 @@
         "modcheck": {
           "api": 1,
           "commit": "91b36a6783fdf02d2ec0f56c2d7eb81d949925c4",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "WormWheel57Teeth",
+    "model": "RotorDynamics.Examples.GearVisualization.WormWheel57Teeth",
+    "variables": [
+      "time",
+      "wheel.D",
+      "wheel.flange_a.station.r_0[1]",
+      "wheel.flange_a.station.r_0[2]",
+      "wheel.flange_a.station.r_0[3]",
+      "wheel.omega",
+      "worm.omega",
+      "wormMesh.tau_1",
+      "wormMesh.tau_2"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-10,
+      "rtol": 1e-10,
+      "cpu_time": 0.21359609998762608,
+      "steps": 1057,
+      "rhs_evaluations": 1106,
+      "jacobian_evaluations": 21,
+      "time_events": 3,
+      "error_test_failures": 6,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-port-1223'",
+    "tool": "impact",
+    "units": {
+      "wheel.D": "m",
+      "worm.omega": "rad/s",
+      "wormMesh.tau_1": "N.m",
+      "wormMesh.tau_2": "N.m",
+      "wheel.omega": "rad/s",
+      "wheel.flange_a.station.r_0[1]": "m",
+      "wheel.flange_a.station.r_0[2]": "m",
+      "wheel.flange_a.station.r_0[3]": "m"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 19298,
+    "record": {
+      "schema": 1,
+      "record_id": "78c26a94e030dcea8e625deb6efe8d2a6835cbcf344b41a7135a8d58f9896210",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T18:48:00",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "b25e504b215a3d300ee6e2e7906d2b0e",
+        "impact_fmu_id": "_amics_examples_gearvisualization_wormwheel57teeth_20261223_184754_900c07f",
+        "model_description_sha256": "61b0a35a7303897df750048aafa3a045d4654d066df18c7f9c36ffc9353a27ec"
+      },
+      "experiment": {
+        "case_entry_sha256": "836d7894c88d327ebca679d59327873887bffac808e582225c18c069f63b2ee8",
+        "descriptor": "impact workspace 'rd-port-1223'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_amics_examples_gearvisualization_wormwheel57teeth_20261223_184754_e6bd6a5",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-port-1223",
+        "definition_sha256": "33d18fd88fbb986aa5ba103280decaae32936cf99892fcc6c2a2b8cefc50abd7"
+      },
+      "model": {
+        "class": "RotorDynamics.Examples.GearVisualization.WormWheel57Teeth",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 19298,
+        "file": "WormWheel57Teeth.npz",
+        "format": "npz",
+        "sha256": "c2ceb21d4a89f5dd8ab7e659951c86f4cedfa9a5d3d438d73d381afba8f4a4a5"
+      },
+      "run": {
+        "utc": "2026-12-23T18:48:15+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
           "dirty": false
         }
       }
