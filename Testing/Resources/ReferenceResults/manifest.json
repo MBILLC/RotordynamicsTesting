@@ -11000,6 +11000,274 @@
     }
   },
   {
+    "name": "HousingResonanceInitCheck",
+    "model": "RotorDynamics.TestModels.HousingResonanceInitCheck",
+    "variables": [
+      "housing.flange.phi[1]",
+      "housing.flange.phi[2]",
+      "housing.flange.r[1]",
+      "housing.flange.r[2]",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "cpu_time": 0.02015663596102968,
+      "steps": 160,
+      "rhs_evaluations": 320,
+      "jacobian_evaluations": 40,
+      "time_events": 40,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-steady-tests-1225'",
+    "tool": "impact",
+    "units": {
+      "housing.flange.r[1]": "m",
+      "housing.flange.r[2]": "m",
+      "housing.flange.phi[1]": "rad",
+      "housing.flange.phi[2]": "rad"
+    },
+    "display_units": {
+      "housing.flange.phi[1]": "deg",
+      "housing.flange.phi[2]": "deg"
+    },
+    "format": "npz",
+    "bytes": 1830,
+    "record": {
+      "schema": 1,
+      "record_id": "f4116d77000f7a147af3456866cea5a872c303b96fa0465427ec52c607d977c2",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-26T03:34:38",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "ff025910cf03838b91a79122775cccc4",
+        "impact_fmu_id": "rotordynamics_testmodels_housingresonanceinitcheck_20261226_033435_83115f1",
+        "model_description_sha256": "b50f853250d1c5f8b042b9ec79dc1130da820b44ade46dc4a92ceea98dacc147"
+      },
+      "experiment": {
+        "case_entry_sha256": "c3c65b15f232d04d2549b1b34177ec8fae5f8fc0095d19795ab12416a604b23d",
+        "descriptor": "impact workspace 'rd-steady-tests-1225'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "rotordynamics_testmodels_housingresonanceinitcheck_20261226_033435_3975c1f",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-steady-tests-1225",
+        "definition_sha256": "d30340fcdc8d3275d7972e0baeecd4ed204aeaea1f159df95effd45351c21361"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.HousingResonanceInitCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 1830,
+        "file": "HousingResonanceInitCheck.npz",
+        "format": "npz",
+        "sha256": "b026e969c0605a1e24146d976c380bdd1245ca5398e9a6f26249473c428731d7"
+      },
+      "run": {
+        "utc": "2026-12-26T03:34:42+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "HousingResonanceInitCheck_massless",
+    "model": "RotorDynamics.TestModels.HousingResonanceInitCheck",
+    "variables": [
+      "housing.flange.phi[1]",
+      "housing.flange.phi[2]",
+      "housing.flange.r[1]",
+      "housing.flange.r[2]",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "cpu_time": 0.019616438017692417,
+      "steps": 160,
+      "rhs_evaluations": 320,
+      "jacobian_evaluations": 40,
+      "time_events": 40,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-steady-tests-1225'",
+    "tool": "impact",
+    "units": {
+      "housing.flange.r[1]": "m",
+      "housing.flange.r[2]": "m",
+      "housing.flange.phi[1]": "rad",
+      "housing.flange.phi[2]": "rad"
+    },
+    "display_units": {
+      "housing.flange.phi[1]": "deg",
+      "housing.flange.phi[2]": "deg"
+    },
+    "format": "npz",
+    "bytes": 1830,
+    "record": {
+      "schema": 1,
+      "record_id": "3a1bdcafd2342596f92e861307afba819e388e43124e0bc0500fd7fce66d0413",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-26T03:34:45",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "7d833ec86366a9739d61948e24e7572d",
+        "impact_fmu_id": "rotordynamics_testmodels_housingresonanceinitcheck_20261226_033442_514647b",
+        "model_description_sha256": "849e790417a363749d6bcec554abfa36c8357de147cc0f2278331824ded781f3"
+      },
+      "experiment": {
+        "case_entry_sha256": "7228c7359966115d6683730220cdfced15dbbc181ba7ffeea613b2aa0014b1f4",
+        "descriptor": "impact workspace 'rd-steady-tests-1225'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "rotordynamics_testmodels_housingresonanceinitcheck_20261226_033442_57f305a",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-steady-tests-1225",
+        "definition_sha256": "a903dfa6b0f68946f1f93a951096c8d65825a1722b62d8e9e6dbd2fb454c47a7"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.HousingResonanceInitCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ],
+        "modifiers": {
+          "m_res": 0.0
+        }
+      },
+      "result": {
+        "bytes": 1830,
+        "file": "HousingResonanceInitCheck_massless.npz",
+        "format": "npz",
+        "sha256": "b026e969c0605a1e24146d976c380bdd1245ca5398e9a6f26249473c428731d7"
+      },
+      "run": {
+        "utc": "2026-12-26T03:34:48+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "HousingResonanceInitCheck_relaxation",
+    "model": "RotorDynamics.TestModels.HousingResonanceInitCheck",
+    "variables": [
+      "housing.flange.phi[1]",
+      "housing.flange.phi[2]",
+      "housing.flange.r[1]",
+      "housing.flange.r[2]",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "cpu_time": 0.04322282498469576,
+      "steps": 320,
+      "rhs_evaluations": 358,
+      "jacobian_evaluations": 8,
+      "time_events": 6,
+      "error_test_failures": 1,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-steady-tests-1225'",
+    "tool": "impact",
+    "units": {
+      "housing.flange.r[1]": "m",
+      "housing.flange.r[2]": "m",
+      "housing.flange.phi[1]": "rad",
+      "housing.flange.phi[2]": "rad"
+    },
+    "display_units": {
+      "housing.flange.phi[1]": "deg",
+      "housing.flange.phi[2]": "deg"
+    },
+    "format": "npz",
+    "bytes": 10555,
+    "record": {
+      "schema": 1,
+      "record_id": "a3409a53904cddb5b18b18c21116656341604229638002fa48090b0bd386619d",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-26T03:34:52",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "b101947d905446970845a1f12ad42fef",
+        "impact_fmu_id": "rotordynamics_testmodels_housingresonanceinitcheck_20261226_033449_382a079",
+        "model_description_sha256": "12ddc5fc861cc489b979fd19ed4d2ea81280bf3a433c70f8b0b3fbe38f7e5337"
+      },
+      "experiment": {
+        "case_entry_sha256": "51a34dd77c12f63a88064660eba17c72d1ba6dfbdf8a2a3ddd16da417627be74",
+        "descriptor": "impact workspace 'rd-steady-tests-1225'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "rotordynamics_testmodels_housingresonanceinitcheck_20261226_033449_f07789c",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-steady-tests-1225",
+        "definition_sha256": "1098e5937f348c6def5a8df44429c49565af7f2975267cc80c030ae76df5e237"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.HousingResonanceInitCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ],
+        "modifiers": {
+          "initSteadyState": false,
+          "m_res": 0.0
+        }
+      },
+      "result": {
+        "bytes": 10555,
+        "file": "HousingResonanceInitCheck_relaxation.npz",
+        "format": "npz",
+        "sha256": "4f29e07bc9bd871d3a84bd93bffb83ea7177d8353bb8d2aa040ad16f0514c1be"
+      },
+      "run": {
+        "utc": "2026-12-26T03:34:55+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
     "name": "HydrodynamicBearingFriction",
     "model": "RotorDynamics.TestModels.HydrodynamicBearingFriction",
     "variables": [
@@ -15494,6 +15762,93 @@
     }
   },
   {
+    "name": "PlainBearingSteadyInitCheck",
+    "model": "RotorDynamics.TestModels.PlainBearingSteadyInitCheck",
+    "variables": [
+      "bearing.delta_phi[1]",
+      "bearing.delta_phi[2]",
+      "bearing.delta_r[1]",
+      "bearing.delta_r[2]",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "cpu_time": 0.01240283198421821,
+      "steps": 120,
+      "rhs_evaluations": 200,
+      "jacobian_evaluations": 20,
+      "time_events": 20,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-steady-tests-1225'",
+    "tool": "impact",
+    "units": {
+      "bearing.delta_r[1]": "m",
+      "bearing.delta_r[2]": "m",
+      "bearing.delta_phi[1]": "rad",
+      "bearing.delta_phi[2]": "rad"
+    },
+    "display_units": {
+      "bearing.delta_phi[1]": "deg",
+      "bearing.delta_phi[2]": "deg"
+    },
+    "format": "npz",
+    "bytes": 1704,
+    "record": {
+      "schema": 1,
+      "record_id": "34d2851a02270a89bdf80cd438eafc96518a77a429ff9f83cf9fca417d625e75",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-26T03:34:17",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "71eee600b88b5f20629b970dbaa1363d",
+        "impact_fmu_id": "_ordynamics_testmodels_plainbearingsteadyinitcheck_20261226_033415_cd607ba",
+        "model_description_sha256": "914707175a8d0e83843275ba8f406f320ea58b6dd249bc7cbbf4f9e6f0ea1359"
+      },
+      "experiment": {
+        "case_entry_sha256": "e3d3673b51dfa36d4542ef9fd006ef9929472b3ed7729e2ff0313e2fd3900cf7",
+        "descriptor": "impact workspace 'rd-steady-tests-1225'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_ordynamics_testmodels_plainbearingsteadyinitcheck_20261226_033415_382ce50",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-steady-tests-1225",
+        "definition_sha256": "6d5c2e4fcd16185978457bfd9800da441058ab28d6f42c6ad7893b55b945fe7c"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.PlainBearingSteadyInitCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 1704,
+        "file": "PlainBearingSteadyInitCheck.npz",
+        "format": "npz",
+        "sha256": "f4a03c6d994f33a2b56150a5e87cece897d9952363627a28d4dca3a9c3417c67"
+      },
+      "run": {
+        "utc": "2026-12-26T03:34:20+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
     "name": "PlanetaryFaultSignature_Healthy",
     "model": "RotorDynamics.TestModels.PlanetaryFaultSignatureCheck",
     "variables": [
@@ -17932,6 +18287,111 @@
     }
   },
   {
+    "name": "PlanetarySteadyInitReversedCheck",
+    "model": "RotorDynamics.TestModels.PlanetarySteadyInitReversedCheck",
+    "variables": [
+      "F_sp_max",
+      "F_sp_mean",
+      "F_sp_min",
+      "gearbox.carrier.omega",
+      "gearbox.meshRP[1].F_loa",
+      "gearbox.meshRP[2].F_loa",
+      "gearbox.meshRP[3].F_loa",
+      "gearbox.meshRP[4].F_loa",
+      "gearbox.meshSP[1].F_loa",
+      "gearbox.meshSP[2].F_loa",
+      "gearbox.meshSP[3].F_loa",
+      "gearbox.meshSP[4].F_loa",
+      "gearbox.planet[1].omega",
+      "gearbox.planet[2].omega",
+      "gearbox.planet[3].omega",
+      "gearbox.planet[4].omega",
+      "gearbox.sun.omega",
+      "time"
+    ],
+    "metrics": {
+      "solver": "Radau5(explicit)",
+      "rtol": 1e-08,
+      "cpu_time": 0.3721968400059268,
+      "steps": 275,
+      "rhs_evaluations": 2999,
+      "jacobian_evaluations": 216,
+      "time_events": 20,
+      "error_test_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-steady-tests-1225'",
+    "tool": "impact",
+    "units": {
+      "gearbox.planet[1].omega": "rad/s",
+      "gearbox.planet[2].omega": "rad/s",
+      "gearbox.planet[3].omega": "rad/s",
+      "gearbox.planet[4].omega": "rad/s",
+      "gearbox.sun.omega": "rad/s",
+      "gearbox.carrier.omega": "rad/s",
+      "gearbox.meshSP[1].F_loa": "N",
+      "gearbox.meshSP[2].F_loa": "N",
+      "gearbox.meshSP[3].F_loa": "N",
+      "gearbox.meshSP[4].F_loa": "N",
+      "gearbox.meshRP[1].F_loa": "N",
+      "gearbox.meshRP[2].F_loa": "N",
+      "gearbox.meshRP[3].F_loa": "N",
+      "gearbox.meshRP[4].F_loa": "N",
+      "F_sp_max": "N",
+      "F_sp_min": "N",
+      "F_sp_mean": "N"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 19805,
+    "record": {
+      "schema": 1,
+      "record_id": "4ca4a4e2d2e3925a49514f99723384a19947decd9b2b997fe4517096d69c8aa3",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-26T03:35:26",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "7f6c2de5f7177bb847f856d4490d4993",
+        "impact_fmu_id": "_amics_testmodels_planetarysteadyinitreversedcheck_20261226_033503_bccee98",
+        "model_description_sha256": "4c0cc721120bf8d04ac35abdda6afcb9ef0bf2a5c8b39928437f602a0c73ae35"
+      },
+      "experiment": {
+        "case_entry_sha256": "8fb503de812dc778610b30f417bf8d06d19f8719d1c0590ef0e30eaa6f4a394d",
+        "descriptor": "impact workspace 'rd-steady-tests-1225'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_amics_testmodels_planetarysteadyinitreversedcheck_20261226_033503_6a879e4",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-steady-tests-1225",
+        "definition_sha256": "dbbe60018905bae2e5b467338d1eb1a5ec24bce2dee53645704d96bbef7ddf77"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.PlanetarySteadyInitReversedCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 19805,
+        "file": "PlanetarySteadyInitReversedCheck.npz",
+        "format": "npz",
+        "sha256": "ae6ba5be06e2c2dae954a8e15e14acb43389d5b43f6309d1ac4053fd6f5247d9"
+      },
+      "run": {
+        "utc": "2026-12-26T03:35:33+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
     "name": "PlanetaryThreePlanetCheck",
     "model": "RotorDynamics.TestModels.PlanetaryThreePlanetCheck",
     "variables": [
@@ -20199,6 +20659,183 @@
     }
   },
   {
+    "name": "SupportInertiaSteadyInitCheck",
+    "model": "RotorDynamics.TestModels.SupportInertiaSteadyInitCheck",
+    "variables": [
+      "inertia.flange_a.phi[1]",
+      "inertia.flange_a.phi[2]",
+      "inertia.flange_a.r[1]",
+      "inertia.flange_a.r[2]",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "cpu_time": 0.013308234978467226,
+      "steps": 120,
+      "rhs_evaluations": 200,
+      "jacobian_evaluations": 20,
+      "time_events": 20,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-steady-tests-1225'",
+    "tool": "impact",
+    "units": {
+      "inertia.flange_a.r[1]": "m",
+      "inertia.flange_a.r[2]": "m",
+      "inertia.flange_a.phi[1]": "rad",
+      "inertia.flange_a.phi[2]": "rad"
+    },
+    "display_units": {
+      "inertia.flange_a.phi[1]": "deg",
+      "inertia.flange_a.phi[2]": "deg"
+    },
+    "format": "npz",
+    "bytes": 1730,
+    "record": {
+      "schema": 1,
+      "record_id": "cc52d76655d6e4b42e8f7257b9654b9a928e73f8767f39a94df0abf9b1f93e93",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-26T03:34:24",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "93b6f930d64518fe43d9cdc8821f4315",
+        "impact_fmu_id": "_dynamics_testmodels_supportinertiasteadyinitcheck_20261226_033422_6af83b1",
+        "model_description_sha256": "7815453ff6eef13109c8dff1f3af59f8bb27bc9cc166541824a9a1f999a5ff93"
+      },
+      "experiment": {
+        "case_entry_sha256": "156a2bf54db1363530aa14dcff3d91aeb82bf0fa9cfc6818dc6609a17b95e479",
+        "descriptor": "impact workspace 'rd-steady-tests-1225'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_dynamics_testmodels_supportinertiasteadyinitcheck_20261226_033421_1dda467",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-steady-tests-1225",
+        "definition_sha256": "b8d62519367d109619020600aade9f78028870facd6907ce245d4883ee5d0917"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.SupportInertiaSteadyInitCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 1730,
+        "file": "SupportInertiaSteadyInitCheck.npz",
+        "format": "npz",
+        "sha256": "b859da2549a335ad227d064a901d40924bc71eb9fe4cfc6f2aad14d5645b72bf"
+      },
+      "run": {
+        "utc": "2026-12-26T03:34:28+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "SupportInertiaSteadyInitCheck_massless",
+    "model": "RotorDynamics.TestModels.SupportInertiaSteadyInitCheck",
+    "variables": [
+      "inertia.flange_a.phi[1]",
+      "inertia.flange_a.phi[2]",
+      "inertia.flange_a.r[1]",
+      "inertia.flange_a.r[2]",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "cpu_time": 0.012969027971848845,
+      "steps": 120,
+      "rhs_evaluations": 200,
+      "jacobian_evaluations": 20,
+      "time_events": 20,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-steady-tests-1225'",
+    "tool": "impact",
+    "units": {
+      "inertia.flange_a.r[1]": "m",
+      "inertia.flange_a.r[2]": "m",
+      "inertia.flange_a.phi[1]": "rad",
+      "inertia.flange_a.phi[2]": "rad"
+    },
+    "display_units": {
+      "inertia.flange_a.phi[1]": "deg",
+      "inertia.flange_a.phi[2]": "deg"
+    },
+    "format": "npz",
+    "bytes": 1730,
+    "record": {
+      "schema": 1,
+      "record_id": "a93aab56ebfb409b7565b98e5559bbd9ead9dac8e2f30634579d8dcf79686e57",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-26T03:34:31",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "308479954b079dbdbdb1700b84de2f17",
+        "impact_fmu_id": "_dynamics_testmodels_supportinertiasteadyinitcheck_20261226_033428_f7e6954",
+        "model_description_sha256": "d2e1daa3a239c003594a9b23d8602a6bf2b4088199e147fbcb31603eee267bb7"
+      },
+      "experiment": {
+        "case_entry_sha256": "0cb8ac327701680964aa1501b3653fbb9fbddb28b34db1b2822d0c8a6e7240a1",
+        "descriptor": "impact workspace 'rd-steady-tests-1225'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_dynamics_testmodels_supportinertiasteadyinitcheck_20261226_033428_38a5a6f",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-steady-tests-1225",
+        "definition_sha256": "4c57743543cee6a008ce8ae74f1b8d42f85ef5614f9f92cb9f3b54ece6c1f7fc"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.SupportInertiaSteadyInitCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ],
+        "modifiers": {
+          "m": 0.0
+        }
+      },
+      "result": {
+        "bytes": 1730,
+        "file": "SupportInertiaSteadyInitCheck_massless.npz",
+        "format": "npz",
+        "sha256": "b859da2549a335ad227d064a901d40924bc71eb9fe4cfc6f2aad14d5645b72bf"
+      },
+      "run": {
+        "utc": "2026-12-26T03:34:35+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
     "name": "TorqueSourceFaultedBearingInitCheck",
     "model": "RotorDynamics.TestModels.TorqueSourceFaultedBearingInitCheck",
     "variables": [
@@ -20849,6 +21486,94 @@
       "time"
     ],
     "bytes": 1074
+  },
+  {
+    "name": "VerticalHousingSteadyInitCheck",
+    "model": "RotorDynamics.TestModels.VerticalHousingSteadyInitCheck",
+    "variables": [
+      "housing.flange.phi[1]",
+      "housing.flange.phi[2]",
+      "housing.flange.r[1]",
+      "housing.flange.r[2]",
+      "housing.s_ax",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "rtol": 1e-08,
+      "cpu_time": 0.014428727037739009,
+      "steps": 120,
+      "rhs_evaluations": 200,
+      "jacobian_evaluations": 20,
+      "time_events": 20,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-steady-tests-1225'",
+    "tool": "impact",
+    "units": {
+      "housing.flange.r[1]": "m",
+      "housing.flange.r[2]": "m",
+      "housing.flange.phi[1]": "rad",
+      "housing.flange.phi[2]": "rad",
+      "housing.s_ax": "m"
+    },
+    "display_units": {
+      "housing.flange.phi[1]": "deg",
+      "housing.flange.phi[2]": "deg"
+    },
+    "format": "npz",
+    "bytes": 1928,
+    "record": {
+      "schema": 1,
+      "record_id": "dd9364621e795df190aafdb215cea164edb6d9d95fb5093bd5687d0dd535d2a1",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-26T03:34:59",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "9c925f344597299b37bc003941b5f074",
+        "impact_fmu_id": "_ynamics_testmodels_verticalhousingsteadyinitcheck_20261226_033456_7c79c92",
+        "model_description_sha256": "9ce7334539a69a001de981f920a16866e859cbbd876661ce4a58127dbf8c8403"
+      },
+      "experiment": {
+        "case_entry_sha256": "e7036f769f8c88a779e61c0ebf117622bd5476a27b1b768ce665a673385ef837",
+        "descriptor": "impact workspace 'rd-steady-tests-1225'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_ynamics_testmodels_verticalhousingsteadyinitcheck_20261226_033456_e76cf55",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-steady-tests-1225",
+        "definition_sha256": "176da9fa816ffd9021f0d88efcc233514bfef9789049423da9cb9630fd94ef2b"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.VerticalHousingSteadyInitCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 1928,
+        "file": "VerticalHousingSteadyInitCheck.npz",
+        "format": "npz",
+        "sha256": "e5a5e2d4e4f0970168dcd14a3815f9480a24669cd72b1b908829c424f6955ebf"
+      },
+      "run": {
+        "utc": "2026-12-26T03:35:02+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
   },
   {
     "name": "VerticalShaftNoSag",

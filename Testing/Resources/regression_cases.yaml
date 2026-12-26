@@ -3993,3 +3993,100 @@ cases:
     rtol: 1.0e-9
     modifiers: {}
     variables: [time, wRotor.w, "rRotor.r_out*", "rotor.flange_a.r*", "rotor.flange_a.station.r_0*"]
+
+  # ---- Steady-state start of the bearing and its supports, and the reversed planetary set ----
+  # Rank 1 of the MC/DC study of 2026-12-25. Each model carries its own verdict: an assertion, sampled
+  # from t = 0, stops the run when a deflection leaves the static closed form (the relaxation curve in
+  # HousingResonanceInitCheck_relaxation), and a stopped run fails its case.
+  - name: PlainBearingSteadyInitCheck
+    enabled: true
+    model: RotorDynamics.TestModels.PlainBearingSteadyInitCheck
+    start_time: 0.0
+    final_time: 0.01
+    ncp: 100
+    rtol: 1.0e-8
+    modifiers: {}
+    variables: [time, "bearing.delta_r*", "bearing.delta_phi*"]
+
+  - name: SupportInertiaSteadyInitCheck
+    enabled: true
+    model: RotorDynamics.TestModels.SupportInertiaSteadyInitCheck
+    start_time: 0.0
+    final_time: 0.02
+    ncp: 100
+    rtol: 1.0e-8
+    modifiers: {}
+    variables: [time, "inertia.flange_a.r*", "inertia.flange_a.phi*"]
+
+  - name: SupportInertiaSteadyInitCheck_massless
+    enabled: true
+    model: RotorDynamics.TestModels.SupportInertiaSteadyInitCheck
+    start_time: 0.0
+    final_time: 0.02
+    ncp: 100
+    rtol: 1.0e-8
+    modifiers: {m: 0.0}
+    variables: [time, "inertia.flange_a.r*", "inertia.flange_a.phi*"]
+
+  - name: HousingResonanceInitCheck
+    enabled: true
+    model: RotorDynamics.TestModels.HousingResonanceInitCheck
+    start_time: 0.0
+    final_time: 0.02
+    ncp: 100
+    rtol: 1.0e-8
+    modifiers: {}
+    variables: [time, "housing.flange.r*", "housing.flange.phi*"]
+
+  - name: HousingResonanceInitCheck_massless
+    enabled: true
+    model: RotorDynamics.TestModels.HousingResonanceInitCheck
+    start_time: 0.0
+    final_time: 0.02
+    ncp: 100
+    rtol: 1.0e-8
+    modifiers: {m_res: 0.0}
+    variables: [time, "housing.flange.r*", "housing.flange.phi*"]
+
+  - name: HousingResonanceInitCheck_relaxation
+    enabled: true
+    model: RotorDynamics.TestModels.HousingResonanceInitCheck
+    start_time: 0.0
+    # 3 time constants of the resonance (1 ms): long enough to settle most of the way, short enough
+    # that the displacement is still moving, so that the whole curve is compared and not its end only.
+    final_time: 0.003
+    ncp: 300
+    rtol: 1.0e-8
+    # max_rtol: the deflections are 1e-3 and smaller, so a looser run leaves the relaxation curve by
+    # more than the model's own limit of 1e-3 of the static value.
+    max_rtol: 1.0e-8
+    modifiers: {initSteadyState: false, m_res: 0.0}
+    variables: [time, "housing.flange.r*", "housing.flange.phi*"]
+
+  - name: VerticalHousingSteadyInitCheck
+    enabled: true
+    model: RotorDynamics.TestModels.VerticalHousingSteadyInitCheck
+    start_time: 0.0
+    final_time: 0.02
+    ncp: 100
+    rtol: 1.0e-8
+    modifiers: {}
+    variables: [time, "housing.flange.r*", "housing.flange.phi*", housing.s_ax]
+
+  - name: PlanetarySteadyInitReversedCheck
+    enabled: true
+    model: RotorDynamics.TestModels.PlanetarySteadyInitReversedCheck
+    start_time: 0.0
+    final_time: 0.02
+    ncp: 200
+    rtol: 1.0e-8
+    # max_rtol: at 1e-6 integration error alone takes the mesh forces 4e-4 off, past the model's limit.
+    max_rtol: 1.0e-8
+    # Every signal here is a constant plus integration noise of about 1e-5 relative. The large
+    # derivative_tolerance has all of them compared as constants (final value, relative to its
+    # magnitude); a funnel would take its width from the noise. The model's own verdict covers t = 0 on.
+    derivative_tolerance: 1.0e+3
+    solver: Radau5ODE
+    modifiers: {}
+    variables: [time, F_sp_mean, F_sp_max, F_sp_min, gearbox.carrier.omega, gearbox.sun.omega,
+                "gearbox.planet*.omega", "gearbox.meshSP*.F_loa", "gearbox.meshRP*.F_loa"]

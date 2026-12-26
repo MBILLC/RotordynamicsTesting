@@ -5765,3 +5765,114 @@ cases:
   - rRotor.r_out*
   - rotor.flange_a.r*
   - rotor.flange_a.station.r_0*
+- name: PlainBearingSteadyInitCheck
+  enabled: true
+  model: RotorDynamics.TestModels.PlainBearingSteadyInitCheck
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers: {}
+  variables:
+  - time
+  - bearing.delta_r*
+  - bearing.delta_phi*
+- name: SupportInertiaSteadyInitCheck
+  enabled: true
+  model: RotorDynamics.TestModels.SupportInertiaSteadyInitCheck
+  start_time: 0.0
+  final_time: 0.02
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers: {}
+  variables:
+  - time
+  - inertia.flange_a.r*
+  - inertia.flange_a.phi*
+- name: SupportInertiaSteadyInitCheck_massless
+  enabled: true
+  model: RotorDynamics.TestModels.SupportInertiaSteadyInitCheck
+  start_time: 0.0
+  final_time: 0.02
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    m: 0.0
+  variables:
+  - time
+  - inertia.flange_a.r*
+  - inertia.flange_a.phi*
+- name: HousingResonanceInitCheck
+  enabled: true
+  model: RotorDynamics.TestModels.HousingResonanceInitCheck
+  start_time: 0.0
+  final_time: 0.02
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers: {}
+  variables:
+  - time
+  - housing.flange.r*
+  - housing.flange.phi*
+- name: HousingResonanceInitCheck_massless
+  enabled: true
+  model: RotorDynamics.TestModels.HousingResonanceInitCheck
+  start_time: 0.0
+  final_time: 0.02
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    m_res: 0.0
+  variables:
+  - time
+  - housing.flange.r*
+  - housing.flange.phi*
+- name: HousingResonanceInitCheck_relaxation
+  enabled: true
+  model: RotorDynamics.TestModels.HousingResonanceInitCheck
+  start_time: 0.0
+  final_time: 0.003
+  ncp: 300
+  rtol: 1.0e-08
+  max_rtol: 1.0e-08
+  modifiers:
+    initSteadyState: false
+    m_res: 0.0
+  variables:
+  - time
+  - housing.flange.r*
+  - housing.flange.phi*
+- name: VerticalHousingSteadyInitCheck
+  enabled: true
+  model: RotorDynamics.TestModels.VerticalHousingSteadyInitCheck
+  start_time: 0.0
+  final_time: 0.02
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers: {}
+  variables:
+  - time
+  - housing.flange.r*
+  - housing.flange.phi*
+  - housing.s_ax
+- name: PlanetarySteadyInitReversedCheck
+  enabled: true
+  model: RotorDynamics.TestModels.PlanetarySteadyInitReversedCheck
+  start_time: 0.0
+  final_time: 0.02
+  ncp: 200
+  rtol: 1.0e-08
+  max_rtol: 1.0e-08
+  derivative_tolerance: 1000.0
+  solver: Radau
+  modifiers: {}
+  variables:
+  - time
+  - F_sp_mean
+  - F_sp_max
+  - F_sp_min
+  - gearbox.carrier.omega
+  - gearbox.sun.omega
+  - gearbox.planet*.omega
+  - gearbox.meshSP*.F_loa
+  - gearbox.meshRP*.F_loa
