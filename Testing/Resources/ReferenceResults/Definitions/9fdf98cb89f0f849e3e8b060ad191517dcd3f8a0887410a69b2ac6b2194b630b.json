@@ -1,0 +1,73 @@
+{
+ "experiment": {
+  "base": {
+   "analysis": {
+    "parameters": [
+     {
+      "name": "start_time",
+      "value": 0.0
+     },
+     {
+      "name": "final_time",
+      "value": 0.35
+     },
+     {
+      "name": "interval",
+      "value": 0
+     }
+    ],
+    "simulationLogLevel": "WARNING",
+    "simulationOptions": {
+     "dynamic_diagnostics": false,
+     "filter": "['time', 'rackPinion.k_t', 'rackPinion.delta', 'rackPinion.F_loa', 'rackPinion.tau_1', 'rackPinion.F_ax1', 'pinion.flange_a.r*']",
+     "ncp": 3500
+    },
+    "solverOptions": {
+     "rtol": 1e-08
+    },
+    "type": "dynamic"
+   },
+   "expansion": {
+    "algorithm": "FULLFACTORIAL"
+   },
+   "model": {
+    "modelica": {
+     "className": "RotorDynamics.TestModels.RackPinionOptionsCheck",
+     "compilerLogLevel": "warning",
+     "compilerOptions": {
+      "generate_html_diagnostics": false,
+      "include_protected_variables": false
+     },
+     "fmiTarget": "me",
+     "fmiVersion": "2.0",
+     "platform": "auto",
+     "runtimeOptions": {}
+    }
+   },
+   "modifiers": {
+    "variables": [
+     {
+      "dataType": "BOOLEAN",
+      "kind": "value",
+      "name": "useLateralCoupling",
+      "value": false
+     },
+     {
+      "dataType": "BOOLEAN",
+      "kind": "value",
+      "name": "useBacklash",
+      "value": false
+     },
+     {
+      "dataType": "REAL",
+      "kind": "value",
+      "name": "I_p1",
+      "value": 0.0
+     }
+    ]
+   }
+  },
+  "extensions": [],
+  "version": 3
+ }
+}

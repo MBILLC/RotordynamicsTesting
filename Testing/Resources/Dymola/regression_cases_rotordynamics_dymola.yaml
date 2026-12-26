@@ -5765,3 +5765,361 @@ cases:
   - rRotor.r_out*
   - rotor.flange_a.r*
   - rotor.flange_a.station.r_0*
+- name: PlainBearingSteadyInitCheck
+  enabled: true
+  model: RotorDynamics.TestModels.PlainBearingSteadyInitCheck
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers: {}
+  variables:
+  - time
+  - bearing.delta_r*
+  - bearing.delta_phi*
+- name: SupportInertiaSteadyInitCheck
+  enabled: true
+  model: RotorDynamics.TestModels.SupportInertiaSteadyInitCheck
+  start_time: 0.0
+  final_time: 0.02
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers: {}
+  variables:
+  - time
+  - inertia.flange_a.r*
+  - inertia.flange_a.phi*
+- name: SupportInertiaSteadyInitCheck_massless
+  enabled: true
+  model: RotorDynamics.TestModels.SupportInertiaSteadyInitCheck
+  start_time: 0.0
+  final_time: 0.02
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    m: 0.0
+  variables:
+  - time
+  - inertia.flange_a.r*
+  - inertia.flange_a.phi*
+- name: SupportInertiaSteadyInitCheck_pointMass
+  enabled: true
+  model: RotorDynamics.TestModels.SupportInertiaSteadyInitCheck
+  start_time: 0.0
+  final_time: 0.02
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    I_bend: 0.0
+  variables:
+  - time
+  - inertia.flange_a.r*
+  - inertia.flange_a.phi*
+- name: HousingResonanceInitCheck
+  enabled: true
+  model: RotorDynamics.TestModels.HousingResonanceInitCheck
+  start_time: 0.0
+  final_time: 0.02
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers: {}
+  variables:
+  - time
+  - housing.flange.r*
+  - housing.flange.phi*
+- name: HousingResonanceInitCheck_massless
+  enabled: true
+  model: RotorDynamics.TestModels.HousingResonanceInitCheck
+  start_time: 0.0
+  final_time: 0.02
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    m_res: 0.0
+  variables:
+  - time
+  - housing.flange.r*
+  - housing.flange.phi*
+- name: HousingResonanceInitCheck_relaxation
+  enabled: true
+  model: RotorDynamics.TestModels.HousingResonanceInitCheck
+  start_time: 0.0
+  final_time: 0.003
+  ncp: 300
+  rtol: 1.0e-08
+  max_rtol: 1.0e-08
+  modifiers:
+    initSteadyState: false
+    m_res: 0.0
+  variables:
+  - time
+  - housing.flange.r*
+  - housing.flange.phi*
+- name: VerticalHousingSteadyInitCheck
+  enabled: true
+  model: RotorDynamics.TestModels.VerticalHousingSteadyInitCheck
+  start_time: 0.0
+  final_time: 0.02
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers: {}
+  variables:
+  - time
+  - housing.flange.r*
+  - housing.flange.phi*
+  - housing.s_ax
+- name: VerticalHousingSteadyInitCheck_massless
+  enabled: true
+  model: RotorDynamics.TestModels.VerticalHousingSteadyInitCheck
+  start_time: 0.0
+  final_time: 0.02
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    m_eff_z: 0.0
+  variables:
+  - time
+  - housing.flange.r*
+  - housing.flange.phi*
+  - housing.s_ax
+- name: PlanetarySteadyInitReversedCheck
+  enabled: true
+  model: RotorDynamics.TestModels.PlanetarySteadyInitReversedCheck
+  start_time: 0.0
+  final_time: 0.02
+  ncp: 200
+  rtol: 1.0e-08
+  max_rtol: 1.0e-08
+  derivative_tolerance: 1000.0
+  solver: Radau
+  modifiers: {}
+  variables:
+  - time
+  - F_sp_mean
+  - F_sp_max
+  - F_sp_min
+  - gearbox.carrier.omega
+  - gearbox.sun.omega
+  - gearbox.planet*.omega
+  - gearbox.meshSP*.F_loa
+  - gearbox.meshRP*.F_loa
+- name: RackPinionOptionsCheck_helicalLeftHand
+  enabled: true
+  model: RotorDynamics.TestModels.RackPinionOptionsCheck
+  start_time: 0.0
+  final_time: 0.35
+  ncp: 3500
+  rtol: 1.0e-08
+  modifiers:
+    beta: 0.3
+    rightHandGear1: false
+    useContactLineFilter: false
+  variables:
+  - time
+  - rackPinion.k_t
+  - rackPinion.delta
+  - rackPinion.F_loa
+  - rackPinion.tau_1
+  - rackPinion.F_ax1
+  - pinion.flange_a.r*
+- name: RackPinionOptionsCheck_harmonic
+  enabled: true
+  model: RotorDynamics.TestModels.RackPinionOptionsCheck
+  start_time: 0.0
+  final_time: 0.35
+  ncp: 3500
+  rtol: 1.0e-08
+  modifiers:
+    beta: 0.3
+    harmonicStiffness: true
+    m_rack: 0.0
+  variables:
+  - time
+  - rackPinion.k_t
+  - rackPinion.delta
+  - rackPinion.F_loa
+  - rackPinion.tau_1
+  - rackPinion.F_ax1
+  - pinion.flange_a.r*
+- name: RackPinionOptionsCheck_noBacklash
+  enabled: true
+  model: RotorDynamics.TestModels.RackPinionOptionsCheck
+  start_time: 0.0
+  final_time: 0.35
+  ncp: 3500
+  rtol: 1.0e-08
+  modifiers:
+    useLateralCoupling: false
+    useBacklash: false
+    I_p1: 0.0
+  variables:
+  - time
+  - rackPinion.k_t
+  - rackPinion.delta
+  - rackPinion.F_loa
+  - rackPinion.tau_1
+  - rackPinion.F_ax1
+  - pinion.flange_a.r*
+- name: RackPinionOptionsCheck_damagedTooth
+  enabled: true
+  model: RotorDynamics.TestModels.RackPinionOptionsCheck
+  start_time: 0.0
+  final_time: 0.35
+  ncp: 3500
+  rtol: 1.0e-08
+  modifiers:
+    useFault: true
+  variables:
+  - time
+  - rackPinion.k_t
+  - rackPinion.delta
+  - rackPinion.F_loa
+  - rackPinion.tau_1
+  - rackPinion.F_ax1
+  - pinion.flange_a.r*
+- name: RackPinionOptionsCheck_givenDamping
+  enabled: true
+  model: RotorDynamics.TestModels.RackPinionOptionsCheck
+  start_time: 0.0
+  final_time: 0.35
+  ncp: 3500
+  rtol: 1.0e-08
+  modifiers:
+    dampingFromRatio: false
+  variables:
+  - time
+  - rackPinion.k_t
+  - rackPinion.delta
+  - rackPinion.F_loa
+  - rackPinion.tau_1
+  - rackPinion.F_ax1
+  - pinion.flange_a.r*
+- name: GearMeshOptionsCheck
+  enabled: true
+  model: RotorDynamics.TestModels.GearMeshOptionsCheck
+  start_time: 0.0
+  final_time: 0.05
+  ncp: 1000
+  rtol: 1.0e-08
+  modifiers: {}
+  variables:
+  - time
+  - gearMesh.k_t
+  - gearMesh.delta
+  - gearMesh.F_loa
+  - gearMesh.v_slide
+  - gearMesh.lossPower
+  - gear1.flange_a.r*
+- name: GearMeshOptionsCheck_uncoupled
+  enabled: true
+  model: RotorDynamics.TestModels.GearMeshOptionsCheck
+  start_time: 0.0
+  final_time: 0.05
+  ncp: 1000
+  rtol: 1.0e-08
+  modifiers:
+    useLateralCoupling: false
+    useContactLineFilter: false
+  variables:
+  - time
+  - gearMesh.k_t
+  - gearMesh.delta
+  - gearMesh.F_loa
+  - gearMesh.v_slide
+  - gearMesh.lossPower
+  - gear1.flange_a.r*
+- name: GearMeshOptionsCheck_noInertia1
+  enabled: true
+  model: RotorDynamics.TestModels.GearMeshOptionsCheck
+  start_time: 0.0
+  final_time: 0.05
+  ncp: 1000
+  rtol: 1.0e-08
+  modifiers:
+    I_p1: 0.0
+  variables:
+  - time
+  - gearMesh.k_t
+  - gearMesh.delta
+  - gearMesh.F_loa
+  - gearMesh.v_slide
+  - gearMesh.lossPower
+  - gear1.flange_a.r*
+- name: GearMeshOptionsCheck_noInertia2
+  enabled: true
+  model: RotorDynamics.TestModels.GearMeshOptionsCheck
+  start_time: 0.0
+  final_time: 0.05
+  ncp: 1000
+  rtol: 1.0e-08
+  modifiers:
+    I_p2: 0.0
+  variables:
+  - time
+  - gearMesh.k_t
+  - gearMesh.delta
+  - gearMesh.F_loa
+  - gearMesh.v_slide
+  - gearMesh.lossPower
+  - gear1.flange_a.r*
+- name: CrossedAxisOptionsCheck
+  enabled: true
+  model: RotorDynamics.TestModels.CrossedAxisOptionsCheck
+  start_time: 0.0
+  final_time: 0.05
+  ncp: 1000
+  rtol: 1.0e-08
+  max_rtol: 1.0e-08
+  modifiers: {}
+  variables:
+  - time
+  - screwMesh.F_n
+  - screwMesh.mu_m
+  - screwMesh.F_a1
+  - screwMesh.F_a2
+  - screwMesh.tau_2
+  - screwMesh.lossPower
+  - hypoidMesh.F_n
+  - hypoidMesh.mu_m
+  - hypoidMesh.F_a1
+  - hypoidMesh.F_a2
+  - hypoidMesh.tau_2
+  - hypoidMesh.lossPower
+  - wormMesh.F_n
+  - wormMesh.mu_m
+  - wormMesh.F_a1
+  - wormMesh.F_a2
+  - wormMesh.tau_2
+  - wormMesh.lossPower
+- name: CrossedAxisOptionsCheck_options
+  enabled: true
+  model: RotorDynamics.TestModels.CrossedAxisOptionsCheck
+  start_time: 0.0
+  final_time: 0.05
+  ncp: 1000
+  rtol: 1.0e-08
+  max_rtol: 1.0e-08
+  modifiers:
+    useBacklash: false
+    rightHandGear1: false
+    polyglycol: true
+  variables:
+  - time
+  - screwMesh.F_n
+  - screwMesh.mu_m
+  - screwMesh.F_a1
+  - screwMesh.F_a2
+  - screwMesh.tau_2
+  - screwMesh.lossPower
+  - hypoidMesh.F_n
+  - hypoidMesh.mu_m
+  - hypoidMesh.F_a1
+  - hypoidMesh.F_a2
+  - hypoidMesh.tau_2
+  - hypoidMesh.lossPower
+  - wormMesh.F_n
+  - wormMesh.mu_m
+  - wormMesh.F_a1
+  - wormMesh.F_a2
+  - wormMesh.tau_2
+  - wormMesh.lossPower
