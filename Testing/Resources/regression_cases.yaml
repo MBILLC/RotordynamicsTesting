@@ -4282,3 +4282,153 @@ cases:
     rtol: 1.0e-8
     modifiers: {beta2: 0.17453292519943295}
     variables: [time, screwMesh.F_n, screwMesh.F_a1, screwMesh.F_a2, screwMesh.F_u1, screwMesh.tau_1, screwMesh.v_slide, screwMesh.lossPower]
+
+  # ---- Axial force path, +z down and small options (MC/DC ranks 4 to 6) ----
+  # Each model compares itself with a closed form at every check and stops when they differ.
+  - name: AxialForcePathCheck
+    enabled: true
+    model: RotorDynamics.TestModels.AxialForcePathCheck
+    start_time: 0.0
+    final_time: 0.2
+    ncp: 1000
+    rtol: 1.0e-8
+    max_rtol: 1.0e-8
+    modifiers: {}
+    variables: [time, housing.f_ax, housing.s_ax, "locating.F_sd*", "film.F_hd*", "rotor.r_c*"]
+
+  - name: AxialForcePathCheck_noAxialForces
+    enabled: true
+    model: RotorDynamics.TestModels.AxialForcePathCheck
+    start_time: 0.0
+    final_time: 0.2
+    ncp: 1000
+    rtol: 1.0e-8
+    max_rtol: 1.0e-8
+    modifiers: {axialForces: false}
+    variables: [time, housing.f_ax, housing.s_ax, "locating.F_sd*", "film.F_hd*", "rotor.r_c*"]
+
+  - name: AxialForcePathCheck_generalAxis
+    enabled: true
+    model: RotorDynamics.TestModels.AxialForcePathCheck
+    start_time: 0.0
+    final_time: 0.2
+    ncp: 1000
+    rtol: 1.0e-8
+    max_rtol: 1.0e-8
+    modifiers: {generalAxis: true}
+    variables: [time, housing.f_ax, housing.s_ax, "locating.F_sd*", "film.F_hd*", "rotor.r_c*"]
+
+  - name: SmoothStepCheck
+    enabled: true
+    model: RotorDynamics.TestModels.SmoothStepCheck
+    start_time: 0.0
+    final_time: 1
+    ncp: 500
+    rtol: 1.0e-8
+    modifiers: {}
+    variables: [time, step.y, v, a]
+
+  - name: SourceSupportCheck
+    enabled: true
+    model: RotorDynamics.TestModels.SourceSupportCheck
+    start_time: 0.0
+    final_time: 0.3
+    ncp: 600
+    rtol: 1.0e-8
+    max_rtol: 1.0e-8
+    modifiers: {}
+    variables: [time, exactSpeed.phi, filteredSpeed.phi, acceleration.phi, "sensor*.tau"]
+
+  - name: SourceSupportCheck_turningSupport
+    enabled: true
+    model: RotorDynamics.TestModels.SourceSupportCheck
+    start_time: 0.0
+    final_time: 0.3
+    ncp: 600
+    rtol: 1.0e-8
+    max_rtol: 1.0e-8
+    modifiers: {w_support: 7.0}
+    variables: [time, exactSpeed.phi, filteredSpeed.phi, acceleration.phi, "sensor*.tau"]
+
+  - name: FlexibleRingFoundationCheck
+    enabled: true
+    model: RotorDynamics.TestModels.FlexibleRingFoundationCheck
+    start_time: 0.0
+    final_time: 0.02
+    ncp: 100
+    rtol: 1.0e-8
+    modifiers: {}
+    variables: [time, "ring.a*", "ring.w_st*"]
+
+  - name: FlexibleRingFoundationCheck_free
+    enabled: true
+    model: RotorDynamics.TestModels.FlexibleRingFoundationCheck
+    start_time: 0.0
+    final_time: 0.02
+    ncp: 100
+    rtol: 1.0e-8
+    modifiers: {useSupport: false}
+    variables: [time, "ring.a*", "ring.w_st*"]
+
+  - name: LocalRampCheck
+    enabled: true
+    model: RotorDynamics.TestModels.LocalRampCheck
+    start_time: 0.0
+    final_time: 0.15
+    ncp: 600
+    rtol: 1.0e-8
+    modifiers: {}
+    variables: [time, "ramp*", "clamp*.flange.f*"]
+
+  - name: NominalFallbackCheck
+    enabled: true
+    model: RotorDynamics.TestModels.NominalFallbackCheck
+    start_time: 0.0
+    final_time: 0.05
+    ncp: 1000
+    rtol: 1.0e-8
+    max_rtol: 1.0e-8
+    modifiers: {}
+    variables: [time, shaft.theta_rel, "tiltDisc.flange_a.phi*"]
+
+  - name: NominalFallbackCheck_given
+    enabled: true
+    model: RotorDynamics.TestModels.NominalFallbackCheck
+    start_time: 0.0
+    final_time: 0.05
+    ncp: 1000
+    rtol: 1.0e-8
+    max_rtol: 1.0e-8
+    modifiers: {omega_phi_nominal: 0.1, theta_nominal: 1.0e-4}
+    variables: [time, shaft.theta_rel, "tiltDisc.flange_a.phi*"]
+
+  - name: AxialLineMassStartCheck
+    enabled: true
+    model: RotorDynamics.TestModels.AxialLineMassStartCheck
+    start_time: 0.0
+    final_time: 0.02
+    ncp: 800
+    rtol: 1.0e-8
+    max_rtol: 1.0e-8
+    modifiers: {}
+    variables: [time, lineMass.s, lineMass.v]
+
+  - name: InhomogeneousRotorLateralInitCheck
+    enabled: true
+    model: RotorDynamics.TestModels.InhomogeneousRotorLateralInitCheck
+    start_time: 0.0
+    final_time: 0.1
+    ncp: 200
+    rtol: 1.0e-8
+    modifiers: {}
+    variables: [time, "rotor.r_c*", "rotor.d_hub*", "rotor.flange_a.phi*", rotor.omega]
+
+  - name: InhomogeneousRotorLateralInitCheck_lateralOnly
+    enabled: true
+    model: RotorDynamics.TestModels.InhomogeneousRotorLateralInitCheck
+    start_time: 0.0
+    final_time: 0.1
+    ncp: 200
+    rtol: 1.0e-8
+    modifiers: {steadyState: false}
+    variables: [time, "rotor.r_c*", "rotor.d_hub*", "rotor.flange_a.phi*", rotor.omega]

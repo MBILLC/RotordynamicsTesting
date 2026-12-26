@@ -285,6 +285,366 @@
     }
   },
   {
+    "name": "AxialForcePathCheck",
+    "model": "RotorDynamics.TestModels.AxialForcePathCheck",
+    "variables": [
+      "film.F_hd[1]",
+      "film.F_hd[2]",
+      "housing.f_ax",
+      "housing.s_ax",
+      "locating.F_sd[1]",
+      "locating.F_sd[2]",
+      "rotor.r_c[1]",
+      "rotor.r_c[2]",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "rtol": 1e-08,
+      "cpu_time": 0.47427319397684187,
+      "steps": 4534,
+      "rhs_evaluations": 7570,
+      "jacobian_evaluations": 288,
+      "time_events": 285,
+      "error_test_failures": 350,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-axial-1226'",
+    "tool": "impact",
+    "units": {
+      "rotor.r_c[1]": "m",
+      "rotor.r_c[2]": "m",
+      "film.F_hd[1]": "N",
+      "film.F_hd[2]": "N",
+      "locating.F_sd[1]": "N",
+      "locating.F_sd[2]": "N",
+      "housing.f_ax": "N",
+      "housing.s_ax": "m"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 31471,
+    "record": {
+      "schema": 1,
+      "record_id": "c3906203f55232bc1f64f1fb4dc2148adaf49dce71ca1a3ed408742ad17c6824",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-26T16:57:22",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "3dd71c9539f1c78fad039639459a2f8a",
+        "impact_fmu_id": "rotordynamics_testmodels_axialforcepathcheck_20261226_165717_ffadc9a",
+        "model_description_sha256": "8f8840f4857c7cff75c2555cf7eb0fc4378b1708e766ffede8def12452c4bc4e"
+      },
+      "experiment": {
+        "case_entry_sha256": "e7d864a4b937201212e67f07527f98b9187369eb414e9b98186588f851f06798",
+        "descriptor": "impact workspace 'rd-axial-1226'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "rotordynamics_testmodels_axialforcepathcheck_20261226_165717_5bdc9c3",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-axial-1226",
+        "definition_sha256": "45fdffa698373971565db49f39c3a8dc0d7873c11ceee01c7d3a455a1874c6ef"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.AxialForcePathCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 31471,
+        "file": "AxialForcePathCheck.npz",
+        "format": "npz",
+        "sha256": "88e83ef10eb2ffaeb8cd5694f553c3e8909db1116669627a430a800de973b2ab"
+      },
+      "run": {
+        "utc": "2026-12-26T16:57:26+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "AxialForcePathCheck_generalAxis",
+    "model": "RotorDynamics.TestModels.AxialForcePathCheck",
+    "variables": [
+      "film.F_hd[1]",
+      "film.F_hd[2]",
+      "housing.f_ax",
+      "housing.s_ax",
+      "locating.F_sd[1]",
+      "locating.F_sd[2]",
+      "rotor.r_c[1]",
+      "rotor.r_c[2]",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "rtol": 1e-08,
+      "cpu_time": 0.4552780849626288,
+      "steps": 4527,
+      "rhs_evaluations": 7569,
+      "jacobian_evaluations": 289,
+      "time_events": 285,
+      "error_test_failures": 351,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-axial-1226'",
+    "tool": "impact",
+    "units": {
+      "rotor.r_c[1]": "m",
+      "rotor.r_c[2]": "m",
+      "film.F_hd[1]": "N",
+      "film.F_hd[2]": "N",
+      "locating.F_sd[1]": "N",
+      "locating.F_sd[2]": "N",
+      "housing.f_ax": "N",
+      "housing.s_ax": "m"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 31642,
+    "record": {
+      "schema": 1,
+      "record_id": "df1d621cefa0433cb7bfdeee79a2099e6a8a57e1ea79753fb2dbdfc4db2119bb",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-26T16:57:41",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "4f6aed33adabbf3763cbe236819e95c",
+        "impact_fmu_id": "rotordynamics_testmodels_axialforcepathcheck_20261226_165737_cbad624",
+        "model_description_sha256": "a58b1eb65238e885f9009376d5bd1bd70d349b23f154d5427ac5d74bc4b83f3b"
+      },
+      "experiment": {
+        "case_entry_sha256": "8830c2a40a82cd63b52dfb5567efe825835268f227b9e0413e193568d8877ebf",
+        "descriptor": "impact workspace 'rd-axial-1226'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "rotordynamics_testmodels_axialforcepathcheck_20261226_165737_54b3333",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-axial-1226",
+        "definition_sha256": "72186a489dabb10206e1816f214f408bcc32efc659d33db7f08ff254ce31acda"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.AxialForcePathCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ],
+        "modifiers": {
+          "generalAxis": true
+        }
+      },
+      "result": {
+        "bytes": 31642,
+        "file": "AxialForcePathCheck_generalAxis.npz",
+        "format": "npz",
+        "sha256": "8c97466feabffe9dbb2f62bb3be334e5fb55a55f44d7a71d2feb4b2f2b9f49c4"
+      },
+      "run": {
+        "utc": "2026-12-26T16:57:46+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "AxialForcePathCheck_noAxialForces",
+    "model": "RotorDynamics.TestModels.AxialForcePathCheck",
+    "variables": [
+      "film.F_hd[1]",
+      "film.F_hd[2]",
+      "housing.f_ax",
+      "housing.s_ax",
+      "locating.F_sd[1]",
+      "locating.F_sd[2]",
+      "rotor.r_c[1]",
+      "rotor.r_c[2]",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "cpu_time": 0.29105126298964024,
+      "steps": 1833,
+      "rhs_evaluations": 3173,
+      "jacobian_evaluations": 287,
+      "time_events": 285,
+      "error_test_failures": 21,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-axial-1226'",
+    "tool": "impact",
+    "units": {
+      "housing.f_ax": "N",
+      "housing.s_ax": "m",
+      "rotor.r_c[1]": "m",
+      "rotor.r_c[2]": "m",
+      "film.F_hd[1]": "N",
+      "film.F_hd[2]": "N",
+      "locating.F_sd[1]": "N",
+      "locating.F_sd[2]": "N"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 18710,
+    "record": {
+      "schema": 1,
+      "record_id": "66051ac006bbabd42ded28097e4ae9abd649dacbdf0107913c8a1a27119d7b7c",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-26T16:57:31",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "5723ed6e5685273dc30a77da5bbf2545",
+        "impact_fmu_id": "rotordynamics_testmodels_axialforcepathcheck_20261226_165727_0c106c9",
+        "model_description_sha256": "ef6d04e1f77405265c696e89b379f7c353396ad130a4fcdda4412053bc836dac"
+      },
+      "experiment": {
+        "case_entry_sha256": "a7ef74d81e0db18e68fccaa048381f9092c4251c5e15687fadd2b52c9601e4c6",
+        "descriptor": "impact workspace 'rd-axial-1226'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "rotordynamics_testmodels_axialforcepathcheck_20261226_165727_b5dbf67",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-axial-1226",
+        "definition_sha256": "1b8074bdb853212be938cbd70775cc8624314d7bed980ec346d48f535bb88b50"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.AxialForcePathCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ],
+        "modifiers": {
+          "axialForces": false
+        }
+      },
+      "result": {
+        "bytes": 18710,
+        "file": "AxialForcePathCheck_noAxialForces.npz",
+        "format": "npz",
+        "sha256": "08d34853858c72b4946085e28ea0a4b96249d841895d9fba5b1978b84573b69e"
+      },
+      "run": {
+        "utc": "2026-12-26T16:57:36+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "AxialLineMassStartCheck",
+    "model": "RotorDynamics.TestModels.AxialLineMassStartCheck",
+    "variables": [
+      "lineMass.s",
+      "lineMass.v",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "cpu_time": 0.17830311402212828,
+      "steps": 5163,
+      "rhs_evaluations": 8619,
+      "jacobian_evaluations": 286,
+      "time_events": 285,
+      "error_test_failures": 449,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-axial-1226'",
+    "tool": "impact",
+    "units": {
+      "lineMass.v": "m/s",
+      "lineMass.s": "m"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 21036,
+    "record": {
+      "schema": 1,
+      "record_id": "1c771ca0fdf256e9760f0960a5da8d186675f5bb874b344ac573635172298c3b",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-26T16:58:43",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "2df83e819c8a842ebee31493130b3065",
+        "impact_fmu_id": "rotordynamics_testmodels_axiallinemassstartcheck_20261226_165840_a9fbcea",
+        "model_description_sha256": "7abf352a7b9c1cee398ad6a7ba464214a2df065daa3dbecb2f7bd49e1e977e33"
+      },
+      "experiment": {
+        "case_entry_sha256": "69a51e88e545a5364b496294b05551b5a75fc3028eef455acccac3fd68a366bb",
+        "descriptor": "impact workspace 'rd-axial-1226'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "rotordynamics_testmodels_axiallinemassstartcheck_20261226_165840_91dac8d",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-axial-1226",
+        "definition_sha256": "a29525522e9003b006f73ee9cff748ce44bcae24f2a59aa1cb40a5820358bd06"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.AxialLineMassStartCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 21036,
+        "file": "AxialLineMassStartCheck.npz",
+        "format": "npz",
+        "sha256": "5ddf531ea470ab2594697fc5c4e4abeca9f2465c6d3ba90be323aa70e302366d"
+      },
+      "run": {
+        "utc": "2026-12-26T16:58:47+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
     "name": "AxialMassNewtonCheck",
     "model": "RotorDynamics.TestModels.AxialMassNewtonCheck",
     "variables": [
@@ -4874,6 +5234,243 @@
       },
       "run": {
         "utc": "2026-12-23T18:30:11+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "FlexibleRingFoundationCheck",
+    "model": "RotorDynamics.TestModels.FlexibleRingFoundationCheck",
+    "variables": [
+      "ring.a[1]",
+      "ring.a[2]",
+      "ring.a[3]",
+      "ring.a[4]",
+      "ring.a[5]",
+      "ring.a[6]",
+      "ring.a_0[1]",
+      "ring.a_0[2]",
+      "ring.a_0[3]",
+      "ring.a_0[4]",
+      "ring.a_0[5]",
+      "ring.a_0[6]",
+      "ring.a_dot[1]",
+      "ring.a_dot[2]",
+      "ring.a_dot[3]",
+      "ring.a_dot[4]",
+      "ring.a_dot[5]",
+      "ring.a_dot[6]",
+      "ring.axis",
+      "ring.w_st[1]",
+      "ring.w_st[2]",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "cpu_time": 0.08783639804460108,
+      "steps": 644,
+      "rhs_evaluations": 1788,
+      "jacobian_evaluations": 286,
+      "time_events": 285,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-axial-1226'",
+    "tool": "impact",
+    "units": {
+      "ring.a_0[1]": "m",
+      "ring.a_0[2]": "m",
+      "ring.a_0[3]": "m",
+      "ring.a_0[4]": "m",
+      "ring.a_0[5]": "m",
+      "ring.a_0[6]": "m",
+      "ring.a[1]": "m",
+      "ring.a_dot[1]": "m/s",
+      "ring.a[2]": "m",
+      "ring.a_dot[2]": "m/s",
+      "ring.a[3]": "m",
+      "ring.a_dot[3]": "m/s",
+      "ring.a[4]": "m",
+      "ring.a_dot[4]": "m/s",
+      "ring.a[5]": "m",
+      "ring.a_dot[5]": "m/s",
+      "ring.a[6]": "m",
+      "ring.a_dot[6]": "m/s",
+      "ring.w_st[1]": "m",
+      "ring.w_st[2]": "m"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 7129,
+    "record": {
+      "schema": 1,
+      "record_id": "31d888784d476c2a1ad7c6fcee3af06b6e282c0ffd4f42b07062bd125596fe50",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-26T16:58:08",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "108ad42a2a83a1ee99a7ba3bca1e2545",
+        "impact_fmu_id": "_ordynamics_testmodels_flexibleringfoundationcheck_20261226_165805_323cb99",
+        "model_description_sha256": "60e504edab068247575bc8a49e2be9edad0af2175049f89215203e4db286be35"
+      },
+      "experiment": {
+        "case_entry_sha256": "9d8182743dd5c184b5c5b91059d98bb8727759ab422d3e4fd35ae572771021db",
+        "descriptor": "impact workspace 'rd-axial-1226'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_ordynamics_testmodels_flexibleringfoundationcheck_20261226_165805_969cadd",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-axial-1226",
+        "definition_sha256": "626ce4292f10d390ed3d75779c85532e32a9b915e4852846606a978b7010fc30"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.FlexibleRingFoundationCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 7129,
+        "file": "FlexibleRingFoundationCheck.npz",
+        "format": "npz",
+        "sha256": "f88b518b59435a906644ad7ccad4e683ac763e91882a0daaaeb6c07ebd83abf6"
+      },
+      "run": {
+        "utc": "2026-12-26T16:58:13+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "FlexibleRingFoundationCheck_free",
+    "model": "RotorDynamics.TestModels.FlexibleRingFoundationCheck",
+    "variables": [
+      "ring.a[1]",
+      "ring.a[2]",
+      "ring.a[3]",
+      "ring.a[4]",
+      "ring.a[5]",
+      "ring.a[6]",
+      "ring.a_0[1]",
+      "ring.a_0[2]",
+      "ring.a_0[3]",
+      "ring.a_0[4]",
+      "ring.a_0[5]",
+      "ring.a_0[6]",
+      "ring.a_dot[1]",
+      "ring.a_dot[2]",
+      "ring.a_dot[3]",
+      "ring.a_dot[4]",
+      "ring.a_dot[5]",
+      "ring.a_dot[6]",
+      "ring.axis",
+      "ring.w_st[1]",
+      "ring.w_st[2]",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "cpu_time": 0.08977076900191605,
+      "steps": 644,
+      "rhs_evaluations": 1788,
+      "jacobian_evaluations": 286,
+      "time_events": 285,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-axial-1226'",
+    "tool": "impact",
+    "units": {
+      "ring.a_0[1]": "m",
+      "ring.a_0[2]": "m",
+      "ring.a_0[3]": "m",
+      "ring.a_0[4]": "m",
+      "ring.a_0[5]": "m",
+      "ring.a_0[6]": "m",
+      "ring.a[1]": "m",
+      "ring.a_dot[1]": "m/s",
+      "ring.a[2]": "m",
+      "ring.a_dot[2]": "m/s",
+      "ring.a[3]": "m",
+      "ring.a_dot[3]": "m/s",
+      "ring.a[4]": "m",
+      "ring.a_dot[4]": "m/s",
+      "ring.a[5]": "m",
+      "ring.a_dot[5]": "m/s",
+      "ring.a[6]": "m",
+      "ring.a_dot[6]": "m/s",
+      "ring.w_st[1]": "m",
+      "ring.w_st[2]": "m"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 13133,
+    "record": {
+      "schema": 1,
+      "record_id": "86f1c1e4ca97b2d2199a9df83e9e4cb8394486aeaad2eddbbd51c486be5649b1",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-26T16:58:17",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "9371fbc200d0c3333aaf5f8825ca1039",
+        "impact_fmu_id": "_ordynamics_testmodels_flexibleringfoundationcheck_20261226_165814_08e1585",
+        "model_description_sha256": "6d63f79f900b244d9331812656a6669f44226a82fa565567e977dddb9ae9324b"
+      },
+      "experiment": {
+        "case_entry_sha256": "7f1846e2051971b36e607476b523ad24b61cc8918838b19bdccbaabbe9fc9f15",
+        "descriptor": "impact workspace 'rd-axial-1226'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_ordynamics_testmodels_flexibleringfoundationcheck_20261226_165814_aa01df9",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-axial-1226",
+        "definition_sha256": "4aff54fa8ff2f68621b8feb34f88a242a7e7f81fe39bae0e5ec511792b717fd3"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.FlexibleRingFoundationCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ],
+        "modifiers": {
+          "useSupport": false
+        }
+      },
+      "result": {
+        "bytes": 13133,
+        "file": "FlexibleRingFoundationCheck_free.npz",
+        "format": "npz",
+        "sha256": "52902bcbcc8f91fec89c2f2a3b183b74d8839df4470f8873a8814c7b5310be6b"
+      },
+      "run": {
+        "utc": "2026-12-26T16:58:22+00:00",
         "modcheck": {
           "api": 1,
           "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
@@ -13913,6 +14510,195 @@
     "bytes": 819
   },
   {
+    "name": "InhomogeneousRotorLateralInitCheck",
+    "model": "RotorDynamics.TestModels.InhomogeneousRotorLateralInitCheck",
+    "variables": [
+      "rotor.d_hub[1]",
+      "rotor.d_hub[2]",
+      "rotor.flange_a.phi[1]",
+      "rotor.flange_a.phi[2]",
+      "rotor.omega",
+      "rotor.r_c[1]",
+      "rotor.r_c[2]",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "cpu_time": 0.05756404099520296,
+      "steps": 434,
+      "rhs_evaluations": 1006,
+      "jacobian_evaluations": 143,
+      "time_events": 142,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-axial-1226'",
+    "tool": "impact",
+    "units": {
+      "rotor.d_hub[1]": "m",
+      "rotor.d_hub[2]": "m",
+      "rotor.flange_a.phi[1]": "rad",
+      "rotor.flange_a.phi[2]": "rad",
+      "rotor.r_c[1]": "m",
+      "rotor.r_c[2]": "m",
+      "rotor.omega": "rad/s"
+    },
+    "display_units": {
+      "rotor.flange_a.phi[1]": "deg",
+      "rotor.flange_a.phi[2]": "deg"
+    },
+    "format": "npz",
+    "bytes": 3569,
+    "record": {
+      "schema": 1,
+      "record_id": "8b01a2be27be8f41a2b36806d454a44d9ee76e36ecbb1a3ba072c7390b0e6434",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-26T16:59:35",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "21da4c9fe034796a27dafcaa0b74abeb",
+        "impact_fmu_id": "_ics_testmodels_inhomogeneousrotorlateralinitcheck_20261226_165932_c6990e8",
+        "model_description_sha256": "fa4e8eb9b4a3de144c14a8000cc68f9453331002d164ebb91a9460eb8f0e062c"
+      },
+      "experiment": {
+        "case_entry_sha256": "f6b84fda88565743004977aab07ddf347a2fd509923162c1fb4773772cc125cc",
+        "descriptor": "impact workspace 'rd-axial-1226'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_ics_testmodels_inhomogeneousrotorlateralinitcheck_20261226_165932_9ba90ab",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-axial-1226",
+        "definition_sha256": "d3e21d3d7bdb054b83d8c22d910b6ffd22a76358b35ef415e8855c39aaed5633"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.InhomogeneousRotorLateralInitCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 3569,
+        "file": "InhomogeneousRotorLateralInitCheck.npz",
+        "format": "npz",
+        "sha256": "71fc805811f9bd396c1ac8020a99b591e5fc53590819b2bef21eff1058105fa8"
+      },
+      "run": {
+        "utc": "2026-12-26T16:59:39+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "InhomogeneousRotorLateralInitCheck_lateralOnly",
+    "model": "RotorDynamics.TestModels.InhomogeneousRotorLateralInitCheck",
+    "variables": [
+      "rotor.d_hub[1]",
+      "rotor.d_hub[2]",
+      "rotor.flange_a.phi[1]",
+      "rotor.flange_a.phi[2]",
+      "rotor.omega",
+      "rotor.r_c[1]",
+      "rotor.r_c[2]",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "cpu_time": 0.059878344007302076,
+      "steps": 434,
+      "rhs_evaluations": 1006,
+      "jacobian_evaluations": 143,
+      "time_events": 142,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-axial-1226'",
+    "tool": "impact",
+    "units": {
+      "rotor.d_hub[1]": "m",
+      "rotor.d_hub[2]": "m",
+      "rotor.flange_a.phi[1]": "rad",
+      "rotor.flange_a.phi[2]": "rad",
+      "rotor.r_c[1]": "m",
+      "rotor.r_c[2]": "m",
+      "rotor.omega": "rad/s"
+    },
+    "display_units": {
+      "rotor.flange_a.phi[1]": "deg",
+      "rotor.flange_a.phi[2]": "deg"
+    },
+    "format": "npz",
+    "bytes": 3462,
+    "record": {
+      "schema": 1,
+      "record_id": "d18f5b7abcfd1f237ab791ead62c4c15d54908281c136738ce65118300cd0a6d",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-26T16:59:42",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "8142bfb6e21e61b432de3bd7db25222c",
+        "impact_fmu_id": "_ics_testmodels_inhomogeneousrotorlateralinitcheck_20261226_165939_8ccb5ca",
+        "model_description_sha256": "2236af00d97091bc442843e07c58fbd3fd0ccdf69052e2d2ab8785f6009cdf37"
+      },
+      "experiment": {
+        "case_entry_sha256": "f38eed006e6130e1717ad9f85d8dc709c0fd6a6f16b26a253bec2f4bc8e34599",
+        "descriptor": "impact workspace 'rd-axial-1226'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_ics_testmodels_inhomogeneousrotorlateralinitcheck_20261226_165939_76991a0",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-axial-1226",
+        "definition_sha256": "7b8e41799ab3f33d62e394edf1cddfebf0dc0e0bdf90650d386d90ae443774b5"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.InhomogeneousRotorLateralInitCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ],
+        "modifiers": {
+          "steadyState": false
+        }
+      },
+      "result": {
+        "bytes": 3462,
+        "file": "InhomogeneousRotorLateralInitCheck_lateralOnly.npz",
+        "format": "npz",
+        "sha256": "aaf28b5330058e7f48c3c4183cbba194f8325bce2c5117ff1361b1d7b473a381"
+      },
+      "run": {
+        "utc": "2026-12-26T16:59:46+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
     "name": "InhomogeneousRotorWhirl",
     "model": "RotorDynamics.TestModels.InhomogeneousRotorWhirl",
     "variables": [
@@ -14510,6 +15296,97 @@
         "modcheck": {
           "api": 1,
           "commit": "6466931d521ec981441bcd6673ac3abaa734c22f",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "LocalRampCheck",
+    "model": "RotorDynamics.TestModels.LocalRampCheck",
+    "variables": [
+      "clamp[1].flange.f[1]",
+      "clamp[1].flange.f[2]",
+      "clamp[2].flange.f[1]",
+      "clamp[2].flange.f[2]",
+      "clamp[3].flange.f[1]",
+      "clamp[3].flange.f[2]",
+      "ramp[1]",
+      "ramp[2]",
+      "ramp[3]",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "cpu_time": 0.11412622599164024,
+      "steps": 866,
+      "rhs_evaluations": 1742,
+      "jacobian_evaluations": 219,
+      "time_events": 218,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-axial-1226'",
+    "tool": "impact",
+    "units": {
+      "clamp[1].flange.f[1]": "N",
+      "clamp[1].flange.f[2]": "N",
+      "clamp[2].flange.f[1]": "N",
+      "clamp[2].flange.f[2]": "N",
+      "clamp[3].flange.f[1]": "N",
+      "clamp[3].flange.f[2]": "N"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 16601,
+    "record": {
+      "schema": 1,
+      "record_id": "b9d87debc4e6dc6e7648049d84b74078face8f250f54e15e3b40efe3c651224b",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-26T16:58:25",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "213b6bf1c74e9480d27dfc80a97b1b34",
+        "impact_fmu_id": "rotordynamics_testmodels_localrampcheck_20261226_165822_d8cee60",
+        "model_description_sha256": "7f542235d11ee21c463d9e7bcad508ae67879b708717cf45b85eac712b90c649"
+      },
+      "experiment": {
+        "case_entry_sha256": "a4c22e3a48fb0afc684660a8cd50f25096f759926cac15166e4836a1bd3c95d5",
+        "descriptor": "impact workspace 'rd-axial-1226'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "rotordynamics_testmodels_localrampcheck_20261226_165822_43ce517",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-axial-1226",
+        "definition_sha256": "5cf307b25df8a65adad2267999ba299350b148c124ac6703b19ca21042c71b13"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.LocalRampCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 16601,
+        "file": "LocalRampCheck.npz",
+        "format": "npz",
+        "sha256": "27de7ae775749c4f3d08e4146fbfc24f7a18d994874b4822e95b488af6d457ea"
+      },
+      "run": {
+        "utc": "2026-12-26T16:58:29+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
           "dirty": false
         }
       }
@@ -16577,6 +17454,181 @@
         "modcheck": {
           "api": 1,
           "commit": "91b36a6783fdf02d2ec0f56c2d7eb81d949925c4",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "NominalFallbackCheck",
+    "model": "RotorDynamics.TestModels.NominalFallbackCheck",
+    "variables": [
+      "shaft.theta_rel",
+      "tiltDisc.flange_a.phi[1]",
+      "tiltDisc.flange_a.phi[2]",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "cpu_time": 0.44860810396494344,
+      "steps": 11276,
+      "rhs_evaluations": 18931,
+      "jacobian_evaluations": 715,
+      "time_events": 714,
+      "error_test_failures": 932,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-axial-1226'",
+    "tool": "impact",
+    "units": {
+      "shaft.theta_rel": "rad",
+      "tiltDisc.flange_a.phi[1]": "rad",
+      "tiltDisc.flange_a.phi[2]": "rad"
+    },
+    "display_units": {
+      "shaft.theta_rel": "deg",
+      "tiltDisc.flange_a.phi[1]": "deg",
+      "tiltDisc.flange_a.phi[2]": "deg"
+    },
+    "format": "npz",
+    "bytes": 33603,
+    "record": {
+      "schema": 1,
+      "record_id": "7e6c87b4f3905adb0786483e2f0da4b20a077167fc338d9c7af2a5a2a2db9586",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-26T16:58:33",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "50b4246bae8a9dc1889c1266fcda4e47",
+        "impact_fmu_id": "rotordynamics_testmodels_nominalfallbackcheck_20261226_165830_c05db3c",
+        "model_description_sha256": "bb401cdd8ac363845a2e1eb62a9af1f98cd5bfa23e8901b578fad6502619b37d"
+      },
+      "experiment": {
+        "case_entry_sha256": "dc9fb5f1256c4d2b16dc8bd694af0ce0ac669dca8e0c009ab07d2ab05f9e06b1",
+        "descriptor": "impact workspace 'rd-axial-1226'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "rotordynamics_testmodels_nominalfallbackcheck_20261226_165830_c26bc53",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-axial-1226",
+        "definition_sha256": "339e5ad619a2020f62ff9145925e49c25770b08fe5e497b6172bef76b79a70c6"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.NominalFallbackCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 33603,
+        "file": "NominalFallbackCheck.npz",
+        "format": "npz",
+        "sha256": "d12495ea946fa008bbc16c56031c974f98c198fb9bcc6e947351af91d2352705"
+      },
+      "run": {
+        "utc": "2026-12-26T16:58:36+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "NominalFallbackCheck_given",
+    "model": "RotorDynamics.TestModels.NominalFallbackCheck",
+    "variables": [
+      "shaft.theta_rel",
+      "tiltDisc.flange_a.phi[1]",
+      "tiltDisc.flange_a.phi[2]",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "rtol": 1e-08,
+      "cpu_time": 0.47142335202079266,
+      "steps": 12880,
+      "rhs_evaluations": 21055,
+      "jacobian_evaluations": 715,
+      "time_events": 714,
+      "error_test_failures": 934,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-axial-1226'",
+    "tool": "impact",
+    "units": {
+      "shaft.theta_rel": "rad",
+      "tiltDisc.flange_a.phi[1]": "rad",
+      "tiltDisc.flange_a.phi[2]": "rad"
+    },
+    "display_units": {
+      "shaft.theta_rel": "deg",
+      "tiltDisc.flange_a.phi[1]": "deg",
+      "tiltDisc.flange_a.phi[2]": "deg"
+    },
+    "format": "npz",
+    "bytes": 33604,
+    "record": {
+      "schema": 1,
+      "record_id": "fc62f24b16462bdbb8f540d1979dbe7d3b7c671311525537190f410e7e538717",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-26T16:58:33",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "50b4246bae8a9dc1889c1266fcda4e47",
+        "impact_fmu_id": "rotordynamics_testmodels_nominalfallbackcheck_20261226_165830_c05db3c",
+        "model_description_sha256": "bb401cdd8ac363845a2e1eb62a9af1f98cd5bfa23e8901b578fad6502619b37d"
+      },
+      "experiment": {
+        "case_entry_sha256": "4b9f6565c5087829ddd2f222a70d20b02850244e0bf5e89908eaa95da22ebbae",
+        "descriptor": "impact workspace 'rd-axial-1226'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "rotordynamics_testmodels_nominalfallbackcheck_20261226_165837_d7cadc4",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-axial-1226",
+        "definition_sha256": "040fc25d5fbe2c7b8b672dcda1b14f5e0c8e9ce509c8ce64c893590372ad89e3"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.NominalFallbackCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ],
+        "modifiers": {
+          "omega_phi_nominal": 0.1,
+          "theta_nominal": 0.0001
+        }
+      },
+      "result": {
+        "bytes": 33604,
+        "file": "NominalFallbackCheck_given.npz",
+        "format": "npz",
+        "sha256": "5b2e8ee61ba33e6a72114a1d01e340e2bd08563acf3766e961a710ae1494796d"
+      },
+      "run": {
+        "utc": "2026-12-26T16:58:40+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
           "dirty": false
         }
       }
@@ -21565,6 +22617,295 @@
       },
       "run": {
         "utc": "2026-12-23T18:32:42+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "SmoothStepCheck",
+    "model": "RotorDynamics.TestModels.SmoothStepCheck",
+    "variables": [
+      "a",
+      "step.y",
+      "time",
+      "v"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "cpu_time": 0.0908250689972192,
+      "steps": 715,
+      "rhs_evaluations": 1291,
+      "jacobian_evaluations": 144,
+      "time_events": 143,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-axial-1226'",
+    "tool": "impact",
+    "units": {},
+    "display_units": {},
+    "format": "npz",
+    "bytes": 8630,
+    "record": {
+      "schema": 1,
+      "record_id": "55748c7e01fb9de915f762b9a621f5a1b235bbe744888818befa9a552e10bd1b",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-26T16:57:48",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "685afced143711e946800743fc2e178f",
+        "impact_fmu_id": "rotordynamics_testmodels_smoothstepcheck_20261226_165747_e34b78f",
+        "model_description_sha256": "90dd80f9acd6c5da78af58ac41b49259060112bd5c705e37a9a9494b832c94db"
+      },
+      "experiment": {
+        "case_entry_sha256": "13fb1618454e77f213224bcfa8dab88982d047053119e1682e311f1b5cbe1946",
+        "descriptor": "impact workspace 'rd-axial-1226'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "rotordynamics_testmodels_smoothstepcheck_20261226_165747_2d09ec6",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-axial-1226",
+        "definition_sha256": "cbb2e8e39bb928c7fa48ecdc3254140687fc9180295067a3ad19d58c8857d954"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.SmoothStepCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 8630,
+        "file": "SmoothStepCheck.npz",
+        "format": "npz",
+        "sha256": "1bc1c7a7c03ea1a617eedf95c72e7bed8a37fb3117b41de2242e6c789a15ee13"
+      },
+      "run": {
+        "utc": "2026-12-26T16:57:52+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "SourceSupportCheck",
+    "model": "RotorDynamics.TestModels.SourceSupportCheck",
+    "variables": [
+      "acceleration.phi",
+      "exactSpeed.phi",
+      "filteredSpeed.phi",
+      "sensor[1].flange_a.tau",
+      "sensor[1].flange_b.tau",
+      "sensor[1].tau",
+      "sensor[2].flange_a.tau",
+      "sensor[2].flange_b.tau",
+      "sensor[2].tau",
+      "sensor[3].flange_a.tau",
+      "sensor[3].flange_b.tau",
+      "sensor[3].tau",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "cpu_time": 0.20903334999457002,
+      "steps": 6471,
+      "rhs_evaluations": 10821,
+      "jacobian_evaluations": 429,
+      "time_events": 428,
+      "error_test_failures": 472,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-axial-1226'",
+    "tool": "impact",
+    "units": {
+      "acceleration.phi": "rad",
+      "exactSpeed.phi": "rad",
+      "filteredSpeed.phi": "rad",
+      "sensor[1].flange_a.tau": "N.m",
+      "sensor[1].tau": "N.m",
+      "sensor[2].flange_a.tau": "N.m",
+      "sensor[2].tau": "N.m",
+      "sensor[3].flange_a.tau": "N.m",
+      "sensor[3].tau": "N.m",
+      "sensor[1].flange_b.tau": "N.m",
+      "sensor[2].flange_b.tau": "N.m",
+      "sensor[3].flange_b.tau": "N.m"
+    },
+    "display_units": {
+      "acceleration.phi": "deg",
+      "exactSpeed.phi": "deg",
+      "filteredSpeed.phi": "deg"
+    },
+    "format": "npz",
+    "bytes": 80087,
+    "record": {
+      "schema": 1,
+      "record_id": "49a7938988e9dd74396f91b55c0936588da010beb72540bb65ea94a20aa3d073",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-26T16:57:55",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "87a9f3eeb53ad77d09e00e4b1a42c80e",
+        "impact_fmu_id": "rotordynamics_testmodels_sourcesupportcheck_20261226_165753_d2f04f5",
+        "model_description_sha256": "d056dff94f2f8b0843317c800150d7ad20bf74ea06cd8f2e58c71c759d93787d"
+      },
+      "experiment": {
+        "case_entry_sha256": "f3f3f6d7e25f56fb2bb97ebca56230e1c2d430b26f771973cdf25e71a3d5d42c",
+        "descriptor": "impact workspace 'rd-axial-1226'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "rotordynamics_testmodels_sourcesupportcheck_20261226_165752_33c746a",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-axial-1226",
+        "definition_sha256": "d8d8984eaaf490d3f50c98da7657b7add6425d97cacfa35fc46ef3f2899008e6"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.SourceSupportCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 80087,
+        "file": "SourceSupportCheck.npz",
+        "format": "npz",
+        "sha256": "10a23cbcd1ce6abc2503ae80e0e374121d10a7fd2a49ab0d2f9504fa40b73ff7"
+      },
+      "run": {
+        "utc": "2026-12-26T16:58:00+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "SourceSupportCheck_turningSupport",
+    "model": "RotorDynamics.TestModels.SourceSupportCheck",
+    "variables": [
+      "acceleration.phi",
+      "exactSpeed.phi",
+      "filteredSpeed.phi",
+      "sensor[1].flange_a.tau",
+      "sensor[1].flange_b.tau",
+      "sensor[1].tau",
+      "sensor[2].flange_a.tau",
+      "sensor[2].flange_b.tau",
+      "sensor[2].tau",
+      "sensor[3].flange_a.tau",
+      "sensor[3].flange_b.tau",
+      "sensor[3].tau",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "cpu_time": 0.20041817898163572,
+      "steps": 6471,
+      "rhs_evaluations": 10785,
+      "jacobian_evaluations": 429,
+      "time_events": 428,
+      "error_test_failures": 479,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-axial-1226'",
+    "tool": "impact",
+    "units": {
+      "acceleration.phi": "rad",
+      "exactSpeed.phi": "rad",
+      "filteredSpeed.phi": "rad",
+      "sensor[1].flange_a.tau": "N.m",
+      "sensor[1].tau": "N.m",
+      "sensor[2].flange_a.tau": "N.m",
+      "sensor[2].tau": "N.m",
+      "sensor[3].flange_a.tau": "N.m",
+      "sensor[3].tau": "N.m",
+      "sensor[1].flange_b.tau": "N.m",
+      "sensor[2].flange_b.tau": "N.m",
+      "sensor[3].flange_b.tau": "N.m"
+    },
+    "display_units": {
+      "acceleration.phi": "deg",
+      "exactSpeed.phi": "deg",
+      "filteredSpeed.phi": "deg"
+    },
+    "format": "npz",
+    "bytes": 80000,
+    "record": {
+      "schema": 1,
+      "record_id": "908d7f6a9eca24849d0975d6dd94dba19ce9c2a815e7ff489bdf61769a1ed04e",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-26T16:57:55",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "87a9f3eeb53ad77d09e00e4b1a42c80e",
+        "impact_fmu_id": "rotordynamics_testmodels_sourcesupportcheck_20261226_165753_d2f04f5",
+        "model_description_sha256": "d056dff94f2f8b0843317c800150d7ad20bf74ea06cd8f2e58c71c759d93787d"
+      },
+      "experiment": {
+        "case_entry_sha256": "731e745764a725b6542eed4d82202f1054a3900646c9938f999721ceecee5407",
+        "descriptor": "impact workspace 'rd-axial-1226'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "rotordynamics_testmodels_sourcesupportcheck_20261226_165800_906622a",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-axial-1226",
+        "definition_sha256": "bc3c1a8ddce2a828393c423795d5484d5d0c79cbdca1d5a01e7514d2095c4391"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.SourceSupportCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ],
+        "modifiers": {
+          "w_support": 7.0
+        }
+      },
+      "result": {
+        "bytes": 80000,
+        "file": "SourceSupportCheck_turningSupport.npz",
+        "format": "npz",
+        "sha256": "5b8e5ad209e9ae7e073899513f536299b2208914427a69c5628876a24e2dae1c"
+      },
+      "run": {
+        "utc": "2026-12-26T16:58:04+00:00",
         "modcheck": {
           "api": 1,
           "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
