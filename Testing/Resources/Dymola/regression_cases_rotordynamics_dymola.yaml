@@ -6123,3 +6123,86 @@ cases:
   - wormMesh.F_a2
   - wormMesh.tau_2
   - wormMesh.lossPower
+- name: CrossedAxisOptionsCheck_oppositeHand
+  enabled: true
+  model: RotorDynamics.TestModels.CrossedAxisOptionsCheck
+  start_time: 0.0
+  final_time: 0.05
+  ncp: 1000
+  rtol: 1.0e-08
+  max_rtol: 1.0e-08
+  modifiers:
+    sameHand: false
+  variables:
+  - time
+  - screwMesh.F_n
+  - screwMesh.mu_m
+  - screwMesh.F_a1
+  - screwMesh.F_a2
+  - screwMesh.tau_2
+  - screwMesh.lossPower
+  - hypoidMesh.F_n
+  - hypoidMesh.mu_m
+  - hypoidMesh.F_a1
+  - hypoidMesh.F_a2
+  - hypoidMesh.tau_2
+  - hypoidMesh.lossPower
+  - wormMesh.F_n
+  - wormMesh.mu_m
+  - wormMesh.F_a1
+  - wormMesh.F_a2
+  - wormMesh.tau_2
+  - wormMesh.lossPower
+- name: CrossedHelicalOppositeHandCheck
+  enabled: true
+  model: RotorDynamics.TestModels.CrossedHelicalOppositeHandCheck
+  start_time: 0.0
+  final_time: 0.05
+  ncp: 1000
+  rtol: 1.0e-08
+  modifiers: {}
+  variables:
+  - time
+  - screwMesh.F_n
+  - screwMesh.F_a1
+  - screwMesh.F_a2
+  - screwMesh.F_u1
+  - screwMesh.tau_1
+  - screwMesh.v_slide
+  - screwMesh.lossPower
+- name: CrossedHelicalOppositeHandCheck_gear2Drives
+  enabled: true
+  model: RotorDynamics.TestModels.CrossedHelicalOppositeHandCheck
+  start_time: 0.0
+  final_time: 0.05
+  ncp: 1000
+  rtol: 1.0e-08
+  modifiers:
+    gear1Drives: false
+  variables:
+  - time
+  - screwMesh.F_n
+  - screwMesh.F_a1
+  - screwMesh.F_a2
+  - screwMesh.F_u1
+  - screwMesh.tau_1
+  - screwMesh.v_slide
+  - screwMesh.lossPower
+- name: CrossedHelicalOppositeHandCheck_smallerHelix2
+  enabled: true
+  model: RotorDynamics.TestModels.CrossedHelicalOppositeHandCheck
+  start_time: 0.0
+  final_time: 0.05
+  ncp: 1000
+  rtol: 1.0e-08
+  modifiers:
+    beta2: 0.17453292519943295
+  variables:
+  - time
+  - screwMesh.F_n
+  - screwMesh.F_a1
+  - screwMesh.F_a2
+  - screwMesh.F_u1
+  - screwMesh.tau_1
+  - screwMesh.v_slide
+  - screwMesh.lossPower

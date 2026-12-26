@@ -2732,6 +2732,118 @@
     }
   },
   {
+    "name": "CrossedAxisOptionsCheck_oppositeHand",
+    "model": "RotorDynamics.TestModels.CrossedAxisOptionsCheck",
+    "variables": [
+      "hypoidMesh.F_a1",
+      "hypoidMesh.F_a2",
+      "hypoidMesh.F_n",
+      "hypoidMesh.lossPower",
+      "hypoidMesh.mu_m",
+      "hypoidMesh.tau_2",
+      "screwMesh.F_a1",
+      "screwMesh.F_a2",
+      "screwMesh.F_n",
+      "screwMesh.lossPower",
+      "screwMesh.mu_m",
+      "screwMesh.tau_2",
+      "time",
+      "wormMesh.F_a1",
+      "wormMesh.F_a2",
+      "wormMesh.F_n",
+      "wormMesh.lossPower",
+      "wormMesh.mu_m",
+      "wormMesh.tau_2"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "cpu_time": 0.12905772001249716,
+      "steps": 1234,
+      "rhs_evaluations": 1754,
+      "jacobian_evaluations": 72,
+      "time_events": 71,
+      "error_test_failures": 46,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-steady-tests-1225'",
+    "tool": "impact",
+    "units": {
+      "screwMesh.F_a1": "N",
+      "screwMesh.tau_2": "N.m",
+      "screwMesh.F_n": "N",
+      "screwMesh.lossPower": "W",
+      "screwMesh.F_a2": "N",
+      "hypoidMesh.F_a1": "N",
+      "hypoidMesh.tau_2": "N.m",
+      "hypoidMesh.F_n": "N",
+      "hypoidMesh.lossPower": "W",
+      "hypoidMesh.F_a2": "N",
+      "wormMesh.F_a1": "N",
+      "wormMesh.tau_2": "N.m",
+      "wormMesh.F_n": "N",
+      "wormMesh.lossPower": "W",
+      "wormMesh.F_a2": "N"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 142351,
+    "record": {
+      "schema": 1,
+      "record_id": "ab24dddfedd7e8c99290e0da86a6c79b7ca05b85d876eb5c88f76627df70b612",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-26T13:40:46",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "85e6bd7a06b75c47ace440f621f1742f",
+        "impact_fmu_id": "rotordynamics_testmodels_crossedaxisoptionscheck_20261226_134040_de8520c",
+        "model_description_sha256": "aff7827e846c38efb0a8a92b1f0d99df22dbe6ca92a746da740a31bcec1fdfca"
+      },
+      "experiment": {
+        "case_entry_sha256": "d74d061e5f31973d2e00b420aab707dc1a8e81051fd26fd6e3f1aa9bc4a62f5b",
+        "descriptor": "impact workspace 'rd-steady-tests-1225'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "rotordynamics_testmodels_crossedaxisoptionscheck_20261226_134040_cce332c",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-steady-tests-1225",
+        "definition_sha256": "72fc95cab815b57283e6a063fd91d17c9d743d5327df15a58951db8930f265f5"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.CrossedAxisOptionsCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ],
+        "modifiers": {
+          "sameHand": false
+        }
+      },
+      "result": {
+        "bytes": 142351,
+        "file": "CrossedAxisOptionsCheck_oppositeHand.npz",
+        "format": "npz",
+        "sha256": "196d3dd3f320376326d910ee03fb42ede8f32c09ce0b0634852e29c307d152b0"
+      },
+      "run": {
+        "utc": "2026-12-26T13:40:51+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
     "name": "CrossedAxisOptionsCheck_options",
     "model": "RotorDynamics.TestModels.CrossedAxisOptionsCheck",
     "variables": [
@@ -4123,6 +4235,282 @@
         "modcheck": {
           "api": 1,
           "commit": "91b36a6783fdf02d2ec0f56c2d7eb81d949925c4",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "CrossedHelicalOppositeHandCheck",
+    "model": "RotorDynamics.TestModels.CrossedHelicalOppositeHandCheck",
+    "variables": [
+      "screwMesh.F_a1",
+      "screwMesh.F_a2",
+      "screwMesh.F_n",
+      "screwMesh.F_u1",
+      "screwMesh.lossPower",
+      "screwMesh.tau_1",
+      "screwMesh.v_slide",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "cpu_time": 0.10168688598787412,
+      "steps": 1076,
+      "rhs_evaluations": 1364,
+      "jacobian_evaluations": 72,
+      "time_events": 71,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-steady-tests-1225'",
+    "tool": "impact",
+    "units": {
+      "screwMesh.F_a1": "N",
+      "screwMesh.tau_1": "N.m",
+      "screwMesh.F_n": "N",
+      "screwMesh.F_u1": "N",
+      "screwMesh.F_a2": "N",
+      "screwMesh.v_slide": "m/s",
+      "screwMesh.lossPower": "W"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 51787,
+    "record": {
+      "schema": 1,
+      "record_id": "33f64588120778af2ec9e8d30153b8b918fa07cf65156f2130b114bb25f5e14b",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-26T13:40:57",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "a130ac3a5df9c9a2229c488945e51941",
+        "impact_fmu_id": "_namics_testmodels_crossedhelicaloppositehandcheck_20261226_134054_b5cd5ee",
+        "model_description_sha256": "803081011910ce656c18ecc530f5a1bfbf279862b5da0b623d54d7e8253b7c0d"
+      },
+      "experiment": {
+        "case_entry_sha256": "72c1536d2dd6c89ca64a168f6ad2b2f8cc1bcc45be48d6c63ca0d5fed17f4359",
+        "descriptor": "impact workspace 'rd-steady-tests-1225'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_namics_testmodels_crossedhelicaloppositehandcheck_20261226_134054_305f55e",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-steady-tests-1225",
+        "definition_sha256": "1a28041d63aed737ab18a17f07561c4072847f58562bda0577fa53306bcd5506"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.CrossedHelicalOppositeHandCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 51787,
+        "file": "CrossedHelicalOppositeHandCheck.npz",
+        "format": "npz",
+        "sha256": "b88f527fefaa7d34517bcd17d3c438c027f4288f127bba0a4ccdf40c592de7c6"
+      },
+      "run": {
+        "utc": "2026-12-26T13:41:01+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "CrossedHelicalOppositeHandCheck_gear2Drives",
+    "model": "RotorDynamics.TestModels.CrossedHelicalOppositeHandCheck",
+    "variables": [
+      "screwMesh.F_a1",
+      "screwMesh.F_a2",
+      "screwMesh.F_n",
+      "screwMesh.F_u1",
+      "screwMesh.lossPower",
+      "screwMesh.tau_1",
+      "screwMesh.v_slide",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "cpu_time": 0.10154846002114937,
+      "steps": 1076,
+      "rhs_evaluations": 1364,
+      "jacobian_evaluations": 72,
+      "time_events": 71,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-steady-tests-1225'",
+    "tool": "impact",
+    "units": {
+      "screwMesh.F_a1": "N",
+      "screwMesh.tau_1": "N.m",
+      "screwMesh.F_n": "N",
+      "screwMesh.F_u1": "N",
+      "screwMesh.F_a2": "N",
+      "screwMesh.v_slide": "m/s",
+      "screwMesh.lossPower": "W"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 51729,
+    "record": {
+      "schema": 1,
+      "record_id": "cb35111e7e564ad82fa7187b2896d769d48e5aeaa88d58394cc3ead690ee4e8a",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-26T13:41:06",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "dffa7a2796adfc2fc48c3c32bd434b33",
+        "impact_fmu_id": "_namics_testmodels_crossedhelicaloppositehandcheck_20261226_134102_f2d4890",
+        "model_description_sha256": "c0da9cac40f4c9998f2e12f93b2c2f3cd42755162bdf22d4d96664be2b62bc3d"
+      },
+      "experiment": {
+        "case_entry_sha256": "92811da7d6017110dc802ef6b5bb21756ec4c8c735165a0434b77f9979504435",
+        "descriptor": "impact workspace 'rd-steady-tests-1225'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_namics_testmodels_crossedhelicaloppositehandcheck_20261226_134102_ffe001f",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-steady-tests-1225",
+        "definition_sha256": "2142ab78d29890d87156c57417f63de89eab45e184b495158041852d4cfe0c7e"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.CrossedHelicalOppositeHandCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ],
+        "modifiers": {
+          "gear1Drives": false
+        }
+      },
+      "result": {
+        "bytes": 51729,
+        "file": "CrossedHelicalOppositeHandCheck_gear2Drives.npz",
+        "format": "npz",
+        "sha256": "045e6fc9804b1f5922667ae43f64bca17dee0f805d9d1335d032c1977b437193"
+      },
+      "run": {
+        "utc": "2026-12-26T13:41:10+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
+    "name": "CrossedHelicalOppositeHandCheck_smallerHelix2",
+    "model": "RotorDynamics.TestModels.CrossedHelicalOppositeHandCheck",
+    "variables": [
+      "screwMesh.F_a1",
+      "screwMesh.F_a2",
+      "screwMesh.F_n",
+      "screwMesh.F_u1",
+      "screwMesh.lossPower",
+      "screwMesh.tau_1",
+      "screwMesh.v_slide",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "atol": 1e-08,
+      "rtol": 1e-08,
+      "cpu_time": 0.1028968829778023,
+      "steps": 1076,
+      "rhs_evaluations": 1364,
+      "jacobian_evaluations": 72,
+      "time_events": 71,
+      "error_test_failures": 0,
+      "convergence_failures": 0,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-steady-tests-1225'",
+    "tool": "impact",
+    "units": {
+      "screwMesh.F_a1": "N",
+      "screwMesh.tau_1": "N.m",
+      "screwMesh.F_n": "N",
+      "screwMesh.F_u1": "N",
+      "screwMesh.F_a2": "N",
+      "screwMesh.v_slide": "m/s",
+      "screwMesh.lossPower": "W"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 51822,
+    "record": {
+      "schema": 1,
+      "record_id": "a16878c03e1613f04cab5016e8c7c6a0a5dadbe4c82658bda299bb19e76774bd",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-26T13:40:57",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "a130ac3a5df9c9a2229c488945e51941",
+        "impact_fmu_id": "_namics_testmodels_crossedhelicaloppositehandcheck_20261226_134054_b5cd5ee",
+        "model_description_sha256": "803081011910ce656c18ecc530f5a1bfbf279862b5da0b623d54d7e8253b7c0d"
+      },
+      "experiment": {
+        "case_entry_sha256": "b9433e550deeb3f143555366e9f81858a78bae90a1be0e68dd3cbf16f377cb65",
+        "descriptor": "impact workspace 'rd-steady-tests-1225'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "_namics_testmodels_crossedhelicaloppositehandcheck_20261226_134111_f3da674",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-steady-tests-1225",
+        "definition_sha256": "f2a608e53a2dfcef47c44fb27b5899cd742c9f1117411ce7fa683c5c9b8ab69b"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.CrossedHelicalOppositeHandCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ],
+        "modifiers": {
+          "beta2": 0.17453292519943295
+        }
+      },
+      "result": {
+        "bytes": 51822,
+        "file": "CrossedHelicalOppositeHandCheck_smallerHelix2.npz",
+        "format": "npz",
+        "sha256": "7cfaf16533449923bc26fb5e77650269dfd2c588ffa494548ac9ea45f7d39905"
+      },
+      "run": {
+        "utc": "2026-12-26T13:41:14+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
           "dirty": false
         }
       }
