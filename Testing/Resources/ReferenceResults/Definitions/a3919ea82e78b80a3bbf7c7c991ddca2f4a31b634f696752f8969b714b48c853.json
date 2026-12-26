@@ -1,0 +1,73 @@
+{
+ "experiment": {
+  "base": {
+   "analysis": {
+    "parameters": [
+     {
+      "name": "start_time",
+      "value": 0.0
+     },
+     {
+      "name": "final_time",
+      "value": 0.05
+     },
+     {
+      "name": "interval",
+      "value": 0
+     }
+    ],
+    "simulationLogLevel": "WARNING",
+    "simulationOptions": {
+     "dynamic_diagnostics": false,
+     "filter": "['time', 'screwMesh.F_n', 'screwMesh.mu_m', 'screwMesh.F_a1', 'screwMesh.F_a2', 'screwMesh.tau_2', 'screwMesh.lossPower', 'hypoidMesh.F_n', 'hypoidMesh.mu_m', 'hypoidMesh.F_a1', 'hypoidMesh.F_a2', 'hypoidMesh.tau_2', 'hypoidMesh.lossPower', 'wormMesh.F_n', 'wormMesh.mu_m', 'wormMesh.F_a1', 'wormMesh.F_a2', 'wormMesh.tau_2', 'wormMesh.lossPower']",
+     "ncp": 1000
+    },
+    "solverOptions": {
+     "rtol": 1e-08
+    },
+    "type": "dynamic"
+   },
+   "expansion": {
+    "algorithm": "FULLFACTORIAL"
+   },
+   "model": {
+    "modelica": {
+     "className": "RotorDynamics.TestModels.CrossedAxisOptionsCheck",
+     "compilerLogLevel": "warning",
+     "compilerOptions": {
+      "generate_html_diagnostics": false,
+      "include_protected_variables": false
+     },
+     "fmiTarget": "me",
+     "fmiVersion": "2.0",
+     "platform": "auto",
+     "runtimeOptions": {}
+    }
+   },
+   "modifiers": {
+    "variables": [
+     {
+      "dataType": "BOOLEAN",
+      "kind": "value",
+      "name": "useBacklash",
+      "value": false
+     },
+     {
+      "dataType": "BOOLEAN",
+      "kind": "value",
+      "name": "rightHandGear1",
+      "value": false
+     },
+     {
+      "dataType": "BOOLEAN",
+      "kind": "value",
+      "name": "polyglycol",
+      "value": true
+     }
+    ]
+   }
+  },
+  "extensions": [],
+  "version": 3
+ }
+}
