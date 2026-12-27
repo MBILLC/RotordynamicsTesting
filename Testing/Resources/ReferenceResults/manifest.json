@@ -376,6 +376,15 @@
     }
   },
   {
+    "name": "AxialForcePathCheck_ForceOnHeldEnd",
+    "model": "RotorDynamics.TestModels.AxialForcePathCheck",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "a force on a held station goes nowhere",
+    "descriptor": "impact workspace 'rd-refusal-1226'"
+  },
+  {
     "name": "AxialForcePathCheck_generalAxis",
     "model": "RotorDynamics.TestModels.AxialForcePathCheck",
     "variables": [
@@ -734,6 +743,24 @@
     }
   },
   {
+    "name": "AxialMassNewtonCheck_NegativeMass",
+    "model": "RotorDynamics.TestModels.AxialMassNewtonCheck",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "a negative mass was given in m_parts",
+    "descriptor": "impact workspace 'rd-refusal-1226'"
+  },
+  {
+    "name": "AxialMassNewtonCheck_Runaway",
+    "model": "RotorDynamics.TestModels.AxialMassNewtonCheck",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "this thrust line has drifted",
+    "descriptor": "impact workspace 'rd-refusal-1226'"
+  },
+  {
     "name": "AxialMassVerticalWeightCheck",
     "model": "RotorDynamics.TestModels.AxialMassVerticalWeightCheck",
     "variables": [
@@ -816,6 +843,15 @@
         }
       }
     }
+  },
+  {
+    "name": "AxialMassVerticalWeightCheck_PhantomMass",
+    "model": "RotorDynamics.TestModels.AxialMassVerticalWeightCheck",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "weight cross-check failed by",
+    "descriptor": "impact workspace 'rd-refusal-1226'"
   },
   {
     "name": "AxialModeFrequencyCheck",
@@ -2286,6 +2322,15 @@
         }
       }
     }
+  },
+  {
+    "name": "CarrierPostCheck_PinInsideAxis",
+    "model": "RotorDynamics.TestModels.CarrierPostCheck",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "A planet station",
+    "descriptor": "impact workspace 'rd-refusal-1226'"
   },
   {
     "name": "ClutchedGearboxReversalCheck",
@@ -4691,6 +4736,15 @@
     }
   },
   {
+    "name": "CrossedHelicalOppositeHandCheck_NoHelix",
+    "model": "RotorDynamics.TestModels.CrossedHelicalOppositeHandCheck",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "both helix angles are zero",
+    "descriptor": "impact workspace 'rd-refusal-1226'"
+  },
+  {
     "name": "CrossedHelicalOppositeHandCheck_gear2Drives",
     "model": "RotorDynamics.TestModels.CrossedHelicalOppositeHandCheck",
     "variables": [
@@ -5153,6 +5207,15 @@
         }
       }
     }
+  },
+  {
+    "name": "DoubleHelicalReversalCheck_NoAxialForces",
+    "model": "RotorDynamics.TestModels.DoubleHelicalReversalCheck",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "GearMesh: useAxialCoupling = true requires rotorWorld.axialForces = true",
+    "descriptor": "impact workspace 'rd-refusal-1226'"
   },
   {
     "name": "EccentricBrakeCoupling",
@@ -7495,6 +7558,24 @@
     }
   },
   {
+    "name": "GearMeshGeometryCheck_WrongCentreDistance",
+    "model": "RotorDynamics.TestModels.GearMeshGeometryCheck",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "the tooth geometry implies an OPERATING centre distance",
+    "descriptor": "impact workspace 'rd-refusal-1226'"
+  },
+  {
+    "name": "GearMeshGeometryCheck_WrongCentreLine",
+    "model": "RotorDynamics.TestModels.GearMeshGeometryCheck",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "the centre-line direction this mesh is using is",
+    "descriptor": "impact workspace 'rd-refusal-1226'"
+  },
+  {
     "name": "GearMeshHelicalThrustCheck",
     "model": "RotorDynamics.TestModels.GearMeshHelicalThrustCheck",
     "variables": [
@@ -8783,6 +8864,15 @@
         }
       }
     }
+  },
+  {
+    "name": "GearMeshInternalRatioCheck_RingTooSmall",
+    "model": "RotorDynamics.TestModels.GearMeshInternalRatioCheck",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "meshType = Internal but z2",
+    "descriptor": "impact workspace 'rd-refusal-1226'"
   },
   {
     "name": "GearMeshOptionsCheck",
@@ -11249,6 +11339,15 @@
     }
   },
   {
+    "name": "GearMeshSteadyInitCheck_WrongFlank",
+    "model": "RotorDynamics.TestModels.GearMeshSteadyInitCheck",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "the load acts on the other flank",
+    "descriptor": "impact workspace 'rd-refusal-1226'"
+  },
+  {
     "name": "GearMeshTorqueReversalCheck",
     "model": "RotorDynamics.TestModels.GearMeshTorqueReversalCheck",
     "variables": [
@@ -12223,6 +12322,15 @@
     }
   },
   {
+    "name": "HelicalThrustLocatedShaftCheck_NoAxialForces",
+    "model": "RotorDynamics.TestModels.HelicalThrustLocatedShaftCheck",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "PartialRadialBearing: useAxialSupport = true but rotorWorld.axialForces = false",
+    "descriptor": "impact workspace 'rd-refusal-1226'"
+  },
+  {
     "name": "HertzCompliantCrossedAxisReversalCheck",
     "model": "RotorDynamics.TestModels.HertzCompliantCrossedAxisReversalCheck",
     "variables": [
@@ -12978,6 +13086,24 @@
     "bytes": 104785
   },
   {
+    "name": "HydrodynamicBearingShortBearing_NoLoad",
+    "model": "RotorDynamics.TestModels.HydrodynamicBearingShortBearing",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "W_load and omega_nom must both be",
+    "descriptor": "impact workspace 'rd-refusal-eps'"
+  },
+  {
+    "name": "HydrodynamicBearingShortBearing_NoSpeed",
+    "model": "RotorDynamics.TestModels.HydrodynamicBearingShortBearing",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "W_load and omega_nom must both be",
+    "descriptor": "impact workspace 'rd-refusal-eps'"
+  },
+  {
     "name": "Hypoid3D",
     "model": "RotorDynamics.Examples.GearVisualization.Hypoid3D",
     "variables": [
@@ -13193,6 +13319,24 @@
         }
       }
     }
+  },
+  {
+    "name": "HypoidGearMeshCheck_ShaftAngle80",
+    "model": "RotorDynamics.TestModels.HypoidGearMeshCheck",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "A hypoid at any other",
+    "descriptor": "impact workspace 'rd-refusal-1226'"
+  },
+  {
+    "name": "HypoidGearMeshCheck_SpiralAngle82",
+    "model": "RotorDynamics.TestModels.HypoidGearMeshCheck",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "HypoidGearMesh: a mean spiral angle of",
+    "descriptor": "impact workspace 'rd-refusal-1226'"
   },
   {
     "name": "HypoidGearMeshCheck_drawn",
@@ -17460,6 +17604,15 @@
     }
   },
   {
+    "name": "MultiBodyMountReaction_UnequalGravity",
+    "model": "RotorDynamics.TestModels.MultiBodyMountReaction",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "The structure and the rotor would fall at different",
+    "descriptor": "impact workspace 'rd-refusal-1226'"
+  },
+  {
     "name": "NominalFallbackCheck",
     "model": "RotorDynamics.TestModels.NominalFallbackCheck",
     "variables": [
@@ -19040,6 +19193,24 @@
         }
       }
     }
+  },
+  {
+    "name": "PlanetaryGearboxSmoke_HelixNoAxialForces",
+    "model": "RotorDynamics.TestModels.PlanetaryGearboxSmoke",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "helical planetary set's thrust has nowhere to go",
+    "descriptor": "impact workspace 'rd-refusal-1226'"
+  },
+  {
+    "name": "PlanetaryGearboxSmoke_WrongRingTeeth",
+    "model": "RotorDynamics.TestModels.PlanetaryGearboxSmoke",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "Such a set cannot be assembled, and every derived radius",
+    "descriptor": "impact workspace 'rd-refusal-1226'"
   },
   {
     "name": "PlanetaryHelicalThrustCancellationCheck",
@@ -20683,6 +20854,15 @@
     }
   },
   {
+    "name": "RackPinionAxialCouplingReversalCheck_NoAxialForces",
+    "model": "RotorDynamics.TestModels.RackPinionAxialCouplingReversalCheck",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "RackPinion: useAxialCoupling = true requires rotorWorld.axialForces = true",
+    "descriptor": "impact workspace 'rd-refusal-1226'"
+  },
+  {
     "name": "RackPinionCheck",
     "model": "RotorDynamics.TestModels.RackPinionCheck",
     "variables": [
@@ -20953,6 +21133,15 @@
         }
       }
     }
+  },
+  {
+    "name": "RackPinionOptionsCheck_SoftBearing",
+    "model": "RotorDynamics.TestModels.RackPinionOptionsCheck",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "the pinion has closed on the rack by more than",
+    "descriptor": "impact workspace 'rd-refusal-1226'"
   },
   {
     "name": "RackPinionOptionsCheck_damagedTooth",
@@ -24909,6 +25098,24 @@
         }
       }
     }
+  },
+  {
+    "name": "WormMeshCheck_RampTransitionTooLong",
+    "model": "RotorDynamics.TestModels.WormMeshCheck",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "SmoothRamp: transitionTime",
+    "descriptor": "impact workspace 'rd-refusal-1226'"
+  },
+  {
+    "name": "WormMeshCheck_SelfLockingBackDriven",
+    "model": "RotorDynamics.TestModels.WormMeshCheck",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "asks it to be driven from the WHEEL",
+    "descriptor": "impact workspace 'rd-refusal-1226'"
   },
   {
     "name": "WormPoseCheck",

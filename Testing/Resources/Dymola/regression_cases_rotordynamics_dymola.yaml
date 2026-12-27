@@ -6407,3 +6407,287 @@ cases:
   - rotor.d_hub*
   - rotor.flange_a.phi*
   - rotor.omega
+- name: AxialForcePathCheck_ForceOnHeldEnd
+  enabled: true
+  model: RotorDynamics.TestModels.AxialForcePathCheck
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    tip.axialFixed: true
+  expect_failure: a force on a held station goes nowhere
+  variables:
+  - time
+- name: RackPinionAxialCouplingReversalCheck_NoAxialForces
+  enabled: true
+  model: RotorDynamics.TestModels.RackPinionAxialCouplingReversalCheck
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    rotorWorld.axialForces: false
+  expect_failure: 'RackPinion: useAxialCoupling = true requires rotorWorld.axialForces = true'
+  variables:
+  - time
+- name: RackPinionOptionsCheck_SoftBearing
+  enabled: true
+  model: RotorDynamics.TestModels.RackPinionOptionsCheck
+  start_time: 0.0
+  final_time: 0.1
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    rotorWorld.enableGravity: true
+    bearing.k_t: 10000.0
+    bearing.c_t: 10.0
+    delta_m: 1.0e-09
+    tol: 1000000000.0
+    checkInterval: 1.0
+  expect_failure: the pinion has closed on the rack by more than
+  variables:
+  - time
+- name: PlanetaryGearboxSmoke_WrongRingTeeth
+  enabled: true
+  model: RotorDynamics.TestModels.PlanetaryGearboxSmoke
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    gearbox.z_r: 141
+  expect_failure: Such a set cannot be assembled, and every derived radius
+  variables:
+  - time
+- name: PlanetaryGearboxSmoke_HelixNoAxialForces
+  enabled: true
+  model: RotorDynamics.TestModels.PlanetaryGearboxSmoke
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    gearbox.beta: 0.2618
+  expect_failure: helical planetary set's thrust has nowhere to go
+  variables:
+  - time
+- name: WormMeshCheck_SelfLockingBackDriven
+  enabled: true
+  model: RotorDynamics.TestModels.WormMeshCheck
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    wormMesh.gear1Drives: false
+    q: 40.0
+  expect_failure: asks it to be driven from the WHEEL
+  variables:
+  - time
+- name: WormMeshCheck_RampTransitionTooLong
+  enabled: true
+  model: RotorDynamics.TestModels.WormMeshCheck
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    wRamp.transitionTime: 0.08
+  expect_failure: 'SmoothRamp: transitionTime'
+  variables:
+  - time
+- name: MultiBodyMountReaction_UnequalGravity
+  enabled: true
+  model: RotorDynamics.TestModels.MultiBodyMountReaction
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    rotorWorld.g: 9.0
+  expect_failure: The structure and the rotor would fall at different
+  variables:
+  - time
+- name: AxialMassNewtonCheck_NegativeMass
+  enabled: true
+  model: RotorDynamics.TestModels.AxialMassNewtonCheck
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    m_rider: -0.1
+  expect_failure: a negative mass was given in m_parts
+  variables:
+  - time
+- name: AxialMassNewtonCheck_Runaway
+  enabled: true
+  model: RotorDynamics.TestModels.AxialMassNewtonCheck
+  start_time: 0.0
+  final_time: 0.05
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    axialMass.s_max: 0.01
+  expect_failure: this thrust line has drifted
+  variables:
+  - time
+- name: AxialMassVerticalWeightCheck_PhantomMass
+  enabled: true
+  model: RotorDynamics.TestModels.AxialMassVerticalWeightCheck
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    m_phantom: 0.5
+  expect_failure: weight cross-check failed by
+  variables:
+  - time
+- name: CrossedHelicalOppositeHandCheck_NoHelix
+  enabled: true
+  model: RotorDynamics.TestModels.CrossedHelicalOppositeHandCheck
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    beta1: 0.0
+    beta2: 0.0
+  expect_failure: both helix angles are zero
+  variables:
+  - time
+- name: GearMeshInternalRatioCheck_RingTooSmall
+  enabled: true
+  model: RotorDynamics.TestModels.GearMeshInternalRatioCheck
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    gearMesh.z2: 25
+  expect_failure: meshType = Internal but z2
+  variables:
+  - time
+- name: DoubleHelicalReversalCheck_NoAxialForces
+  enabled: true
+  model: RotorDynamics.TestModels.DoubleHelicalReversalCheck
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    rotorWorld.axialForces: false
+  expect_failure: 'GearMesh: useAxialCoupling = true requires rotorWorld.axialForces = true'
+  variables:
+  - time
+- name: GearMeshSteadyInitCheck_WrongFlank
+  enabled: true
+  model: RotorDynamics.TestModels.GearMeshSteadyInitCheck
+  start_time: 0.0
+  final_time: 0.005
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    tau_drive: -100.0
+  expect_failure: the load acts on the other flank
+  variables:
+  - time
+- name: HydrodynamicBearingShortBearing_NoLoad
+  enabled: true
+  model: RotorDynamics.TestModels.HydrodynamicBearingShortBearing
+  start_time: 0.0
+  final_time: 0.001
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    W_load: 0.0
+  expect_failure: W_load and omega_nom must both be
+  variables:
+  - time
+- name: HydrodynamicBearingShortBearing_NoSpeed
+  enabled: true
+  model: RotorDynamics.TestModels.HydrodynamicBearingShortBearing
+  start_time: 0.0
+  final_time: 0.001
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    omega_nom: 0.0
+    omega_0: 300.0
+  expect_failure: W_load and omega_nom must both be
+  variables:
+  - time
+- name: HypoidGearMeshCheck_ShaftAngle80
+  enabled: true
+  model: RotorDynamics.TestModels.HypoidGearMeshCheck
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    hypoidMesh.Sigma: 1.3962634015954636
+  expect_failure: A hypoid at any other
+  variables:
+  - time
+- name: HypoidGearMeshCheck_SpiralAngle82
+  enabled: true
+  model: RotorDynamics.TestModels.HypoidGearMeshCheck
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    hypoidMesh.beta_m1: 1.43117
+  expect_failure: 'HypoidGearMesh: a mean spiral angle of'
+  variables:
+  - time
+- name: CarrierPostCheck_PinInsideAxis
+  enabled: true
+  model: RotorDynamics.TestModels.CarrierPostCheck
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    dr_pin2: -0.15
+  expect_failure: A planet station
+  variables:
+  - time
+- name: HelicalThrustLocatedShaftCheck_NoAxialForces
+  enabled: true
+  model: RotorDynamics.TestModels.HelicalThrustLocatedShaftCheck
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    rotorWorld.axialForces: false
+  expect_failure: 'PartialRadialBearing: useAxialSupport = true but rotorWorld.axialForces = false'
+  variables:
+  - time
+- name: GearMeshGeometryCheck_WrongCentreDistance
+  enabled: true
+  model: RotorDynamics.TestModels.GearMeshGeometryCheck
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    err_a: 0.0003
+  expect_failure: the tooth geometry implies an OPERATING centre distance
+  variables:
+  - time
+- name: GearMeshGeometryCheck_WrongCentreLine
+  enabled: true
+  model: RotorDynamics.TestModels.GearMeshGeometryCheck
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    err_phi: 0.003
+  expect_failure: the centre-line direction this mesh is using is
+  variables:
+  - time
