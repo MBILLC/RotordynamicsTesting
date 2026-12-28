@@ -4716,3 +4716,51 @@ cases:
     modifiers: {err_phi: 3.0e-3}
     expect_failure: "the centre-line direction this mesh is using is"
     variables: [time]
+
+  - name: BevelGearMeshRatioCheck_NoAxialForces
+    # BevelGearMesh: thrust from the teeth in a World without axial forces.
+    enabled: true
+    model: RotorDynamics.TestModels.BevelGearMeshRatioCheck
+    start_time: 0.0
+    final_time: 0.01
+    ncp: 100
+    rtol: 1.0e-8
+    modifiers: {rotorWorld.axialForces: false}
+    expect_failure: "BevelGearMesh: this mesh needs rotorWorld.axialForces = true"
+    variables: [time]
+
+  - name: HypoidGearMeshSmoke_NoAxialForces
+    # HypoidGearMesh: thrust from the teeth in a World without axial forces.
+    enabled: true
+    model: RotorDynamics.TestModels.HypoidGearMeshSmoke
+    start_time: 0.0
+    final_time: 0.01
+    ncp: 100
+    rtol: 1.0e-8
+    modifiers: {rotorWorld.axialForces: false}
+    expect_failure: "HypoidGearMesh: this mesh needs rotorWorld.axialForces = true"
+    variables: [time]
+
+  - name: CrossedHelicalMeshCheck_NoAxialForces
+    # CrossedHelicalMesh: thrust from the teeth in a World without axial forces.
+    enabled: true
+    model: RotorDynamics.TestModels.CrossedHelicalMeshCheck
+    start_time: 0.0
+    final_time: 0.01
+    ncp: 100
+    rtol: 1.0e-8
+    modifiers: {rotorWorld.axialForces: false}
+    expect_failure: "CrossedHelicalMesh: this mesh needs rotorWorld.axialForces = true"
+    variables: [time]
+
+  - name: WormMeshCheck_NoAxialForces
+    # WormMesh, by the assert it inherits from CrossedHelicalMesh: thrust from the teeth in a World without axial forces.
+    enabled: true
+    model: RotorDynamics.TestModels.WormMeshCheck
+    start_time: 0.0
+    final_time: 0.01
+    ncp: 100
+    rtol: 1.0e-8
+    modifiers: {rotorWorld.axialForces: false}
+    expect_failure: "CrossedHelicalMesh: this mesh needs rotorWorld.axialForces = true"
+    variables: [time]

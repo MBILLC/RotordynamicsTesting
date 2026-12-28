@@ -1393,6 +1393,15 @@
     }
   },
   {
+    "name": "BevelGearMeshRatioCheck_NoAxialForces",
+    "model": "RotorDynamics.TestModels.BevelGearMeshRatioCheck",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "BevelGearMesh: this mesh needs rotorWorld.axialForces = true",
+    "descriptor": "impact workspace 'rd-axial-assert-eps'"
+  },
+  {
     "name": "BevelGearMeshRatioCheck_Sigma120",
     "model": "RotorDynamics.TestModels.BevelGearMeshRatioCheck",
     "variables": [
@@ -3818,6 +3827,15 @@
         }
       }
     }
+  },
+  {
+    "name": "CrossedHelicalMeshCheck_NoAxialForces",
+    "model": "RotorDynamics.TestModels.CrossedHelicalMeshCheck",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "CrossedHelicalMesh: this mesh needs rotorWorld.axialForces = true",
+    "descriptor": "impact workspace 'rd-axial-assert-eps'"
   },
   {
     "name": "CrossedHelicalMeshCheck_Sigma30_b10_20",
@@ -14274,6 +14292,15 @@
         }
       }
     }
+  },
+  {
+    "name": "HypoidGearMeshSmoke_NoAxialForces",
+    "model": "RotorDynamics.TestModels.HypoidGearMeshSmoke",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "HypoidGearMesh: this mesh needs rotorWorld.axialForces = true",
+    "descriptor": "impact workspace 'rd-axial-assert-eps'"
   },
   {
     "name": "IEEEFirstBenchmarkTorsionCheck",
@@ -25098,6 +25125,15 @@
         }
       }
     }
+  },
+  {
+    "name": "WormMeshCheck_NoAxialForces",
+    "model": "RotorDynamics.TestModels.WormMeshCheck",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "CrossedHelicalMesh: this mesh needs rotorWorld.axialForces = true",
+    "descriptor": "impact workspace 'rd-axial-assert-eps'"
   },
   {
     "name": "WormMeshCheck_RampTransitionTooLong",
