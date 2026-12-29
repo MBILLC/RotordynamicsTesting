@@ -6739,3 +6739,431 @@ cases:
   expect_failure: 'CrossedHelicalMesh: this mesh needs rotorWorld.axialForces = true'
   variables:
   - time
+- name: GearMeshRatioCheck_NegativeModule
+  enabled: true
+  model: RotorDynamics.TestModels.GearMeshRatioCheck
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    gearMesh.m_n: -0.003
+  expect_failure: 'GearMesh: the normal module m_n must be greater than 0'
+  variables:
+  - time
+- name: GearMeshRatioCheck_NegativeFaceWidth
+  enabled: true
+  model: RotorDynamics.TestModels.GearMeshRatioCheck
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    gearMesh.b_face: -0.02
+    gearMesh.k_mesh: 400000000
+  expect_failure: 'GearMesh: the face width b_face must be greater than 0'
+  variables:
+  - time
+- name: GearMeshRatioCheck_NegativeMeshStiffness
+  enabled: true
+  model: RotorDynamics.TestModels.GearMeshRatioCheck
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    gearMesh.k_mesh: -400000000
+  expect_failure: 'GearMesh: the mesh stiffness k_mesh must be greater than 0'
+  variables:
+  - time
+- name: RackPinionCheck_NegativeModule
+  enabled: true
+  model: RotorDynamics.TestModels.RackPinionCheck
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    rackPinion.m_n: -0.003
+  expect_failure: 'RackPinion: the normal module m_n must be greater than 0'
+  variables:
+  - time
+- name: RackPinionCheck_NegativeFaceWidth
+  enabled: true
+  model: RotorDynamics.TestModels.RackPinionCheck
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    rackPinion.b_face: -0.02
+    rackPinion.k_mesh: 400000000
+  expect_failure: 'RackPinion: the face width b_face must be greater than 0'
+  variables:
+  - time
+- name: RackPinionCheck_NegativeMeshStiffness
+  enabled: true
+  model: RotorDynamics.TestModels.RackPinionCheck
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    rackPinion.k_mesh: -400000000
+  expect_failure: 'RackPinion: the mesh stiffness k_mesh must be greater than 0'
+  variables:
+  - time
+- name: PlanetaryRatioCheck_NoSunMeshStiffness
+  enabled: true
+  model: RotorDynamics.TestModels.PlanetaryRatioCheck
+  start_time: 0.0
+  final_time: 0.005
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    gearbox.k_sp: 0
+  expect_failure: 'PlanetaryGearbox: the sun-planet mesh stiffness k_sp must be greater than 0'
+  variables:
+  - time
+- name: PlanetaryRatioCheck_NoRingMeshStiffness
+  enabled: true
+  model: RotorDynamics.TestModels.PlanetaryRatioCheck
+  start_time: 0.0
+  final_time: 0.005
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    gearbox.k_rp: 0
+  expect_failure: 'PlanetaryGearbox: the ring-planet mesh stiffness k_rp must be greater than 0'
+  variables:
+  - time
+- name: BevelGearMeshRatioCheck_NegativeModule
+  enabled: true
+  model: RotorDynamics.TestModels.BevelGearMeshRatioCheck
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    bevelMesh.m_mean: -0.003
+  expect_failure: 'BevelGearMesh: the mean normal module m_mean must be greater than 0'
+  variables:
+  - time
+- name: BevelGearMeshRatioCheck_NegativeFaceWidth
+  enabled: true
+  model: RotorDynamics.TestModels.BevelGearMeshRatioCheck
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    bevelMesh.b_face: -0.02
+  expect_failure: 'BevelGearMesh: the face width b_face must be greater than 0'
+  variables:
+  - time
+- name: BevelGearMeshRatioCheck_NegativeShaftAngle
+  enabled: true
+  model: RotorDynamics.TestModels.BevelGearMeshRatioCheck
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    bevelMesh.Sigma: -1.5707963267948966
+  expect_failure: 'BevelGearMesh: the shaft angle Sigma must lie between 0 and 180 deg'
+  variables:
+  - time
+- name: BevelGearMeshRatioCheck_ShaftAngle200
+  enabled: true
+  model: RotorDynamics.TestModels.BevelGearMeshRatioCheck
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    bevelMesh.Sigma: 3.490658503988659
+  expect_failure: 'BevelGearMesh: the shaft angle Sigma must lie between 0 and 180 deg'
+  variables:
+  - time
+- name: HypoidGearMeshSmoke_NegativeModule
+  enabled: true
+  model: RotorDynamics.TestModels.HypoidGearMeshSmoke
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    hypoidMesh.m_mn: -0.00328
+  expect_failure: 'HypoidGearMesh: the mean normal module m_mn must be greater than 0'
+  variables:
+  - time
+- name: CrossedHelicalMeshCheck_NegativeModule
+  enabled: true
+  model: RotorDynamics.TestModels.CrossedHelicalMeshCheck
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    screwMesh.m_n: -0.003
+  expect_failure: 'CrossedHelicalMesh: the normal module m_n must be greater than 0'
+  variables:
+  - time
+- name: WormMeshCheck_NegativeModule
+  enabled: true
+  model: RotorDynamics.TestModels.WormMeshCheck
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    wormMesh.m_x: -0.003
+  expect_failure: 'WormMesh: the axial module m_x must be greater than 0'
+  variables:
+  - time
+- name: HydrodynamicBearingShortBearing_NegativeClearance
+  enabled: true
+  model: RotorDynamics.TestModels.HydrodynamicBearingShortBearing
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    bearing.c_radial: -2.5e-05
+    bearing.useFriction: false
+  expect_failure: 'HydrodynamicBearing: the radial clearance c_radial must be greater than 0'
+  variables:
+  - time
+- name: HydrodynamicBearingFriction_NegativeClearance
+  enabled: true
+  model: RotorDynamics.TestModels.HydrodynamicBearingFriction
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    c_radial: -2.5e-05
+  expect_failure: 'HydrodynamicBearing: the radial clearance c_radial must be greater than 0'
+  variables:
+  - time
+- name: HydrodynamicBearingFriction_NegativeJournalRadius
+  enabled: true
+  model: RotorDynamics.TestModels.HydrodynamicBearingFriction
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    bearing.r_journal: -0.0125
+  expect_failure: 'HydrodynamicBearing: the journal radius r_journal must be greater than 0'
+  variables:
+  - time
+- name: HydrodynamicBearingFriction_NegativeFilmLength
+  enabled: true
+  model: RotorDynamics.TestModels.HydrodynamicBearingFriction
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    bearing.L_film: -0.025
+  expect_failure: 'HydrodynamicBearing: the film length L_film must be greater than 0'
+  variables:
+  - time
+- name: HydrodynamicBearingFriction_NegativeViscosity
+  enabled: true
+  model: RotorDynamics.TestModels.HydrodynamicBearingFriction
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    bearing.eta_oil: -0.03
+  expect_failure: 'HydrodynamicBearing: the oil viscosity eta_oil must be greater than 0'
+  variables:
+  - time
+- name: HydrodynamicBearingGivenEccentricity_Centred
+  enabled: true
+  model: RotorDynamics.TestModels.HydrodynamicBearingGivenEccentricity
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    epsilon: 0
+  expect_failure: 'HydrodynamicBearing: the eccentricity ratio epsilon must lie between 0 and 1'
+  variables:
+  - time
+- name: HydrodynamicBearingGivenEccentricity_Contact
+  enabled: true
+  model: RotorDynamics.TestModels.HydrodynamicBearingGivenEccentricity
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    epsilon: 1
+  expect_failure: 'HydrodynamicBearing: the eccentricity ratio epsilon must lie between 0 and 1'
+  variables:
+  - time
+- name: RollerBearingFriction_NegativeSupportRadius
+  enabled: true
+  model: RotorDynamics.TestModels.RollerBearingFriction
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    r_support: -0.05
+  expect_failure: 'PartialBearingFriction: the support radius r_support must be greater than 0'
+  variables:
+  - time
+- name: AngularContactFaultFrequencyCheck_NoHertzStiffness
+  enabled: true
+  model: RotorDynamics.TestModels.AngularContactFaultFrequencyCheck
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    bearing.K_hertz: 0
+  expect_failure: 'RollerBearing: the Hertz contact stiffness K_hertz must be greater than 0'
+  variables:
+  - time
+- name: TorsionShaftBending_NegativeLength
+  enabled: true
+  model: RotorDynamics.TestModels.TorsionShaftBending
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    shaft.L: -0.4
+  expect_failure: 'FlexibleTorsionShaft: the shaft length L must be greater than 0'
+  variables:
+  - time
+- name: TorsionShaftBending_NegativeDiameter
+  enabled: true
+  model: RotorDynamics.TestModels.TorsionShaftBending
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    shaft.D: -0.01
+  expect_failure: 'FlexibleTorsionShaft: the shaft diameter D must be greater than 0'
+  variables:
+  - time
+- name: FlexibleRingFoundationCheck_NegativeRadius
+  enabled: true
+  model: RotorDynamics.TestModels.FlexibleRingFoundationCheck
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    ring.R: -0.12
+    tol: 1000000000
+  expect_failure: 'FlexibleRing: the rim radius R must be greater than 0'
+  variables:
+  - time
+- name: FlexibleRingFoundationCheck_NegativeRimWidth
+  enabled: true
+  model: RotorDynamics.TestModels.FlexibleRingFoundationCheck
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    ring.b_rim: -0.03
+    tol: 1000000000
+  expect_failure: 'FlexibleRing: the rim width b_rim must be greater than 0'
+  variables:
+  - time
+- name: FlexibleRingFoundationCheck_NegativeRimThickness
+  enabled: true
+  model: RotorDynamics.TestModels.FlexibleRingFoundationCheck
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    ring.h_rim: -0.008
+    tol: 1000000000
+  expect_failure: 'FlexibleRing: the rim thickness h_rim must be greater than 0'
+  variables:
+  - time
+- name: FlexibleRingFoundationCheck_NegativeDensity
+  enabled: true
+  model: RotorDynamics.TestModels.FlexibleRingFoundationCheck
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    ring.rho: -7850
+    tol: 1000000000
+  expect_failure: 'FlexibleRing: the rim density rho must be greater than 0'
+  variables:
+  - time
+- name: FlexibleRingFoundationCheck_NegativeYoungsModulus
+  enabled: true
+  model: RotorDynamics.TestModels.FlexibleRingFoundationCheck
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    ring.E: -206000000000
+    tol: 1000000000
+  expect_failure: 'FlexibleRing: the rim''s Young''s modulus E must be greater than 0'
+  variables:
+  - time
+- name: GearNoLoadLossCheck_NoPitchRadius
+  enabled: true
+  model: RotorDynamics.TestModels.GearNoLoadLossCheck
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    lossB.R_p: 0
+  expect_failure: 'GearNoLoadLoss: the pitch radius R_p must be greater than 0'
+  variables:
+  - time
+- name: GearNoLoadLossCheck_NegativeFaceWidth
+  enabled: true
+  model: RotorDynamics.TestModels.GearNoLoadLossCheck
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    lossB.b_face: -0.05
+  expect_failure: 'GearNoLoadLoss: the face width b_face must be greater than 0'
+  variables:
+  - time
+- name: GearNoLoadLossCheck_NegativeCentreDistance
+  enabled: true
+  model: RotorDynamics.TestModels.GearNoLoadLossCheck
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    lossA.a_centre: -0.25
+  expect_failure: 'GearNoLoadLoss: the centre distance a_centre must be greater than 0'
+  variables:
+  - time
+- name: InhomogeneousRotorWhirl_NegativeReferenceFrequency
+  enabled: true
+  model: RotorDynamics.TestModels.InhomogeneousRotorWhirl
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    core.f_ref: -25
+  expect_failure: 'InhomogeneousRotor: the reference frequency f_ref must be greater than 0'
+  variables:
+  - time

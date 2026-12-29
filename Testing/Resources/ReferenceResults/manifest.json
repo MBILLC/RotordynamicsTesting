@@ -285,6 +285,15 @@
     }
   },
   {
+    "name": "AngularContactFaultFrequencyCheck_NoHertzStiffness",
+    "model": "RotorDynamics.TestModels.AngularContactFaultFrequencyCheck",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "RollerBearing: the Hertz contact stiffness K_hertz must be greater than 0",
+    "descriptor": "impact workspace 'rd-fx-new'"
+  },
+  {
     "name": "AxialForcePathCheck",
     "model": "RotorDynamics.TestModels.AxialForcePathCheck",
     "variables": [
@@ -1393,6 +1402,33 @@
     }
   },
   {
+    "name": "BevelGearMeshRatioCheck_NegativeFaceWidth",
+    "model": "RotorDynamics.TestModels.BevelGearMeshRatioCheck",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "BevelGearMesh: the face width b_face must be greater than 0",
+    "descriptor": "impact workspace 'rd-fx-new'"
+  },
+  {
+    "name": "BevelGearMeshRatioCheck_NegativeModule",
+    "model": "RotorDynamics.TestModels.BevelGearMeshRatioCheck",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "BevelGearMesh: the mean normal module m_mean must be greater than 0",
+    "descriptor": "impact workspace 'rd-fx-new'"
+  },
+  {
+    "name": "BevelGearMeshRatioCheck_NegativeShaftAngle",
+    "model": "RotorDynamics.TestModels.BevelGearMeshRatioCheck",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "BevelGearMesh: the shaft angle Sigma must lie between 0 and 180 deg",
+    "descriptor": "impact workspace 'rd-fx-new'"
+  },
+  {
     "name": "BevelGearMeshRatioCheck_NoAxialForces",
     "model": "RotorDynamics.TestModels.BevelGearMeshRatioCheck",
     "variables": [],
@@ -1400,6 +1436,15 @@
     "metrics": {},
     "expected_failure": "BevelGearMesh: this mesh needs rotorWorld.axialForces = true",
     "descriptor": "impact workspace 'rd-axial-assert-eps'"
+  },
+  {
+    "name": "BevelGearMeshRatioCheck_ShaftAngle200",
+    "model": "RotorDynamics.TestModels.BevelGearMeshRatioCheck",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "BevelGearMesh: the shaft angle Sigma must lie between 0 and 180 deg",
+    "descriptor": "impact workspace 'rd-fx-new'"
   },
   {
     "name": "BevelGearMeshRatioCheck_Sigma120",
@@ -3829,6 +3874,15 @@
     }
   },
   {
+    "name": "CrossedHelicalMeshCheck_NegativeModule",
+    "model": "RotorDynamics.TestModels.CrossedHelicalMeshCheck",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "CrossedHelicalMesh: the normal module m_n must be greater than 0",
+    "descriptor": "impact workspace 'rd-fx-new'"
+  },
+  {
     "name": "CrossedHelicalMeshCheck_NoAxialForces",
     "model": "RotorDynamics.TestModels.CrossedHelicalMeshCheck",
     "variables": [],
@@ -5439,6 +5493,51 @@
         }
       }
     }
+  },
+  {
+    "name": "FlexibleRingFoundationCheck_NegativeDensity",
+    "model": "RotorDynamics.TestModels.FlexibleRingFoundationCheck",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "FlexibleRing: the rim density rho must be greater than 0",
+    "descriptor": "impact workspace 'rd-fx-new'"
+  },
+  {
+    "name": "FlexibleRingFoundationCheck_NegativeRadius",
+    "model": "RotorDynamics.TestModels.FlexibleRingFoundationCheck",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "FlexibleRing: the rim radius R must be greater than 0",
+    "descriptor": "impact workspace 'rd-fx-new'"
+  },
+  {
+    "name": "FlexibleRingFoundationCheck_NegativeRimThickness",
+    "model": "RotorDynamics.TestModels.FlexibleRingFoundationCheck",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "FlexibleRing: the rim thickness h_rim must be greater than 0",
+    "descriptor": "impact workspace 'rd-fx-new'"
+  },
+  {
+    "name": "FlexibleRingFoundationCheck_NegativeRimWidth",
+    "model": "RotorDynamics.TestModels.FlexibleRingFoundationCheck",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "FlexibleRing: the rim width b_rim must be greater than 0",
+    "descriptor": "impact workspace 'rd-fx-new'"
+  },
+  {
+    "name": "FlexibleRingFoundationCheck_NegativeYoungsModulus",
+    "model": "RotorDynamics.TestModels.FlexibleRingFoundationCheck",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "FlexibleRing: the rim's Young's modulus E must be greater than 0",
+    "descriptor": "impact workspace 'rd-fx-new'"
   },
   {
     "name": "FlexibleRingFoundationCheck_free",
@@ -10633,6 +10732,33 @@
     }
   },
   {
+    "name": "GearMeshRatioCheck_NegativeFaceWidth",
+    "model": "RotorDynamics.TestModels.GearMeshRatioCheck",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "GearMesh: the face width b_face must be greater than 0",
+    "descriptor": "impact workspace 'rd-fx-new'"
+  },
+  {
+    "name": "GearMeshRatioCheck_NegativeMeshStiffness",
+    "model": "RotorDynamics.TestModels.GearMeshRatioCheck",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "GearMesh: the mesh stiffness k_mesh must be greater than 0",
+    "descriptor": "impact workspace 'rd-fx-new'"
+  },
+  {
+    "name": "GearMeshRatioCheck_NegativeModule",
+    "model": "RotorDynamics.TestModels.GearMeshRatioCheck",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "GearMesh: the normal module m_n must be greater than 0",
+    "descriptor": "impact workspace 'rd-fx-new'"
+  },
+  {
     "name": "GearMeshRatioCheck_phi14_5",
     "model": "RotorDynamics.TestModels.GearMeshRatioCheck",
     "variables": [
@@ -11560,6 +11686,33 @@
         }
       }
     }
+  },
+  {
+    "name": "GearNoLoadLossCheck_NegativeCentreDistance",
+    "model": "RotorDynamics.TestModels.GearNoLoadLossCheck",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "GearNoLoadLoss: the centre distance a_centre must be greater than 0",
+    "descriptor": "impact workspace 'rd-fx-new'"
+  },
+  {
+    "name": "GearNoLoadLossCheck_NegativeFaceWidth",
+    "model": "RotorDynamics.TestModels.GearNoLoadLossCheck",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "GearNoLoadLoss: the face width b_face must be greater than 0",
+    "descriptor": "impact workspace 'rd-fx-new'"
+  },
+  {
+    "name": "GearNoLoadLossCheck_NoPitchRadius",
+    "model": "RotorDynamics.TestModels.GearNoLoadLossCheck",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "GearNoLoadLoss: the pitch radius R_p must be greater than 0",
+    "descriptor": "impact workspace 'rd-fx-new'"
   },
   {
     "name": "GearTrainPoseCheck",
@@ -12983,6 +13136,60 @@
     "bytes": 84666
   },
   {
+    "name": "HydrodynamicBearingFriction_NegativeClearance",
+    "model": "RotorDynamics.TestModels.HydrodynamicBearingFriction",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "HydrodynamicBearing: the radial clearance c_radial must be greater than 0",
+    "descriptor": "impact workspace 'rd-fx-new'"
+  },
+  {
+    "name": "HydrodynamicBearingFriction_NegativeFilmLength",
+    "model": "RotorDynamics.TestModels.HydrodynamicBearingFriction",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "HydrodynamicBearing: the film length L_film must be greater than 0",
+    "descriptor": "impact workspace 'rd-fx-new'"
+  },
+  {
+    "name": "HydrodynamicBearingFriction_NegativeJournalRadius",
+    "model": "RotorDynamics.TestModels.HydrodynamicBearingFriction",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "HydrodynamicBearing: the journal radius r_journal must be greater than 0",
+    "descriptor": "impact workspace 'rd-fx-new'"
+  },
+  {
+    "name": "HydrodynamicBearingFriction_NegativeViscosity",
+    "model": "RotorDynamics.TestModels.HydrodynamicBearingFriction",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "HydrodynamicBearing: the oil viscosity eta_oil must be greater than 0",
+    "descriptor": "impact workspace 'rd-fx-new'"
+  },
+  {
+    "name": "HydrodynamicBearingGivenEccentricity_Centred",
+    "model": "RotorDynamics.TestModels.HydrodynamicBearingGivenEccentricity",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "HydrodynamicBearing: the eccentricity ratio epsilon must lie between 0 and 1",
+    "descriptor": "impact workspace 'rd-fx-new'"
+  },
+  {
+    "name": "HydrodynamicBearingGivenEccentricity_Contact",
+    "model": "RotorDynamics.TestModels.HydrodynamicBearingGivenEccentricity",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "HydrodynamicBearing: the eccentricity ratio epsilon must lie between 0 and 1",
+    "descriptor": "impact workspace 'rd-fx-new'"
+  },
+  {
     "name": "HydrodynamicBearingIsotropyCheck",
     "model": "RotorDynamics.TestModels.HydrodynamicBearingIsotropyCheck",
     "variables": [
@@ -13102,6 +13309,15 @@
       "time"
     ],
     "bytes": 104785
+  },
+  {
+    "name": "HydrodynamicBearingShortBearing_NegativeClearance",
+    "model": "RotorDynamics.TestModels.HydrodynamicBearingShortBearing",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "HydrodynamicBearing: the radial clearance c_radial must be greater than 0",
+    "descriptor": "impact workspace 'rd-fx-new'"
   },
   {
     "name": "HydrodynamicBearingShortBearing_NoLoad",
@@ -14294,6 +14510,15 @@
     }
   },
   {
+    "name": "HypoidGearMeshSmoke_NegativeModule",
+    "model": "RotorDynamics.TestModels.HypoidGearMeshSmoke",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "HypoidGearMesh: the mean normal module m_mn must be greater than 0",
+    "descriptor": "impact workspace 'rd-fx-new'"
+  },
+  {
     "name": "HypoidGearMeshSmoke_NoAxialForces",
     "model": "RotorDynamics.TestModels.HypoidGearMeshSmoke",
     "variables": [],
@@ -14956,6 +15181,15 @@
         }
       }
     }
+  },
+  {
+    "name": "InhomogeneousRotorWhirl_NegativeReferenceFrequency",
+    "model": "RotorDynamics.TestModels.InhomogeneousRotorWhirl",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "InhomogeneousRotor: the reference frequency f_ref must be greater than 0",
+    "descriptor": "impact workspace 'rd-fx-new'"
   },
   {
     "name": "IshibashiRotorKit",
@@ -19863,6 +20097,24 @@
     }
   },
   {
+    "name": "PlanetaryRatioCheck_NoRingMeshStiffness",
+    "model": "RotorDynamics.TestModels.PlanetaryRatioCheck",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "PlanetaryGearbox: the ring-planet mesh stiffness k_rp must be greater than 0",
+    "descriptor": "impact workspace 'rd-fx-new'"
+  },
+  {
+    "name": "PlanetaryRatioCheck_NoSunMeshStiffness",
+    "model": "RotorDynamics.TestModels.PlanetaryRatioCheck",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "PlanetaryGearbox: the sun-planet mesh stiffness k_sp must be greater than 0",
+    "descriptor": "impact workspace 'rd-fx-new'"
+  },
+  {
     "name": "PlanetaryReversalCheck",
     "model": "RotorDynamics.TestModels.PlanetaryReversalCheck",
     "variables": [
@@ -20984,6 +21236,33 @@
         }
       }
     }
+  },
+  {
+    "name": "RackPinionCheck_NegativeFaceWidth",
+    "model": "RotorDynamics.TestModels.RackPinionCheck",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "RackPinion: the face width b_face must be greater than 0",
+    "descriptor": "impact workspace 'rd-fx-new'"
+  },
+  {
+    "name": "RackPinionCheck_NegativeMeshStiffness",
+    "model": "RotorDynamics.TestModels.RackPinionCheck",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "RackPinion: the mesh stiffness k_mesh must be greater than 0",
+    "descriptor": "impact workspace 'rd-fx-new'"
+  },
+  {
+    "name": "RackPinionCheck_NegativeModule",
+    "model": "RotorDynamics.TestModels.RackPinionCheck",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "RackPinion: the normal module m_n must be greater than 0",
+    "descriptor": "impact workspace 'rd-fx-new'"
   },
   {
     "name": "RackPinionHelicalReversalCheck",
@@ -22521,6 +22800,15 @@
       "time"
     ],
     "bytes": 29486
+  },
+  {
+    "name": "RollerBearingFriction_NegativeSupportRadius",
+    "model": "RotorDynamics.TestModels.RollerBearingFriction",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "PartialBearingFriction: the support radius r_support must be greater than 0",
+    "descriptor": "impact workspace 'rd-fx-new'"
   },
   {
     "name": "RollerBearingThrustReactionCheck",
@@ -24138,6 +24426,24 @@
     }
   },
   {
+    "name": "TorsionShaftBending_NegativeDiameter",
+    "model": "RotorDynamics.TestModels.TorsionShaftBending",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "FlexibleTorsionShaft: the shaft diameter D must be greater than 0",
+    "descriptor": "impact workspace 'rd-fx-new'"
+  },
+  {
+    "name": "TorsionShaftBending_NegativeLength",
+    "model": "RotorDynamics.TestModels.TorsionShaftBending",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "FlexibleTorsionShaft: the shaft length L must be greater than 0",
+    "descriptor": "impact workspace 'rd-fx-new'"
+  },
+  {
     "name": "TorsionShaftInitModesCheck",
     "model": "RotorDynamics.TestModels.TorsionShaftInitModesCheck",
     "variables": [
@@ -25125,6 +25431,15 @@
         }
       }
     }
+  },
+  {
+    "name": "WormMeshCheck_NegativeModule",
+    "model": "RotorDynamics.TestModels.WormMeshCheck",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "WormMesh: the axial module m_x must be greater than 0",
+    "descriptor": "impact workspace 'rd-fx-new'"
   },
   {
     "name": "WormMeshCheck_NoAxialForces",
