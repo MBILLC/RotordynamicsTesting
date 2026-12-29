@@ -7167,3 +7167,330 @@ cases:
   expect_failure: 'InhomogeneousRotor: the reference frequency f_ref must be greater than 0'
   variables:
   - time
+- name: CantileverGravityDirection_NegativeLength
+  enabled: true
+  model: RotorDynamics.TestModels.CantileverGravityDirection
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    shaft.L: -0.4
+  expect_failure: 'FlexibleShaft: the shaft length L must be greater than 0'
+  variables:
+  - time
+- name: CantileverGravityDirection_NegativeDiameter
+  enabled: true
+  model: RotorDynamics.TestModels.CantileverGravityDirection
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    shaft.D: -0.01
+  expect_failure: 'FlexibleShaft: the shaft diameter D must be greater than 0'
+  variables:
+  - time
+- name: CantileverGravityDirection_NegativeDensity
+  enabled: true
+  model: RotorDynamics.TestModels.CantileverGravityDirection
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    shaft.rho: -7850
+  expect_failure: 'FlexibleShaft: the density rho must be greater than 0'
+  variables:
+  - time
+- name: CantileverGravityDirection_NegativeYoungsModulus
+  enabled: true
+  model: RotorDynamics.TestModels.CantileverGravityDirection
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    shaft.E: -206000000000.0
+  expect_failure: 'FlexibleShaft: Young''s modulus E must be greater than 0'
+  variables:
+  - time
+- name: TorsionShaftBending_NegativeDensity
+  enabled: true
+  model: RotorDynamics.TestModels.TorsionShaftBending
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    shaft.rho: -7850
+  expect_failure: 'FlexibleTorsionShaft: the density rho must be greater than 0'
+  variables:
+  - time
+- name: TorsionShaftBending_NegativeYoungsModulus
+  enabled: true
+  model: RotorDynamics.TestModels.TorsionShaftBending
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    shaft.E: -206000000000.0
+  expect_failure: 'FlexibleTorsionShaft: Young''s modulus E must be greater than 0'
+  variables:
+  - time
+- name: MomentLeverArm_ZeroLength
+  enabled: true
+  model: RotorDynamics.TestModels.MomentLeverArm
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    shaft1.L: 0
+  expect_failure: 'RigidShaft: the segment length L must be greater than 0'
+  variables:
+  - time
+- name: MomentLeverArm_NegativeDiameter
+  enabled: true
+  model: RotorDynamics.TestModels.MomentLeverArm
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    shaft1.D: -0.01
+  expect_failure: 'RigidShaft: the segment diameter D must be greater than 0'
+  variables:
+  - time
+- name: MomentLeverArm_NegativeDensity
+  enabled: true
+  model: RotorDynamics.TestModels.MomentLeverArm
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    shaft1.rho: -7850
+  expect_failure: 'RigidShaft: the density rho must be greater than 0'
+  variables:
+  - time
+- name: GyroscopicTiltCheck_NegativeDiscDiameter
+  enabled: true
+  model: RotorDynamics.TestModels.GyroscopicTiltCheck
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    skewed.D: -0.2
+  expect_failure: '\bRotor: the disc diameter D must be greater than 0'
+  variables:
+  - time
+- name: GyroscopicTiltCheck_NegativeDensity
+  enabled: true
+  model: RotorDynamics.TestModels.GyroscopicTiltCheck
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    skewed.rho: -7850
+  expect_failure: '\bRotor: the density rho must be greater than 0'
+  variables:
+  - time
+- name: InhomogeneousRotorInitModes_NegativeCoreDiameter
+  enabled: true
+  model: RotorDynamics.TestModels.InhomogeneousRotorInitModes
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    coreSpeed.D: -0.08
+  expect_failure: 'InhomogeneousRotor: the core diameter D must be greater than 0'
+  variables:
+  - time
+- name: InhomogeneousRotorInitModes_NegativeDensity
+  enabled: true
+  model: RotorDynamics.TestModels.InhomogeneousRotorInitModes
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    coreSpeed.rho: -7850
+  expect_failure: 'InhomogeneousRotor: the density rho must be greater than 0'
+  variables:
+  - time
+- name: HypoidGearMeshSmoke_NegativeFaceWidth
+  enabled: true
+  model: RotorDynamics.TestModels.HypoidGearMeshSmoke
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    hypoidMesh.b_face: -0.025
+  expect_failure: 'HypoidGearMesh: the face width b_face must be greater than 0'
+  variables:
+  - time
+- name: CrossedHelicalMeshCheck_NegativeFaceWidth
+  enabled: true
+  model: RotorDynamics.TestModels.CrossedHelicalMeshCheck
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    screwMesh.b_face: -0.02
+  expect_failure: 'CrossedHelicalMesh: the face width b_face must be greater than 0'
+  variables:
+  - time
+- name: CompliantCrossedAxisReversalCheck_NegativeMeshStiffness
+  enabled: true
+  model: RotorDynamics.TestModels.CompliantCrossedAxisReversalCheck
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    meshXc.k_mesh: -100000000
+  expect_failure: 'PartialFlankContact: the mesh stiffness k_mesh must be greater than 0'
+  variables:
+  - time
+- name: InertialFlexibleShaftCheck_NegativeLength
+  enabled: true
+  model: RotorDynamics.TestModels.InertialFlexibleShaftCheck
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    shaft.L: -0.18
+  expect_failure: 'FlexibleShaft: the shaft length L must be greater than 0, but it is -?0(\.09)? m'
+  variables:
+  - time
+- name: InertialFlexibleShaftCheck_NegativeDiameter
+  enabled: true
+  model: RotorDynamics.TestModels.InertialFlexibleShaftCheck
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    shaft.D: -0.008
+  expect_failure: 'FlexibleShaft: the shaft diameter D must be greater than 0'
+  variables:
+  - time
+- name: InertialFlexibleShaftCheck_NegativeDensity
+  enabled: true
+  model: RotorDynamics.TestModels.InertialFlexibleShaftCheck
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    shaft.rho: -7850
+  expect_failure: 'FlexibleShaft: the density rho must be greater than 0'
+  variables:
+  - time
+- name: InertialFlexibleShaftCheck_NegativeYoungsModulus
+  enabled: true
+  model: RotorDynamics.TestModels.InertialFlexibleShaftCheck
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    shaft.E: -207000000000.0
+  expect_failure: 'FlexibleShaft: Young''s modulus E must be greater than 0'
+  variables:
+  - time
+- name: PlanetaryFlexibleRingCheck_NegativeRimThickness
+  enabled: true
+  model: RotorDynamics.TestModels.PlanetaryFlexibleRingCheck
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    gearbox.h_rim: -0.008
+  expect_failure: 'FlexibleRing: the rim thickness h_rim must be greater than 0'
+  variables:
+  - time
+- name: PlanetaryFlexibleRingCheck_NegativeRimWidth
+  enabled: true
+  model: RotorDynamics.TestModels.PlanetaryFlexibleRingCheck
+  start_time: 0.0
+  final_time: 0.01
+  ncp: 100
+  rtol: 1.0e-08
+  modifiers:
+    gearbox.b_rim: -0.03
+  expect_failure: 'FlexibleRing: the rim width b_rim must be greater than 0'
+  variables:
+  - time
+- name: PlanetaryRatioCheck_RigidRingIgnoresRim
+  enabled: true
+  exclude_variables:
+  - err_F_rp
+  - err_F_sp
+  - err_delta_rp
+  - err_delta_sp
+  - err_f_mesh_rp
+  - err_f_mesh_sp
+  - err_omega_c
+  - err_tau_carrier
+  - err_tau_ring
+  model: RotorDynamics.TestModels.PlanetaryRatioCheck
+  start_time: 0.0
+  final_time: 0.06
+  ncp: 3000
+  rtol: 1.0e-09
+  modifiers:
+    gearbox.h_rim: -0.02
+    gearbox.b_rim: -0.03
+  variables:
+  - time
+  - N
+  - z_s
+  - z_p
+  - z_r
+  - m_n
+  - phi_n
+  - b_face
+  - k_sp
+  - k_rp
+  - tau_load
+  - omega_s
+  - a_c
+  - r_ps
+  - r_pp
+  - r_pr
+  - r_bs
+  - ratio
+  - omega_c_t
+  - omega_p_t
+  - f_mesh_t
+  - F_sp_t
+  - F_rp_t
+  - delta_sp_t
+  - delta_rp_t
+  - tau_ring_t
+  - err_omega_c
+  - err_omega_p
+  - err_f_mesh_sp
+  - err_f_mesh_rp
+  - err_F_sp
+  - err_F_rp
+  - err_delta_sp
+  - err_delta_rp
+  - err_tau_ring
+  - err_tau_carrier
+  - loadShareSpread
+  - F_sp_mean
+  - F_sp_max
+  - F_sp_min
+  - gearbox.carrier.omega
+  - gearbox.sun.omega

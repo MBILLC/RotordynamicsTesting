@@ -2228,6 +2228,42 @@
     "bytes": 2725
   },
   {
+    "name": "CantileverGravityDirection_NegativeDensity",
+    "model": "RotorDynamics.TestModels.CantileverGravityDirection",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "FlexibleShaft: the density rho must be greater than 0",
+    "descriptor": "impact workspace 'rd2-fx-new'"
+  },
+  {
+    "name": "CantileverGravityDirection_NegativeDiameter",
+    "model": "RotorDynamics.TestModels.CantileverGravityDirection",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "FlexibleShaft: the shaft diameter D must be greater than 0",
+    "descriptor": "impact workspace 'rd2-fx-new'"
+  },
+  {
+    "name": "CantileverGravityDirection_NegativeLength",
+    "model": "RotorDynamics.TestModels.CantileverGravityDirection",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "FlexibleShaft: the shaft length L must be greater than 0",
+    "descriptor": "impact workspace 'rd2-fx-new'"
+  },
+  {
+    "name": "CantileverGravityDirection_NegativeYoungsModulus",
+    "model": "RotorDynamics.TestModels.CantileverGravityDirection",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "FlexibleShaft: Young's modulus E must be greater than 0",
+    "descriptor": "impact workspace 'rd2-fx-new'"
+  },
+  {
     "name": "CarrierPostCheck",
     "model": "RotorDynamics.TestModels.CarrierPostCheck",
     "variables": [
@@ -2579,6 +2615,15 @@
         }
       }
     }
+  },
+  {
+    "name": "CompliantCrossedAxisReversalCheck_NegativeMeshStiffness",
+    "model": "RotorDynamics.TestModels.CompliantCrossedAxisReversalCheck",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "PartialFlankContact: the mesh stiffness k_mesh must be greater than 0",
+    "descriptor": "impact workspace 'rd2-fx-new'"
   },
   {
     "name": "CompliantCrossedAxisReversalCheck_drawn",
@@ -3872,6 +3917,15 @@
         }
       }
     }
+  },
+  {
+    "name": "CrossedHelicalMeshCheck_NegativeFaceWidth",
+    "model": "RotorDynamics.TestModels.CrossedHelicalMeshCheck",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "CrossedHelicalMesh: the face width b_face must be greater than 0",
+    "descriptor": "impact workspace 'rd2-fx-new'"
   },
   {
     "name": "CrossedHelicalMeshCheck_NegativeModule",
@@ -12294,6 +12348,24 @@
     }
   },
   {
+    "name": "GyroscopicTiltCheck_NegativeDensity",
+    "model": "RotorDynamics.TestModels.GyroscopicTiltCheck",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "\\bRotor: the density rho must be greater than 0",
+    "descriptor": "impact workspace 'rd2-fx-new'"
+  },
+  {
+    "name": "GyroscopicTiltCheck_NegativeDiscDiameter",
+    "model": "RotorDynamics.TestModels.GyroscopicTiltCheck",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "\\bRotor: the disc diameter D must be greater than 0",
+    "descriptor": "impact workspace 'rd2-fx-new'"
+  },
+  {
     "name": "HelicalAxialModeCheck",
     "model": "RotorDynamics.TestModels.HelicalAxialModeCheck",
     "variables": [
@@ -14510,6 +14582,15 @@
     }
   },
   {
+    "name": "HypoidGearMeshSmoke_NegativeFaceWidth",
+    "model": "RotorDynamics.TestModels.HypoidGearMeshSmoke",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "HypoidGearMesh: the face width b_face must be greater than 0",
+    "descriptor": "impact workspace 'rd2-fx-new'"
+  },
+  {
     "name": "HypoidGearMeshSmoke_NegativeModule",
     "model": "RotorDynamics.TestModels.HypoidGearMeshSmoke",
     "variables": [],
@@ -14895,6 +14976,42 @@
     }
   },
   {
+    "name": "InertialFlexibleShaftCheck_NegativeDensity",
+    "model": "RotorDynamics.TestModels.InertialFlexibleShaftCheck",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "FlexibleShaft: the density rho must be greater than 0",
+    "descriptor": "impact workspace 'rd2-fx-new'"
+  },
+  {
+    "name": "InertialFlexibleShaftCheck_NegativeDiameter",
+    "model": "RotorDynamics.TestModels.InertialFlexibleShaftCheck",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "FlexibleShaft: the shaft diameter D must be greater than 0",
+    "descriptor": "impact workspace 'rd2-fx-new'"
+  },
+  {
+    "name": "InertialFlexibleShaftCheck_NegativeLength",
+    "model": "RotorDynamics.TestModels.InertialFlexibleShaftCheck",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "FlexibleShaft: the shaft length L must be greater than 0, but it is -?0(\\.09)? m",
+    "descriptor": "impact workspace 'rd2-fx-new'"
+  },
+  {
+    "name": "InertialFlexibleShaftCheck_NegativeYoungsModulus",
+    "model": "RotorDynamics.TestModels.InertialFlexibleShaftCheck",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "FlexibleShaft: Young's modulus E must be greater than 0",
+    "descriptor": "impact workspace 'rd2-fx-new'"
+  },
+  {
     "name": "InhomogeneousRotorInitModes",
     "model": "RotorDynamics.TestModels.InhomogeneousRotorInitModes",
     "variables": [
@@ -14904,6 +15021,24 @@
       "wSpeed.w"
     ],
     "bytes": 819
+  },
+  {
+    "name": "InhomogeneousRotorInitModes_NegativeCoreDiameter",
+    "model": "RotorDynamics.TestModels.InhomogeneousRotorInitModes",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "InhomogeneousRotor: the core diameter D must be greater than 0",
+    "descriptor": "impact workspace 'rd2-fx-new'"
+  },
+  {
+    "name": "InhomogeneousRotorInitModes_NegativeDensity",
+    "model": "RotorDynamics.TestModels.InhomogeneousRotorInitModes",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "InhomogeneousRotor: the density rho must be greater than 0",
+    "descriptor": "impact workspace 'rd2-fx-new'"
   },
   {
     "name": "InhomogeneousRotorLateralInitCheck",
@@ -17557,6 +17692,33 @@
     }
   },
   {
+    "name": "MomentLeverArm_NegativeDensity",
+    "model": "RotorDynamics.TestModels.MomentLeverArm",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "RigidShaft: the density rho must be greater than 0",
+    "descriptor": "impact workspace 'rd2-fx-new'"
+  },
+  {
+    "name": "MomentLeverArm_NegativeDiameter",
+    "model": "RotorDynamics.TestModels.MomentLeverArm",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "RigidShaft: the segment diameter D must be greater than 0",
+    "descriptor": "impact workspace 'rd2-fx-new'"
+  },
+  {
+    "name": "MomentLeverArm_ZeroLength",
+    "model": "RotorDynamics.TestModels.MomentLeverArm",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "RigidShaft: the segment length L must be greater than 0",
+    "descriptor": "impact workspace 'rd2-fx-new'"
+  },
+  {
     "name": "MultiBodyAnchoredHousingCheck",
     "model": "RotorDynamics.TestModels.MultiBodyAnchoredHousingCheck",
     "variables": [
@@ -19025,6 +19187,24 @@
     }
   },
   {
+    "name": "PlanetaryFlexibleRingCheck_NegativeRimThickness",
+    "model": "RotorDynamics.TestModels.PlanetaryFlexibleRingCheck",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "FlexibleRing: the rim thickness h_rim must be greater than 0",
+    "descriptor": "impact workspace 'rd2-fx-new'"
+  },
+  {
+    "name": "PlanetaryFlexibleRingCheck_NegativeRimWidth",
+    "model": "RotorDynamics.TestModels.PlanetaryFlexibleRingCheck",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "FlexibleRing: the rim width b_rim must be greater than 0",
+    "descriptor": "impact workspace 'rd2-fx-new'"
+  },
+  {
     "name": "PlanetaryGearbox3D",
     "model": "RotorDynamics.Examples.GearVisualization.PlanetaryGearbox3D",
     "variables": [
@@ -20113,6 +20293,141 @@
     "metrics": {},
     "expected_failure": "PlanetaryGearbox: the sun-planet mesh stiffness k_sp must be greater than 0",
     "descriptor": "impact workspace 'rd-fx-new'"
+  },
+  {
+    "name": "PlanetaryRatioCheck_RigidRingIgnoresRim",
+    "model": "RotorDynamics.TestModels.PlanetaryRatioCheck",
+    "variables": [
+      "F_rp_t",
+      "F_sp_max",
+      "F_sp_mean",
+      "F_sp_min",
+      "F_sp_t",
+      "N",
+      "a_c",
+      "b_face",
+      "delta_rp_t",
+      "delta_sp_t",
+      "err_omega_p",
+      "f_mesh_t",
+      "gearbox.carrier.omega",
+      "gearbox.sun.omega",
+      "k_rp",
+      "k_sp",
+      "loadShareSpread",
+      "m_n",
+      "omega_c_t",
+      "omega_p_t",
+      "omega_s",
+      "phi_n",
+      "r_bs",
+      "r_pp",
+      "r_pr",
+      "r_ps",
+      "ratio",
+      "tau_load",
+      "tau_ring_t",
+      "time",
+      "z_p",
+      "z_r",
+      "z_s"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "rtol": 1e-09,
+      "cpu_time": 2.4713621239934582,
+      "steps": 17316,
+      "rhs_evaluations": 20533,
+      "jacobian_evaluations": 401,
+      "time_events": 1,
+      "error_test_failures": 429,
+      "convergence_failures": 2,
+      "state_events": 119,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'rd-port-1223'",
+    "tool": "impact",
+    "units": {
+      "m_n": "m",
+      "phi_n": "rad",
+      "b_face": "m",
+      "k_sp": "N/m",
+      "k_rp": "N/m",
+      "omega_s": "rad/s",
+      "tau_load": "N.m",
+      "r_ps": "m",
+      "r_pp": "m",
+      "r_pr": "m",
+      "r_bs": "m",
+      "a_c": "m",
+      "omega_c_t": "rad/s",
+      "omega_p_t": "rad/s",
+      "f_mesh_t": "Hz",
+      "F_rp_t": "N",
+      "tau_ring_t": "N.m",
+      "delta_sp_t": "m",
+      "delta_rp_t": "m",
+      "gearbox.carrier.omega": "rad/s",
+      "gearbox.sun.omega": "rad/s",
+      "F_sp_max": "N",
+      "F_sp_min": "N",
+      "F_sp_mean": "N",
+      "F_sp_t": "N"
+    },
+    "display_units": {
+      "phi_n": "deg"
+    },
+    "format": "npz",
+    "bytes": 151520,
+    "record": {
+      "schema": 1,
+      "record_id": "aeeedb7491ec4b0b576686f40029d0aad113b95dbf0a0c1183397e052e59febf",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-23T18:51:30",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "25bc2f907dd11db292ee85dba06cd685",
+        "impact_fmu_id": "rotordynamics_testmodels_planetaryratiocheck_20261223_185104_9d554ae",
+        "model_description_sha256": "2626d42899a0dd4c0b7930170243362ecd25ca5f1adbb9e343d37b20bfdc65ff"
+      },
+      "experiment": {
+        "case_entry_sha256": "637333dae7d7f1a9fd2834f37220f0e416834e2d33c99d832586a3cd2977df0c",
+        "descriptor": "impact workspace 'rd-port-1223'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "rotordynamics_testmodels_planetaryratiocheck_20261223_185104_dc43d41",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "rd-port-1223",
+        "definition_sha256": "c8927261e1306f0efb9ed1c1bdf96c09ac9ad7e5c4c3fe72f57234e3459ac719"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.PlanetaryRatioCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 151520,
+        "file": "PlanetaryRatioCheck.npz",
+        "format": "npz",
+        "sha256": "6d13bcffa53f9e02bbdb7e7fce3ab165539a15410444c956a46e8c4da522286c"
+      },
+      "run": {
+        "utc": "2026-12-23T18:51:48+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "3917d9c01ef6e1b5b965a50e4917e0605f835bc0",
+          "dirty": false
+        }
+      }
+    }
   },
   {
     "name": "PlanetaryReversalCheck",
@@ -24426,6 +24741,15 @@
     }
   },
   {
+    "name": "TorsionShaftBending_NegativeDensity",
+    "model": "RotorDynamics.TestModels.TorsionShaftBending",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "FlexibleTorsionShaft: the density rho must be greater than 0",
+    "descriptor": "impact workspace 'rd2-fx-new'"
+  },
+  {
     "name": "TorsionShaftBending_NegativeDiameter",
     "model": "RotorDynamics.TestModels.TorsionShaftBending",
     "variables": [],
@@ -24442,6 +24766,15 @@
     "metrics": {},
     "expected_failure": "FlexibleTorsionShaft: the shaft length L must be greater than 0",
     "descriptor": "impact workspace 'rd-fx-new'"
+  },
+  {
+    "name": "TorsionShaftBending_NegativeYoungsModulus",
+    "model": "RotorDynamics.TestModels.TorsionShaftBending",
+    "variables": [],
+    "bytes": 0,
+    "metrics": {},
+    "expected_failure": "FlexibleTorsionShaft: Young's modulus E must be greater than 0",
+    "descriptor": "impact workspace 'rd2-fx-new'"
   },
   {
     "name": "TorsionShaftInitModesCheck",
