@@ -3601,6 +3601,18 @@ cases:
                 gearMesh.tau_2, clutchA.locked, clutchB.locked, P_mesh_12, nFlankChanges,
                 nSeparations, t_flankChange]
 
+  - name: OneWayClutchAdapterCheck
+    enabled: true
+    # ClutchAdapter with a OneWayClutch: locked until 0.10 s, overrunning until 0.15 s, then
+    # clamped and slipping. The model compares both speeds with the closed form itself.
+    model: RotorDynamics.TestModels.OneWayClutchAdapterCheck
+    start_time: 0.0
+    final_time: 0.2
+    ncp: 2000
+    rtol: 1.0e-9
+    modifiers: {}
+    variables: [time, discA.omega, discB.omega, clutch.w_rel, clutch.lossPower, clutch.locked]
+
   - name: GearMeshTorqueReversalCheck
     enabled: true
     model: RotorDynamics.TestModels.GearMeshTorqueReversalCheck

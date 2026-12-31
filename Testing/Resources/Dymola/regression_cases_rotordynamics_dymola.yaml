@@ -5205,6 +5205,21 @@ cases:
   - nFlankChanges
   - nSeparations
   - t_flankChange
+- name: OneWayClutchAdapterCheck
+  enabled: true
+  model: RotorDynamics.TestModels.OneWayClutchAdapterCheck
+  start_time: 0.0
+  final_time: 0.2
+  ncp: 2000
+  rtol: 1.0e-09
+  modifiers: {}
+  variables:
+  - time
+  - discA.omega
+  - discB.omega
+  - clutch.w_rel
+  - clutch.lossPower
+  - clutch.locked
 - name: GearMeshTorqueReversalCheck
   enabled: true
   model: RotorDynamics.TestModels.GearMeshTorqueReversalCheck

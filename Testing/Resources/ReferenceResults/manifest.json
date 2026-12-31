@@ -18231,6 +18231,91 @@
     "bytes": 570
   },
   {
+    "name": "OneWayClutchAdapterCheck",
+    "model": "RotorDynamics.TestModels.OneWayClutchAdapterCheck",
+    "variables": [
+      "clutch.locked",
+      "clutch.lossPower",
+      "clutch.w_rel",
+      "discA.omega",
+      "discB.omega",
+      "time"
+    ],
+    "metrics": {
+      "solver": "CVode",
+      "linear_multistep_method": "BDF",
+      "nonlinear_solver": "Newton",
+      "linear_solver_type": "DENSE",
+      "rtol": 1e-09,
+      "cpu_time": 0.21898074902128428,
+      "steps": 2427,
+      "rhs_evaluations": 2764,
+      "jacobian_evaluations": 75,
+      "time_events": 42,
+      "error_test_failures": 40,
+      "convergence_failures": 0,
+      "state_events": 1,
+      "kind": "dynamic"
+    },
+    "descriptor": "impact workspace 'ci-owc'",
+    "tool": "impact",
+    "units": {
+      "discA.omega": "rad/s",
+      "clutch.w_rel": "rad/s",
+      "clutch.lossPower": "W",
+      "discB.omega": "rad/s"
+    },
+    "display_units": {},
+    "format": "npz",
+    "bytes": 41434,
+    "record": {
+      "schema": 1,
+      "record_id": "d5e9a7614ba263615baf8c649958a68f6d79c2e12576fbe13434a50a1d08ae46",
+      "executable": {
+        "fmi_version": "2.0",
+        "generation_date": "2026-12-30T05:28:33",
+        "generation_tool": "Optimica Compiler Toolkit",
+        "guid": "c3c1f953c7b5b874884031e48b81f819",
+        "impact_fmu_id": "rotordynamics_testmodels_onewayclutchadaptercheck_20261230_052827_7ea8250",
+        "model_description_sha256": "c9325c8af5b67e1b67b032118fc34480dca7fa74d192ac7108a279d9b5db4fb1"
+      },
+      "experiment": {
+        "case_entry_sha256": "eddb4ae8bf995111c915f7b49e27e8d9f5b49b6f249d49a8613a3595e349d640",
+        "descriptor": "impact workspace 'ci-owc'",
+        "engine": "impact",
+        "impact_case_id": "case_1",
+        "impact_experiment_id": "rotordynamics_testmodels_onewayclutchadaptercheck_20261230_052827_3dbf600",
+        "released": true,
+        "rtol_factor": 1.0,
+        "workspace": "ci-owc",
+        "definition_sha256": "44d76110027a7784c167b1a48520496672bac2cee95909c84475d8567e0b18a8"
+      },
+      "model": {
+        "class": "RotorDynamics.TestModels.OneWayClutchAdapterCheck",
+        "libraries": [
+          {
+            "local": false,
+            "name": "RotorDynamics"
+          }
+        ]
+      },
+      "result": {
+        "bytes": 41434,
+        "file": "OneWayClutchAdapterCheck.npz",
+        "format": "npz",
+        "sha256": "90d5512643ae3be12811026ed0553fc3be772db16c8f23c8b4453bbabf52cae8"
+      },
+      "run": {
+        "utc": "2026-12-30T05:28:37+00:00",
+        "modcheck": {
+          "api": 1,
+          "commit": "12ebd6828de6650c448d29dc7dd8bc4c282974d4",
+          "dirty": false
+        }
+      }
+    }
+  },
+  {
     "name": "PlainBearingFriction",
     "model": "RotorDynamics.TestModels.PlainBearingFriction",
     "variables": [
